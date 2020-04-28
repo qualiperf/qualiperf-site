@@ -13,5 +13,9 @@ Change the web content in the `./app/` folder.
 docker-compose -f docker-compose-build.yml up
 ```
 
+
+## Resources
+- templates: https://jekflix.rossener.com/
+
 ----
 &copy; 2020 Qualiperf.
