@@ -20,15 +20,260 @@
     - Koenig2012
     - Koenig2012a
     - Gille2010
+    
+- id: 'Christ'
+  title: 'Prof. Dr. rer. nat.'
+  name: 'Bruno Christ'
+  institute: 'University of Leipzig Medical Center, Department of Visceral, Transplant, Thoracic and Vascular Surgery, Cell Transplantation/ Molecular Hepatology Lab'
+  orcid: '0000-0001-8213-9548'
+  homepage:
+    - ''
+  projects:
+    - 'Qualiperf'
+    - 'P1'
+  publications:
+    - Winkler.2019
+    - Christ2017
+    - Tautenhahn2017
+    - Tautenhahn2016
+    - Winkler2016
+    - Hempel2015
+    - Stock2014
+    - Pelz2012
+    - Stock2010
+    - Aurich2008
 
-- id: 'dahmen'
-  title: ''
+- id: 'Dahmen'
+  title: 'Dr. med.'
   name: 'Uta Dahmen'
-  institute: ''
-  orcid: ''
+  institute: 'Experimental Transplantation Surgery, Department of General, Vascular and
+Visceral Surgery, Jena University Hospital'
+  orcid: '0000-0003-3483-3388'
   homepage:
     - ''
     - ''
   projects:
     - 'Qualiperf'
     - 'P2'
+  publications:
+    - Fang2018
+    - Schleicher2017
+    - Xie2016a
+    - Schwen2016
+    - Wei2016
+    - Saenger2015
+    - Homeyer2015
+    - Huang2014
+    - Huang2011
+    - Madrahimov2006
+    
+- id: 'Marz'
+  title: 'Prof. Dr.'
+  name: 'Manja Marz'
+  institute: 'RNA Bioinformatics and High-Throughput Analysis, Faculty of Mathematics and Computer Science, Friedrich Schiller University Jena'
+  orcid: ''
+  homepage:
+    - ''
+    - ''
+  projects:
+    - 'Qualiperf'
+    - 'P4'
+  publications:
+    - Fricke2015
+    - Marz2015
+    - Marz2014
+    - Lechner2014
+    - Wehner2014
+    - Qi2013
+    - Huang2013
+    - Beckmann2012
+    - Marz2009
+    - Encode2007
+    
+- id: 'Radde'
+  title: 'Prof. Dr. rer. nat.'
+  name: 'Nicole Erika Radde'
+  institute: 'Faculty of Engineering Design, Production Engineering and Automotive Engineering, Institute for Systems Theory and Automatic Control, University of Stuttgart'
+  orcid: ''
+  homepage:
+    - ''
+    - ''
+  projects:
+    - 'Qualiperf'
+    - 'P5'
+  publications:
+    - Eisenkolb2019
+    - Thomaseth2018
+    - Jensch2018
+    - Jensch2017
+    - Thomaseth2017
+    - Geissen2016
+    - Weber2015
+    - Kramer2014
+    - Heinrich2013
+    - Radde2010
+    
+    
+- id: 'Reichenbach'
+  title: 'Prof. Dr. rer. nat. med. habil.'
+  name: 'Jürgen R. Reichenbach'
+  institute: 'Jena University Hospital, Institute of Diagnostic and Interventional Radiology, Medical Physics Group'
+  orcid: ''
+  homepage:
+    - ''
+    - ''
+  projects:
+    - 'Qualiperf'
+    - 'P6'
+  publications:
+    - Joerk2019
+    - Christ2017
+    - Deistung2017
+    - Herrmann2016
+    - Kraemer2015
+    - deistung_toward_2013
+    - schweser_quantitative_2011
+    - haacke_susceptibility_2004
+    - reichenbach_theory_1997
+    - reichenbach_small_1997
+    
+    
+- id: 'Herrmann'
+  title: 'Dr. rer. nat.'
+  name: 'Karl-Heinz Herrmann'
+  institute: 'Jena University Hospital, Institute of Diagnostic and Interventional Radiology, Medical Physics Group'
+  orcid: ''
+  homepage:
+    - ''
+    - ''
+  projects:
+    - 'Qualiperf'
+    - 'P6'
+  publications:
+    - Christ2017
+    - Joerk2019
+    - Kentrup2017
+    - Tesch2017
+    - Kraemer2017
+    - Herrmann2016
+    - Grotheer2016
+    - Kraemer2015
+    - Herrmann2014a
+    - Herrmann2012
+    
+    
+- id: 'Ricken'
+  title: 'Prof. Dr.-Ing.'
+  name: 'Tim Ricken'
+  institute: 'Faculty of Aerospace Engineering and Geodesy, Institute of Mechanics, Structural Analysis and Dynamics, University of Stuttgart'
+  orcid: '0000-0001-8515-5009'
+  homepage:
+    - ''
+    - ''
+  projects:
+    - 'Qualiperf'
+    - 'P7'
+  publications:
+    - Ricken2019a
+    - Pierce2018
+    - Ricken_EA_Liver.2018
+    - Wang.2018
+    - Christ2017
+    - Pierce2016
+    - Ricken2015
+    - Pierce2013
+    - Ateshian2010
+    - Ricken2010
+    
+    
+- id: 'Schwen'
+  title: 'Dr. rer. nat.'
+  name: 'Lars Ole Schwen'
+  institute: 'Fraunhofer-Institut für Digitale Medizin MEVIS'
+  orcid: '0000-0003-0195-9603'
+  homepage:
+    - 'http://www.oleschwen.de/research'
+  projects:
+    - 'Qualiperf'
+    - 'P8'
+  publications:
+    - Preusser2011
+    - Schwen2014
+    - Schwen2015a
+    - Schwen2015
+    - Schwen2016
+    - Schenk2017
+    - Christ2017
+    - Schwen2017
+    - Schwen2018
+    - Schwen2018a
+    
+    
+- id: 'Tautenhahn'
+  title: 'PD Dr. med.'
+  name: 'Hans-Michael Tautenhahn'
+  institute: 'Jena University Hospital, Department of General, Visceral and Vascular Surgery'
+  orcid: ''
+  homepage:
+    - ''
+  projects:
+    - 'Qualiperf'
+    - 'P9'
+  publications:
+    - Tautenhahn2012
+    - Thelen2013
+    - Brueckner2014
+    - Hau2014
+    - Tautenhahn2016
+    - Morgul2016
+    - Tautenhahn2017
+    - Rubin2017
+    - Uder2018
+    - Tautenhahn2018 
+    
+    
+ - id: 'Settmacher'
+  title: 'Prof. Dr. med.'
+  name: 'Utz Settmacher'
+  institute: 'Jena University Hospital, Department of General, Visceral and Vascular Surgery'
+  orcid: ''
+  homepage:
+    - ''
+  projects:
+    - 'Qualiperf'
+    - 'P9'
+  publications:
+    - Bauschke.2017
+    - Mothes.2017
+    - Barthel.2013
+    - Schule.2013
+    - Rauchfuss.2012
+    - Settmacher.2011
+    - Settmacher.2011b
+    - Rauchfuss.2010
+    - Kaufmann.2009
+    - Kornberg.2009
+    
+    
+    
+- id: 'Rauchfuss'
+  title: 'PD Dr. med., M.Sc.'
+  name: 'Falk Rauchfuß'
+  institute: 'Jena University Hospital, Department of General, Visceral and Vascular Surgery'
+  orcid: ''
+  homepage:
+    - ''
+  projects:
+    - 'Qualiperf'
+    - 'P9'
+  publications:
+    - Rauchfu.2019
+    - Rauchfu.2019b
+    - Klemm.2018
+    - Dondorf.2017
+    - Horn.2016
+    - Rauchfuss.2012
+    - Rauchfuss.2010
+
+
+    
