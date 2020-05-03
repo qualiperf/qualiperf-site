@@ -17,7 +17,6 @@
     "rollup-plugin-terser": "^5.1.2",
     "svelte": "^3.0.0",
     "svelte-fa": "^2.1.1",
-    "svelte-material-ui": "^1.0.0-beta.21",
     "svelte-preprocess": "^3.7.4"
   },
   "dependencies": {
