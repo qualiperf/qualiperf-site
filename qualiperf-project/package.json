@@ -1,0 +1,28 @@
+{
+  "name": "svelte-app",
+  "version": "1.0.0",
+  "scripts": {
+    "build": "rollup -c",
+    "dev": "rollup -c -w",
+    "start": "sirv public"
+  },
+  "devDependencies": {
+    "@rollup/plugin-commonjs": "11.0.2",
+    "@rollup/plugin-node-resolve": "^7.0.0",
+    "autoprefixer": "^9.7.6",
+    "node-sass": "^4.14.0",
+    "rollup": "^1.20.0",
+    "rollup-plugin-livereload": "^1.0.0",
+    "rollup-plugin-svelte": "^5.0.3",
+    "rollup-plugin-terser": "^5.1.2",
+    "svelte": "^3.0.0",
+    "svelte-fa": "^2.1.1",
+    "svelte-material-ui": "^1.0.0-beta.21",
+    "svelte-preprocess": "^3.7.4"
+  },
+  "dependencies": {
+    "@fortawesome/free-solid-svg-icons": "^5.13.0",
+    "rollup-plugin-postcss": "^3.1.1",
+    "sirv-cli": "^0.4.4"
+  }
+}

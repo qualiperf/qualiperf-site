@@ -14,7 +14,35 @@ docker-compose -f docker-compose-build.yml up
 ```
 
 
-## Resources
+# Resources
+## Svelte
+https://svelte.dev/
+
+https://madewithsvelte.com/svelte-material-ui
+
+Svelte Font awesome
+https://cweili.github.io/svelte-fa/?ref=madewithsvelte.com
+
+
+```
+npm install rollup-plugin-postcss
+
+npm install --save-dev svelte-material-ui
+npm install svelte-fa
+npm install @fortawesome/free-solid-svg-icons
+```
+
+SCSS preprocessor
+https://medium.com/@sean_27490/svelte-sapper-with-sass-271fff662da9
+```angular2
+npm i -D svelte-preprocess autoprefixer node-sass
+```
+
+
+## Password protection
+https://www.digitalocean.com/community/tutorials/how-to-set-up-password-authentication-with-nginx-on-ubuntu-14-04
+
+## Templates
 - templates: https://jekflix.rossener.com/
 
 ----
