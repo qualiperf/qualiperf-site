@@ -20,6 +20,13 @@ https://svelte.dev/
 
 https://madewithsvelte.com/svelte-material-ui
 
+https://stackoverflow.com/questions/59313371/how-could-i-integrate-materialize-css-and-javascript-components-into-svelte
+materialize
+https://materializecss.com/getting-started.html
+npm install materialize-css@next
+npm install material-design-icons
+npm install rollup-plugin-css-only
+
 Svelte Font awesome
 https://cweili.github.io/svelte-fa/?ref=madewithsvelte.com
 
