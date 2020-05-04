@@ -1,7 +1,6 @@
 <script>
     export let id = "P1";
     export let title = "Metabolic profiling of the hepatic sinusoid"
-    export let des
 
     import Tag from './Tag.svelte'
     import Fa from 'svelte-fa'

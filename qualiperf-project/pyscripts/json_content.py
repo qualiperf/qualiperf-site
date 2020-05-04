@@ -2,6 +2,7 @@ import yaml
 from typing import Dict
 from pathlib import Path
 from pprint import pprint
+import json
 
 import bibtexparser
 
@@ -39,12 +40,18 @@ def parse_all():
                     project["researchers"].append(rid)
 
     # load bibliography
-    entries = load_bibtex(path=content_path / "publications.bib")
-    print(entries)
+    # FIXME: bibliography cannot be read
+    # entries = load_bibtex(path=content_path / "publications2.bib")
+    # print(entries)
 
-    # pprint(researchers)
-    # print("-" * 80)
-    # pprint(projects)
+    pprint(researchers)
+    print("-" * 80)
+    pprint(projects)
+
+    with open(content_path / "projects.json", "w") as f_out:
+        json.dump(projects, f_out, indent=2)
+    with open(content_path / "researchers.json", "w") as f_out:
+        json.dump(researchers, f_out, indent=2)
 
 
 if __name__ == "__main__":
