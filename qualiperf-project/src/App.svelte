@@ -1,8 +1,8 @@
 <script>
 	import { onMount } from 'svelte';
 
-	let person_dict = null;
-	let researchers = null;
+	let researchers_dict = {};
+	let researchers = [];
 	let user = { loggedIn: false };
 
 	function checkPassword() {
@@ -25,11 +25,11 @@
         //photos = await res.json();
 
 		readTextFile("/content/researchers.json", function(text){
-			person_dict = JSON.parse(text);
-			researchers = Object.keys(person_dict).map(function(key){
-				return person_dict[key].id;
+			researchers_dict = JSON.parse(text);
+			researchers = Object.keys(researchers_dict).map(function(key){
+				return researchers_dict[key];
 			});
-			console.log(person_dict);
+			console.log(researchers_dict);
 			console.log(researchers);
 		});
 
@@ -88,9 +88,14 @@
 
 <main>
 	<h1>QualiPerf</h1>
+	<Tag tag="Experiments"/>
+	<Tag tag="Modeling"/>
+	<Tag tag="Data integration"/>
+	<Tag tag="Clinics"/>
 	<h2>Quantifying Liver Perfusion-Function Relationship in Complex Resection –
        <b>A Systems Medicine Approach</b>
 	</h2>
+
 	<div class="row">
 		<form class="col s12">
 			<div class="row">
@@ -103,25 +108,13 @@
 	</div>
 
 	<h1>Researchers</h1>
-
-	<Tag tag="Modeling"/>
-	<Tag tag="Experiments"/>
-	<Tag tag="Data integration"/>
-	<Tag tag="Clinics"/>
-
-	<p>{console.log(researchers)}</p>
-	{#each researchers as researcher (researcher.id)}
-		<!--
-		<Person {...researcher}/><br/>
-		-->
-			{researcher}
-	{/each}
-
-	<p>{researchers}</p>
-
-	<Person />
-
-
+	<div class="row">
+		{#each researchers as researcher (researcher.id)}
+			<div class="col s12 m8 l4">
+				<Person {...researcher}/>
+			</div>
+		{/each}
+	</div>
 
 	<h1>Projects</h1>
 	<Project />

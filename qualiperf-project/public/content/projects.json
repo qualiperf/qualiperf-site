@@ -10,18 +10,18 @@
     ],
     "summary": "The goal of QuaLiPerF is to gain a data-integrated, multi-scale understanding of the interplay between hepatic perfusion and function and its recovery after (e)PHx. Our innovative concept uses a systems medicine approach to ultimately improve planning of liver surgery. This approach consists of iterative model and data-based predictions and experimental and clinical validation based on the hypotheses that (i) inhomogeneous perfusion causes inhomogeneously distributed metabolic liver function; and (ii) an integrated perfusion-metabolism model for predicting spatially resolved liver function outperforms volume-based estimation of liver function.",
     "researchers": [
-      "Koenig",
       "Christ",
       "Dahmen",
+      "Herrmann",
+      "Koenig",
       "Marz",
+      "Rauchfuss",
       "Radde",
       "Reichenbach",
-      "Herrmann",
       "Ricken",
       "Schwen",
-      "Tautenhahn",
       "Settmacher",
-      "Rauchfuss"
+      "Tautenhahn"
     ]
   },
   "P1": {
@@ -88,8 +88,8 @@
     ],
     "summary": "Within the overarching goal of the research unit QuaLiPerF to gain a data-integrated, multi-scale understanding of the interplay between hepatic perfusion and function and its recovery after extended hepatectomy (ePHx), this subproject (P6) is devoted to experimental MRI investigations in rats. This subproject aims to establish a comprehensive MR imaging toolbox for small animal imaging at 9.4T and to provide MRI-based spatially resolved, multi-parametric quantitative in vivo information on liver size, function, and perfusion under various experimental conditions. More specifically, in this project, MRI examinations are performed on rats before and after portal vein ligation (PVL) and partial hepatectomy, and animals are monitored longitudinally during regeneration. In addition, the effects of a fat diet on the different MRI parameters, used to characterize the liver status, will also be investigated longitudinally. These data serve to monitor adaptations after PVL and the regenerative response of the remnant liver after ePHx and \u2013 together with complementary experimental and clinical data from the subprojects P1, P2, P4, and P9 of the research unit \u2013 form an important source of information for comparison of the predicted temporal changes provided by the mathematical models of the subprojects P3, P7 and P8 on the organ scale. Subproject P6 will also be in exchange with subproject P5, which aims to integrate the data into models on different scales based on statistical approaches. Upon completion of the first funding period of the research unit, a substantial body of experimental in vivo data will be available, which together with the iterative computational modeling and data integration will allow a better prediction of the recovery of liver function.",
     "researchers": [
-      "Reichenbach",
-      "Herrmann"
+      "Herrmann",
+      "Reichenbach"
     ]
   },
   "P7": {
@@ -122,9 +122,9 @@
     ],
     "summary": "Complex, extended liver resections (e)PHx pose a high risk of postoperative liver failure to the patient, especially in case of preexisting liver disease. We aim to improve our mechanistic understanding of the interplay between hepatic perfusion and function to an unprecedented level in order to allow individualized functional prediction for the planning of liver surgeries. We will achieve this goal by integrating systems biology methods and imaging techniques as well as multimodal, longitudinal personalized patient data. The project presented will design and initiate a proof of concept trial including patients subjected to extended liver resection. Selected patients (ECOG Performance Status 2/3, n=25/year) will undergo an extensive imaging (US, MRI, CT-scan), hemodynamic assessment (invasive blood pressure, ultrasound measured hemodynamics such as flow, pressure, and resistance index) and detailed assessment of hepatic function. Quantitative time course data of liver function tests (LiMON/LiMAx) together with corresponding anthropometric information, patient history, and lifestyle information will be provided to organ and tissue computational models for multi-scale and multi-modal integration. Total liver volume and hepatic perfusion will be provided for input into tissue- and organ-scale models. Fasting plasma biochemistry (ALT; AST; insulin; glucose; glucagon; lipid profile, e.g., triglycerides and free fatty acids), and oral glucose tolerance tests (quantitative time courses of glucose and insulin after glucose challenge) representing whole-body carbohydrate and lipid metabolism will be provided for tissue models of simulation. Quantitative/qualitative data on heterogeneity of perfusion and fat content on the organ level will be provided for organ-scale models in cooperation with quantitative image analysis projects. Tissue samples will be provided for quantitative histological analysis, -omics, microbiome, and metabolic profiling also needed for input into tissue- and organ-scale models. Additionally, these are needed to generate individualized models simulating the postoperative clinical course after liver surgery. The ultimate goal of this project is to improve prediction of regeneration after liver resection by a better understanding of liver perfusion and liver function based on a computational multi-scale model of simulation.",
     "researchers": [
-      "Tautenhahn",
+      "Rauchfuss",
       "Settmacher",
-      "Rauchfuss"
+      "Tautenhahn"
     ]
   },
   "DMP": {
