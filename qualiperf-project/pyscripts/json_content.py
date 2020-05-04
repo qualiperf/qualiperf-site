@@ -48,6 +48,15 @@ def parse_all():
     print("-" * 80)
     pprint(projects)
 
+    # create json data in javascript
+    lines = [
+        f"export const projects = {projects};",
+        f"export const researchers = {researchers};"
+    ]
+    with open(content_path.parent.parent / "src" / "data.js", "w") as f_out:
+        f_out.write("\n".join(lines))
+
+
     with open(content_path / "projects.json", "w") as f_out:
         json.dump(projects, f_out, indent=2)
     with open(content_path / "researchers.json", "w") as f_out:
