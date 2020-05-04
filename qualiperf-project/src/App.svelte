@@ -50,11 +50,14 @@
 		</form>
 	</div>
 
+	<h1>Researchers</h1>
 	<Tag tag="Modeling"/>
 	<Tag tag="Experiments"/>
 	<Tag tag="Data integration"/>
 	<Tag tag="Clinics"/>
 	<Person />
+
+	<h1>Projects</h1>
 	<Project />
 
 </main>
