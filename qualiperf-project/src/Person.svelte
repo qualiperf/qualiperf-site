@@ -44,8 +44,6 @@
                     </div>
                 {/each}<br/>
 
-
-
                 </td>
             </tr>
         </table>

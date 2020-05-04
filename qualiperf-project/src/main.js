@@ -6,13 +6,16 @@ import '../public/global.css'
 // import js stuff too
 import '../node_modules/materialize-css/dist/js/materialize'
 
+
+
+
+
 // init material plugins
 M.AutoInit()
 
 const app = new App({
 	target: document.body,
 	props: {
-		name: 'world'
 	}
 });
 
