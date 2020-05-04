@@ -1,4 +1,10 @@
 <script>
+    // import js stuff too
+    import '../node_modules/materialize-css/dist/js/materialize'
+
+    // init material plugins
+    M.AutoInit()
+
     import {onMount, onDestroy} from 'svelte';
     import { projects, researchers } from './data.js'
 
@@ -64,11 +70,12 @@
 
     {#if login}
         <div class="row">
+
     <h1>Researchers</h1>
     <div class="row">
-        {#each researchers_values as researcher (researcher.id)}
+        {#each researchers_values as person (person.id)}
             <div class="col s12 m12 l4">
-                <Person {...researcher}/>
+                <Person {person}/>
             </div>
         {/each}
     </div>

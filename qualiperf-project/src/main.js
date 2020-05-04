@@ -7,11 +7,12 @@ import '../public/global.css'
 import '../node_modules/materialize-css/dist/js/materialize'
 
 
-
-
-
 // init material plugins
 M.AutoInit()
+document.addEventListener('DOMContentLoaded', function() {
+	var elems = document.querySelectorAll('.modal');
+	var instances = M.Modal.init(elems);
+});
 
 const app = new App({
 	target: document.body,

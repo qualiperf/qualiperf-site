@@ -1,18 +1,17 @@
 <script>
-    export let id = 'Koenig';
-    export let title = 'Dr. rer. nat.';
-    export let name = 'Matthias König';
-    export let institute = 'Humboldt-University Berlin, Institute for Theoretical Biology, Institute for Biology, Systems Medicine of the Liver Lab';
-    export let orcid = '0000-0003-1725-179X';
-    export let image = null
-    export let websites = ['https://livermetabolism.com/cv/', 'https://github.com/matthiaskoenig/']
-    export let projects = ['Qualiperf', 'P3']
-    export let tags = ['Modeling', 'Data integration']
-    export let publications = ["Berndt2018", "Medley2018"]
-
+    export let person = {
+        id: 'Koenig',
+        title: 'Dr. rer. nat.',
+        name: 'Matthias König',
+        institute: 'Humboldt-University Berlin, Institute for Theoretical Biology, Institute for Biology, Systems Medicine of the Liver Lab',
+        image: null,
+        websites: ['https://livermetabolism.com/cv/', 'https://github.com/matthiaskoenig/'],
+        projects: ['Qualiperf', 'P3'],
+        tags: ['Modeling', 'Data integration'],
+    }
     import Fa from 'svelte-fa'
     import {faExternalLinkAlt} from '@fortawesome/free-solid-svg-icons'
-
+    import PersonDetail from './PersonDetail.svelte'
     import Tag from './Tag.svelte'
 </script>
 <style>
@@ -25,32 +24,48 @@
 
 <div class="card medium">
     <div class="card-content">
-        <span class="card-title"><i>{title}</i> {name}
+        <span class="card-title"><i>{person.title}</i> {person.name}
         </span>
-        <a class="btn-floating btn-small color-orange"
-           title="Details"><i class="material-icons">add</i></a>
-        {#if image!=null}
-            <img src="content/people/{id}.png" width="100"/>
+        <a class="btn-floating btn-small color-orange modal-trigger"
+           title="More information" href="#modal1"><i class="material-icons">add</i></a>
+
+
+        <!-- Modal Structure -->
+        <div id="modal1" class="modal">
+            <div class="modal-content">
+                <h4>Modal Header</h4>
+                <p>A bunch of text</p>
+            </div>
+        </div>
+
+
+        {#if person.image!=null}
+            <img src="content/people/{person.image}" width="100"/>
         {:else}
             <img src="content/people/NoImage.png" width="100"/>
         {/if}
 
-        {#each tags as tag}
+        {#each person.tags as tag}
             <Tag {tag}/>
             <br/>
         {/each}<br/>
-        <p>{institute}</p>
+        <p>{person.institute}
+            {#each person.websites as website}
+                <a href="{website}">
+                    <Fa icon={faExternalLinkAlt}/>
+                </a>
+            {/each}
+        </p>
 
-        {#each projects as project}
+        {#each person.projects as project}
             <div class="chip">
                 {project}
             </div>
-        {/each}<br/>
-        {#each websites as website}
-            <a href="{website}">
-                <Fa icon={faExternalLinkAlt}/>
-            </a>
-        {/each}<br/>
+        {/each}
+
+
     </div>
 </div>
+
+
 

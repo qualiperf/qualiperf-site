@@ -32,12 +32,12 @@ def parse_all():
 
     # add people to projects
     for key in projects.keys():
-        projects[key]["researchers"] = []
+        projects[key]["people"] = []
     for rid, researcher in researchers.items():
         for pid, project in projects.items():
             for pid_r in researcher['projects']:
                 if pid == pid_r:
-                    project["researchers"].append(rid)
+                    project["people"].append(rid)
 
     # load bibliography
     # FIXME: bibliography cannot be read
