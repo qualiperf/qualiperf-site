@@ -18,7 +18,7 @@ volumes:
 
 services:
 
-  frontend:
+  svelte:
     build:
       context: ./qualiperf-project
       dockerfile: Dockerfile-production
@@ -37,4 +37,4 @@ services:
       - ./nginx/config/conf.d:/etc/nginx/conf.d
       - svelte_dist:/svelte
     depends_on:
-      - frontend
+      - svelte
