@@ -13,13 +13,17 @@
 
 </script>
 <style>
-
+    img {
+        object-fit: cover;
+        width:230px;
+        height:230px;
+    }
     .card-h {
-        color: #ff3e00;
+        height: 700px;
     }
 </style>
 
-<div class="card">
+<div class="card card-h">
 
     <div class="card-image">
         <img src="content/icons/Icon_{id}.png">
@@ -29,11 +33,17 @@
     </div>
 
     <div class="card-content">
-        <span class="card-title"><b>{id}</b> {title}</span>
         {#each tags as tag}
             <Tag {tag}/>
         {/each}
+        <span class="card-title"><b>{id}</b> {title}</span>
         <p>{summary.substring(0, 300) + "..."}</p>
+        <!--
+        {#each researchers as researcher}
+            <img src="content/people/{researcher.id}.png" height="30">
+        {/each}
+        -->
+
     </div>
 </div>
 
