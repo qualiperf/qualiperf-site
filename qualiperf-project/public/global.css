@@ -25,8 +25,13 @@ h2 {
 
 
 a {
-	color: rgb(0,100,200);
+	color: #ff3e00;
 	text-decoration: none;
+}
+
+.color-orange {
+	color: #ff3e00;
+	background-color: #ff3e00;
 }
 
 a:hover {
@@ -34,7 +39,7 @@ a:hover {
 }
 
 a:visited {
-	color: rgb(0,80,160);
+	color: #ff3e00;
 }
 
 label {

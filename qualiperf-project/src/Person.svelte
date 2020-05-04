@@ -11,49 +11,46 @@
     export let publications = ["Berndt2018", "Medley2018"]
 
     import Fa from 'svelte-fa'
-    import { faFlag } from '@fortawesome/free-solid-svg-icons'
+    import {faExternalLinkAlt} from '@fortawesome/free-solid-svg-icons'
 
     import Tag from './Tag.svelte'
 </script>
 <style>
-
+    .color-orange {
+        color: #ff3e00;
+        background-color: #ff3e00;
+    }
 </style>
 
 
-<div class="card small">
+<div class="card medium">
     <div class="card-content">
         <span class="card-title"><i>{title}</i> {name}
         </span>
-        <table>
-            <tr>
-                <td>{#if image!=null}
-                    <img src="content/people/{id}.png" width="100"/>
-                    {:else}
-                    <img src="content/people/NoImage.png" width="100"/>
-                    {/if}
-                    <a class="btn-floating btn-small red"
-                       title="Details"><i class="material-icons">add</i></a>
-                </td>
-                <td>
-                {#each tags as tag}
-                    <Tag {tag}/><br/>
-                {/each}<br/>
-                {#each projects as project}
-                    <div class="chip">
-                        {project}
-                    </div>
-                {/each}<br/>
+        <a class="btn-floating btn-small color-orange"
+           title="Details"><i class="material-icons">add</i></a>
+        {#if image!=null}
+            <img src="content/people/{id}.png" width="100"/>
+        {:else}
+            <img src="content/people/NoImage.png" width="100"/>
+        {/if}
 
-                </td>
-            </tr>
-        </table>
-        {institute}
+        {#each tags as tag}
+            <Tag {tag}/>
+            <br/>
+        {/each}<br/>
+        <p>{institute}</p>
 
-        <!--
-        <div class="chip">
-            <img src="content/people/{id}.png" width="50" alt="Contact Person">
-            {name}
-        </div>
-        -->
+        {#each projects as project}
+            <div class="chip">
+                {project}
+            </div>
+        {/each}<br/>
+        {#each websites as website}
+            <a href="{website}">
+                <Fa icon={faExternalLinkAlt}/>
+            </a>
+        {/each}<br/>
     </div>
 </div>
+

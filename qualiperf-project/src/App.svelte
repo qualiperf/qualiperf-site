@@ -61,7 +61,9 @@
         </form>
     </div>
     {/if}
+
     {#if login}
+        <div class="row">
     <h1>Researchers</h1>
     <div class="row">
         {#each researchers_values as researcher (researcher.id)}
@@ -70,11 +72,12 @@
             </div>
         {/each}
     </div>
+        </div>
 
     <h1>Projects</h1>
     <div class="row">
         {#each projects_values as project (project.id)}
-            <div class="col s12 m12 l4">
+            <div class="col s12 m6 l4">
                 <Project {...project}/>
             </div>
         {/each}
@@ -96,6 +99,7 @@
         font-size: 4em;
         font-weight: 100;
     }
+
 
     h2 {
         font-size: 2em;
