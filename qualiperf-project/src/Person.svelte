@@ -21,10 +21,8 @@
 
 <div class="card small">
     <div class="card-content">
-        <span class="card-title"><i>{title}</i> {name}</span>
-        <a class="btn-floating halfway-fab waves-effect waves-light red"
-           title="More information">
-            <i class="material-icons">add</i></a>
+        <span class="card-title"><i>{title}</i> {name}
+        </span>
         <table>
             <tr>
                 <td>{#if image!=null}
@@ -32,16 +30,26 @@
                     {:else}
                     <img src="content/people/NoImage.png" width="100"/>
                     {/if}
+                    <a class="btn-floating btn-small red"
+                       title="Details"><i class="material-icons">add</i></a>
                 </td>
                 <td>
                 {#each tags as tag}
                     <Tag {tag}/><br/>
-                {/each}
+                {/each}<br/>
+                {#each projects as project}
+                    <div class="chip">
+                        {project}
+                    </div>
+                {/each}<br/>
+
+
+
                 </td>
             </tr>
         </table>
+        {institute}
 
-        {institute}<br/>
         <!--
         <div class="chip">
             <img src="content/people/{id}.png" width="50" alt="Contact Person">
