@@ -51,15 +51,21 @@ cd /var/git/qualiperf-site
 cd /var/git/qualiperf-site
 git pull
 
-docker-compose -f docker-compose-production.yml build --no-cache
-docker-compose -f docker-compose-production.yml up --detach
-
-# stop nginx
-docker-compose down
 # build web content
-docker-compose -f docker-compose-build.yml up
+docker-compose -f docker-compose-production.yml build --no-cache
 # start nginx service
-docker-compose up --build -d
+docker-compose -f docker-compose-production.yml up --detach
+```
+
+### server configuration
+```
+sudo cp /var/git/qualiperf-site/nginx/qualiperf.de /etc/nginx/sites-available/
+```
+activation
+```
+sudo ln -s /etc/nginx/sites-available/qualiperf.de /etc/nginx/sites-enabled/
+sudo service nginx restart
+sudo service nginx status
 ```
 
 
