@@ -4,14 +4,59 @@ Code and material for static site at [https://qualiperf.de/](https://qualiperf.d
 ## Local development
 ### Run development server
 ```
-docker-compose -f docker-compose-serve.yml up
+npm run dev
 ```
 Change the web content in the `./app/` folder.
 
 ### Build web content
 ```
-docker-compose -f docker-compose-build.yml up
+npm run build
 ```
+### Deployment
+
+### HTTPS certificates
+#### Initial certificates & renewal
+```bash
+# access server
+ssh h2389049.stratoserver.net
+# https certificates
+sudo add-apt-repository ppa:certbot/certbot
+sudo apt-get update
+sudo apt-get install -y certbot
+
+# initial certificates
+cd /home/mkoenig/git/livermetabolism-site
+docker-compose down
+sudo certbot certonly qualiperf.de www.qualiperf.de
+
+
+# certificate renewal 
+cd /home/mkoenig/git/livermetabolism-site
+docker-compose down
+sudo certbot renew
+docker-compose up --build -d
+```
+
+
+### deploy
+```bash
+# access server
+ssh h2389049.stratoserver.net
+
+# download code
+mkdir /home/mkoenig/git
+git clone https://github.com/matthiaskoenig/livermetabolism-site
+# get latest code
+cd /home/mkoenig/git/livermetabolism-site
+git pull
+# stop nginx
+docker-compose down
+# build web content
+docker-compose -f docker-compose-build.yml up
+# start nginx service
+docker-compose up --build -d
+```
+
 
 
 # Resources

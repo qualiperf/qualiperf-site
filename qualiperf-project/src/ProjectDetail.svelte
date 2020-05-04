@@ -13,7 +13,7 @@
 
 <span class="card-title"><b>{project.id} {project.title}</b></span>
 <br />
-<img src="content/icons/Icon_{project.id}.png"><br />
+<img src="content/icons/Icon_{project.id}.png" alt="{project.id}"><br />
 {#each project.tags as tag}
     <Tag {tag}/>
 {/each}
@@ -25,7 +25,7 @@
 {#each project.people as pid}
     <div class="row">
         <div class="col s4 m4 l4">
-            <img src="content/people/{pid}.png" height="100">
+            <img src="content/people/{pid}.png" height="100" alt="{pid}">
             <a class="btn-floating btn-small color-orange modal-trigger"
                title="More information" href="#modal{pid}"><i class="material-icons">add</i></a>
 

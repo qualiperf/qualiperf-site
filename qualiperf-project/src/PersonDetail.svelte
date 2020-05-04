@@ -25,11 +25,7 @@
 </style>
 
 <span class="card-title"><i>{person.title}</i><br /> <b>{person.name}</b></span>
-{#if person.image!=null}
-    <img src="content/people/{person.image}" width="200"/>
-{:else}
-    <img src="content/people/NoImage.png" width="100"/>
-{/if}
+<img src="content/people/{person.id}.png" width="200" alt="{person.name}"/>
 
 {#each person.tags as tag}
     <Tag {tag}/>
@@ -50,7 +46,7 @@
 {#each person.projects as pid}
     <div class="row">
         <div class="col s4 m4 l4">
-            <img src="content/icons/Icon_{pid}.png" height="100">
+            <img src="content/icons/Icon_{pid}.png" height="100" alt="{pid}">
         </div>
         <div class="col s6 m6 l6">
             <b>{pid}</b> {projects[pid].title}

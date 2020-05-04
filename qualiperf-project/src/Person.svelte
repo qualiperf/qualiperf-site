@@ -37,7 +37,7 @@
             </div>
         </div>
 
-        <img src="content/people/{person.id}.png" width="100"/>
+        <img src="content/people/{person.id}.png" width="100" alt="{person.name}"/>
 
         {#each person.tags as tag}
             <Tag {tag}/>

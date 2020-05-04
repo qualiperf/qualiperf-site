@@ -1,18 +1,5 @@
 import { writable } from 'svelte/store';
 
-export function readTextFile(file, callback) {
-    var rawFile = new XMLHttpRequest();
-    rawFile.overrideMimeType("application/json");
-    rawFile.open("GET", file, true);
-    rawFile.onreadystatechange = function () {
-        if (rawFile.readyState === 4 && rawFile.status == "200") {
-            callback(rawFile.responseText);
-        }
-    }
-    rawFile.send(null);
-}
+export const logout = writable(false);
 
-
-export const researchers_dict = writable({});
-export const projects_dict = writable({});
 

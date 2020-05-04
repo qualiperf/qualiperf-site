@@ -1,9 +1,20 @@
 <script>
     // import js stuff too
     import '../node_modules/materialize-css/dist/js/materialize'
+    import { logout } from './stores.js';
+    $logout = false;
+    console.log("logout: " + $logout)
 
     // init material plugins
     M.AutoInit()
+
+    document.addEventListener('DOMContentLoaded', function() {
+        var elems = document.querySelectorAll('.modal');
+        var options = {
+            opacity: 0.8
+        }
+        var instances = M.Modal.init(elems, options);
+    });
 
     import {onMount, onDestroy} from 'svelte';
     import {projects, researchers} from './data.js'
@@ -13,22 +24,20 @@
             return d[key];
         });
     }
-
     const researchers_values = values(researchers);
     const projects_values = values(projects);
 
     // user management
     let password = ""
-    let login = true
 
     function checkPassword(event) {
-        //console.log("password: " + password)
+        console.log("password: " + password)
         if (password === "qualiperf2020") {
-            login = true
+            $logout = false
         } else {
-            login = false
+            $logout = true
         }
-        //console.log("user: " + user)
+        console.log("login: " + !$logout)
     }
 
     import Person from './Person.svelte'
@@ -56,7 +65,7 @@
         {/each}
     </div>
 
-    {#if !login}
+    {#if $logout}
         <div class="row">
             <form class="col s12">
                 <div class="row">
@@ -71,7 +80,7 @@
         </div>
     {/if}
 
-    {#if login}
+    {#if !$logout}
         <div class="row">
 
             <h1>Projects</h1>
