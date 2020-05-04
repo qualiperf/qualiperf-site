@@ -3,6 +3,9 @@
 
 	let researchers_dict = {};
 	let researchers = [];
+	let projects_dict = {};
+	let projects = [];
+
 	let user = { loggedIn: false };
 
 	function checkPassword() {
@@ -21,9 +24,6 @@
 		rawFile.send(null);
 	}
     onMount(async () => {
-        // const res = await fetch(`https://jsonplaceholder.typicode.com/photos?_limit=20`);
-        //photos = await res.json();
-
 		readTextFile("/content/researchers.json", function(text){
 			researchers_dict = JSON.parse(text);
 			researchers = Object.keys(researchers_dict).map(function(key){
@@ -33,24 +33,15 @@
 			console.log(researchers);
 		});
 
+		readTextFile("/content/projects.json", function(text){
+			projects_dict = JSON.parse(text);
+			projects = Object.keys(projects_dict).map(function(key){
+				return projects_dict[key];
+			});
+			console.log(projects_dict);
+			console.log(projects);
+		});
     });
-
-	//
-
-
-	/*
-	var project_dict = null;
-	readTextFile("/content/projects.json", function(text){
-		project_dict = JSON.parse(text);
-		console.log(project_dict);
-	});
-	// get values
-	var projects = Object.keys(project_dict).map(function(key){
-		return project_dict[key];
-	});
-	console.log(projects);
-	 */
-
 
 	import Fa from 'svelte-fa'
 	import { faFlag } from '@fortawesome/free-solid-svg-icons'
@@ -95,6 +86,11 @@
 	<h2>Quantifying Liver Perfusion-Function Relationship in Complex Resection –
        <b>A Systems Medicine Approach</b>
 	</h2>
+	{#each researchers as researcher (researcher.id)}
+		{#if researcher.image!=null}
+			<img src="content/people/{researcher.id}.png" width="50"/>
+		{/if}
+	{/each}
 
 	<div class="row">
 		<form class="col s12">
@@ -117,7 +113,13 @@
 	</div>
 
 	<h1>Projects</h1>
-	<Project />
+	<div class="row">
+		{#each projects as project (project.id)}
+			<div class="col s12 m8 l4">
+				<Project {...project}/>
+			</div>
+		{/each}
+	</div>
 
 </main>
 
