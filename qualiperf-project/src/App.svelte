@@ -1,5 +1,11 @@
 <script>
-	export let name;
+	let user = { loggedIn: false };
+
+	function checkPassword() {
+		user.loggedIn = !user.loggedIn;
+	}
+
+
 	import Fa from 'svelte-fa'
 	import { faFlag } from '@fortawesome/free-solid-svg-icons'
 	import Person from './Person.svelte'
@@ -42,7 +48,7 @@
 	<div class="row">
 		<form class="col s12">
 			<div class="row">
-				<div class="input-field col s12">
+				<div class="input-field col s6">
 					<input id="password" type="password" class="validate">
 					<label for="password">Password</label>
 				</div>
@@ -51,11 +57,14 @@
 	</div>
 
 	<h1>Researchers</h1>
+	<!--
 	<Tag tag="Modeling"/>
 	<Tag tag="Experiments"/>
 	<Tag tag="Data integration"/>
 	<Tag tag="Clinics"/>
+	-->
 	<Person />
+
 
 	<h1>Projects</h1>
 	<Project />
