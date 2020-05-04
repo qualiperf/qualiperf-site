@@ -1,0 +1,51 @@
+import yaml
+from typing import Dict
+from pathlib import Path
+from pprint import pprint
+
+import bibtexparser
+
+content_path = Path(__file__).parent.parent / "public" / "content"
+
+
+def load_yaml(path: Path) -> Dict:
+    """Parse people information."""
+    with open(path, "r") as f_yaml:
+        data = yaml.load(f_yaml, Loader=yaml.FullLoader)
+    return data
+
+
+def load_bibtex(path: Path):
+    with open(path, "r") as bibtex_file:
+        bib_database = bibtexparser.load(bibtex_file)
+
+    return bib_database.entries
+
+
+def parse_all():
+    data = load_yaml(path=content_path / "researchers.yml")
+    researchers = {p['id']: p for p in data}
+
+    data = load_yaml(path=content_path / "projects.yml")
+    projects = {p['id']: p for p in data}
+
+    # add people to projects
+    for key in projects.keys():
+        projects[key]["researchers"] = []
+    for rid, researcher in researchers.items():
+        for pid, project in projects.items():
+            for pid_r in researcher['projects']:
+                if pid == pid_r:
+                    project["researchers"].append(rid)
+
+    # load bibliography
+    entries = load_bibtex(path=content_path / "publications.bib")
+    print(entries)
+
+    # pprint(researchers)
+    # print("-" * 80)
+    # pprint(projects)
+
+
+if __name__ == "__main__":
+    parse_all()

@@ -48,7 +48,7 @@
 	<div class="row">
 		<form class="col s12">
 			<div class="row">
-				<div class="input-field col s6">
+				<div class="input-field">
 					<input id="password" type="password" class="validate">
 					<label for="password">Password</label>
 				</div>

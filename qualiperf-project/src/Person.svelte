@@ -22,6 +22,9 @@
         <div class="card">
         <div class="card-content">
             <span class="card-title">{title} {name}</span>
+            <a class="btn-floating halfway-fab waves-effect waves-light red"
+               title="More information">
+                <i class="material-icons">add</i></a>
             <table>
                 <tr>
                     <td><img src="content/people/{id}.png" width="100"/><td>
@@ -32,6 +35,7 @@
                     </td>
                 </tr>
             </table>
+
             {institute}<br/>
             <!--
             <div class="chip">
