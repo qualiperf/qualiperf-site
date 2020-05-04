@@ -1,15 +1,17 @@
 <script>
-    export let id = 'Koenig';
-    export let title = 'Dr. rer. nat.';
-    export let name = 'Matthias König';
-    export let institute = 'Humboldt-University Berlin, Institute for Theoretical Biology, Institute for Biology, Systems Medicine of the Liver Lab';
-    export let orcid = '0000-0003-1725-179X';
-    export let image = null
-    export let websites = ['https://livermetabolism.com/cv/', 'https://github.com/matthiaskoenig/']
-    export let projects = ['Qualiperf', 'P3']
-    export let tags = ['Modeling', 'Data integration']
-    export let publications = ["Berndt2018", "Medley2018"]
+    export let person = {
+        id: 'Koenig',
+        title: 'Dr. rer. nat.',
+        name: 'Matthias König',
+        institute: 'Humboldt-University Berlin, Institute for Theoretical Biology, Institute for Biology, Systems Medicine of the Liver Lab',
+        image: null,
+        websites: ['https://livermetabolism.com/cv/', 'https://github.com/matthiaskoenig/'],
+        projects: ['Qualiperf', 'P3'],
+        tags: ['Modeling', 'Data integration'],
+        publications: []
+    }
 
+    import { projects, researchers } from './data.js'
     import Fa from 'svelte-fa'
     import {faExternalLinkAlt} from '@fortawesome/free-solid-svg-icons'
 
@@ -22,28 +24,47 @@
     }
 </style>
 
-
-
-{#if image!=null}
-    <img src="content/people/{id}.png" width="100"/>
+<span class="card-title"><i>{person.title}</i><br /> <b>{person.name}</b></span>
+{#if person.image!=null}
+    <img src="content/people/{person.image}" width="200"/>
 {:else}
     <img src="content/people/NoImage.png" width="100"/>
 {/if}
 
-{#each tags as tag}
+{#each person.tags as tag}
     <Tag {tag}/>
-    <br/>
-{/each}<br/>
-<p>{institute}
-    {#each websites as website}
+{/each}
+<br/>
+<p>{person.institute}</p>
+<p>
+    {#each person.websites as website}
         <a href="{website}">
             <Fa icon={faExternalLinkAlt}/>
         </a>
     {/each}
 </p>
+<br />
+<span class="card-title">Projects</span>
 
-{#each projects as project}
-    <div class="chip">
-        {project}
+
+{#each person.projects as pid}
+    <div class="row">
+        <div class="col s4 m4 l4">
+            <img src="content/icons/Icon_{pid}.png" height="100">
+        </div>
+        <div class="col s8 m8 l8">
+            <b>{pid}</b> {projects[pid].title}
+        </div>
     </div>
 {/each}
+
+
+
+<span class="card-title">Publications</span>
+<ul>
+{#each person.publications as publication}
+    <li>{publication}</li>
+{/each}
+</ul>
+
+

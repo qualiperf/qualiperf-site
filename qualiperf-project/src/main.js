@@ -11,7 +11,10 @@ import '../node_modules/materialize-css/dist/js/materialize'
 M.AutoInit()
 document.addEventListener('DOMContentLoaded', function() {
 	var elems = document.querySelectorAll('.modal');
-	var instances = M.Modal.init(elems);
+	var options = {
+		opacity: 0.8
+	}
+	var instances = M.Modal.init(elems, options);
 });
 
 const app = new App({

@@ -9,6 +9,8 @@
         projects: ['Qualiperf', 'P3'],
         tags: ['Modeling', 'Data integration'],
     }
+    import { projects, researchers } from './data.js'
+
     import Fa from 'svelte-fa'
     import {faExternalLinkAlt} from '@fortawesome/free-solid-svg-icons'
     import PersonDetail from './PersonDetail.svelte'
@@ -24,20 +26,16 @@
 
 <div class="card medium">
     <div class="card-content">
-        <span class="card-title"><i>{person.title}</i> {person.name}
-        </span>
+        <span class="card-title"><i>{person.title}</i> {person.name}</span>
         <a class="btn-floating btn-small color-orange modal-trigger"
-           title="More information" href="#modal1"><i class="material-icons">add</i></a>
-
+           title="More information" href="#modal{person.id}"><i class="material-icons">add</i></a>
 
         <!-- Modal Structure -->
-        <div id="modal1" class="modal">
+        <div id="modal{person.id}" class="modal">
             <div class="modal-content">
-                <h4>Modal Header</h4>
-                <p>A bunch of text</p>
+                <PersonDetail {person}/>
             </div>
         </div>
-
 
         {#if person.image!=null}
             <img src="content/people/{person.image}" width="100"/>
@@ -57,9 +55,9 @@
             {/each}
         </p>
 
-        {#each person.projects as project}
+        {#each person.projects as pid}
             <div class="chip">
-                {project}
+                {pid}
             </div>
         {/each}
 
