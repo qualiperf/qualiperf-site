@@ -1,0 +1,40 @@
+# -----------------------------------------------------------------------------
+# DOCKER COMPOSE DEPLOYMENT
+# -----------------------------------------------------------------------------
+# set environment variables on server:
+#     set -a && source .env.
+# setup or purge
+#     ./docker-purge.sh
+# update
+#     ./docker-update.sh
+# -----------------------------------------------------------------------------
+version: '3'
+
+volumes:
+  svelte_dist:
+    driver: local
+  node_modules:
+    driver: local
+
+services:
+
+  frontend:
+    build:
+      context: ./qualiperf-project
+      dockerfile: Dockerfile-production
+    command: tail -f /dev/null
+    volumes:
+      - ./qualiperf-project:/app
+      - node_modules:/app/node_modules/
+      - svelte_dist:/svelte
+
+  nginx:
+    restart: always
+    image: nginx:1.17.7
+    ports:
+      - 8887:80
+    volumes:
+      - ./nginx/config/conf.d:/etc/nginx/conf.d
+      - svelte_dist:/svelte
+    depends_on:
+      - frontend

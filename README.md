@@ -18,25 +18,25 @@ npm run build
 #### Initial certificates & renewal
 ```bash
 # access server
-ssh h2389049.stratoserver.net
+ssh 141.20.66.64
+
 # https certificates
 sudo add-apt-repository ppa:certbot/certbot
 sudo apt-get update
 sudo apt-get install -y certbot
 
 # initial certificates
-cd /home/mkoenig/git/livermetabolism-site
-docker-compose down
-sudo certbot certonly qualiperf.de www.qualiperf.de
-
+sudo service nginx stop
+sudo certbot certonly 
+-> qualiperf.de www.qualiperf.de
+-> /etc/letsencrypt/live/qualiperf.de/fullchain.pem
+sudo service nginx start
 
 # certificate renewal 
-cd /home/mkoenig/git/livermetabolism-site
-docker-compose down
+sudo service nginx stop
 sudo certbot renew
-docker-compose up --build -d
+sudo service nginx start
 ```
-
 
 ### deploy
 ```bash
@@ -44,11 +44,16 @@ docker-compose up --build -d
 ssh h2389049.stratoserver.net
 
 # download code
-mkdir /home/mkoenig/git
-git clone https://github.com/matthiaskoenig/livermetabolism-site
+cd /var/git
+git clone https://github.com/qualiperf/qualiperf-site.git
+cd /var/git/qualiperf-site
 # get latest code
-cd /home/mkoenig/git/livermetabolism-site
+cd /var/git/qualiperf-site
 git pull
+
+docker-compose -f docker-compose-production.yml build --no-cache
+docker-compose -f docker-compose-production.yml up --detach
+
 # stop nginx
 docker-compose down
 # build web content
