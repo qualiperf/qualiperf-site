@@ -26,8 +26,7 @@
   name: 'Bruno Christ'
   institute: 'University of Leipzig Medical Center, Department of Visceral, Transplant, Thoracic and Vascular Surgery, Cell Transplantation/ Molecular Hepatology Lab'
   orcid: '0000-0001-8213-9548'
-  homepage:
-    - ''
+  homepage: []
   projects:
     - 'Qualiperf'
     - 'P1'
@@ -49,9 +48,7 @@
   institute: 'Experimental Transplantation Surgery, Department of General, Vascular and
 Visceral Surgery, Jena University Hospital'
   orcid: '0000-0003-3483-3388'
-  homepage:
-    - ''
-    - ''
+  homepage: []
   projects:
     - 'Qualiperf'
     - 'P2'
@@ -72,9 +69,7 @@ Visceral Surgery, Jena University Hospital'
   name: 'Manja Marz'
   institute: 'RNA Bioinformatics and High-Throughput Analysis, Faculty of Mathematics and Computer Science, Friedrich Schiller University Jena'
   orcid: ''
-  homepage:
-    - ''
-    - ''
+  homepage: []
   projects:
     - 'Qualiperf'
     - 'P4'
@@ -95,9 +90,7 @@ Visceral Surgery, Jena University Hospital'
   name: 'Nicole Erika Radde'
   institute: 'Faculty of Engineering Design, Production Engineering and Automotive Engineering, Institute for Systems Theory and Automatic Control, University of Stuttgart'
   orcid: ''
-  homepage:
-    - ''
-    - ''
+  homepage: []
   projects:
     - 'Qualiperf'
     - 'P5'
@@ -119,9 +112,7 @@ Visceral Surgery, Jena University Hospital'
   name: 'Jürgen R. Reichenbach'
   institute: 'Jena University Hospital, Institute of Diagnostic and Interventional Radiology, Medical Physics Group'
   orcid: ''
-  homepage:
-    - ''
-    - ''
+  homepage: []
   projects:
     - 'Qualiperf'
     - 'P6'
@@ -143,9 +134,7 @@ Visceral Surgery, Jena University Hospital'
   name: 'Karl-Heinz Herrmann'
   institute: 'Jena University Hospital, Institute of Diagnostic and Interventional Radiology, Medical Physics Group'
   orcid: ''
-  homepage:
-    - ''
-    - ''
+  homepage: []
   projects:
     - 'Qualiperf'
     - 'P6'
@@ -167,9 +156,7 @@ Visceral Surgery, Jena University Hospital'
   name: 'Tim Ricken'
   institute: 'Faculty of Aerospace Engineering and Geodesy, Institute of Mechanics, Structural Analysis and Dynamics, University of Stuttgart'
   orcid: '0000-0001-8515-5009'
-  homepage:
-    - ''
-    - ''
+  homepage: []
   projects:
     - 'Qualiperf'
     - 'P7'
@@ -214,8 +201,7 @@ Visceral Surgery, Jena University Hospital'
   name: 'Hans-Michael Tautenhahn'
   institute: 'Jena University Hospital, Department of General, Visceral and Vascular Surgery'
   orcid: ''
-  homepage:
-    - ''
+  homepage: []
   projects:
     - 'Qualiperf'
     - 'P9'
@@ -237,8 +223,7 @@ Visceral Surgery, Jena University Hospital'
   name: 'Utz Settmacher'
   institute: 'Jena University Hospital, Department of General, Visceral and Vascular Surgery'
   orcid: ''
-  homepage:
-    - ''
+  homepage: []
   projects:
     - 'Qualiperf'
     - 'P9'
@@ -253,16 +238,13 @@ Visceral Surgery, Jena University Hospital'
     - Rauchfuss.2010
     - Kaufmann.2009
     - Kornberg.2009
-    
-    
-    
+
 - id: 'Rauchfuss'
   title: 'PD Dr. med., M.Sc.'
   name: 'Falk Rauchfuß'
   institute: 'Jena University Hospital, Department of General, Visceral and Vascular Surgery'
   orcid: ''
-  homepage:
-    - ''
+  homepage: []
   projects:
     - 'Qualiperf'
     - 'P9'
@@ -274,6 +256,3 @@ Visceral Surgery, Jena University Hospital'
     - Horn.2016
     - Rauchfuss.2012
     - Rauchfuss.2010
-
-
-    

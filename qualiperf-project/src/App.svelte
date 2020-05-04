@@ -4,6 +4,7 @@
 	import { faFlag } from '@fortawesome/free-solid-svg-icons'
 	import Person from './Person.svelte'
     import Project from './Project.svelte'
+	import Tag from './Tag.svelte'
 
 </script>
 
@@ -48,23 +49,11 @@
 			</div>
 		</form>
 	</div>
-	<div class="chip orange">
-		<Fa icon={faFlag} />
-		Modeling
-	</div>
-	<div class="chip green">
-		<Fa icon={faFlag} />
-		Experiments
-	</div>
-	<div class="chip blue">
-		<Fa icon={faFlag} />
-		Clinics
-	</div>
-	<div class="chip red">
-		<Fa icon={faFlag} />
-		Data integration
-	</div>
 
+	<Tag tag="Modeling"/>
+	<Tag tag="Experiments"/>
+	<Tag tag="Data integration"/>
+	<Tag tag="Clinics"/>
 	<Person />
 	<Project />
 
