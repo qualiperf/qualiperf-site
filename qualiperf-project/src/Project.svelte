@@ -1,14 +1,42 @@
 <script>
-    import { projects, researchers } from './data.js'
+    export let project = {
+        id: '',
+        title: '',
+        summary: '',
+        tags: [],
+        people:[],
+    }
 
-    export let id;
-    export let title;
-    export let summary;
-    export let tags = [];
-    export let people = [];
-
+    import ProjectDetail from './ProjectDetail.svelte'
     import Tag from './Tag.svelte'
 </script>
+
+
+<div class="card card-h">
+
+    <div class="card-image">
+        <a class="btn-floating halfway-fab waves-effect waves-light color-orange modal-trigger"
+           title="More information" href="#modal{project.id}">
+            <i class="material-icons">add</i></a>
+        <img src="content/icons/Icon_{project.id}.png">
+    </div>
+
+    <!-- Modal Structure -->
+    <div id="modal{project.id}" class="modal">
+        <div class="modal-content">
+            <ProjectDetail {project}/>
+        </div>
+    </div>
+
+    <div class="card-content">
+        {#each project.tags as tag}
+            <Tag {tag}/>
+        {/each}
+        <span class="card-title"><b>{project.id}</b> {project.title}</span>
+        <p>{project.summary.substring(0, 300) + "..."}</p>
+    </div>
+</div>
+
 <style>
     img {
         object-fit: cover;
@@ -23,39 +51,3 @@
         background-color: #ff3e00;
     }
 </style>
-
-<div class="card card-h">
-
-    <div class="card-image">
-        <a class="btn-floating halfway-fab waves-effect waves-light color-orange"
-           title="More information">
-            <i class="material-icons">add</i></a>
-        <img src="content/icons/Icon_{id}.png">
-    </div>
-
-
-    <div class="card-content">
-        <!--
-        {#each people as pid}
-            <img src="content/people/{researchers[pid].image}" height="30">
-        {/each}
-        -->
-
-        {#each tags as tag}
-            <Tag {tag}/>
-        {/each}
-        <span class="card-title"><b>{id}</b> {title}</span>
-        <p>{summary.substring(0, 300) + "..."}</p>
-
-        <!--
-        {#each researchers as researcher}
-            <img src="content/people/{researcher.id}.png" height="30">
-        {/each}
-        -->
-
-    </div>
-</div>
-
-
-
-

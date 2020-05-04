@@ -78,7 +78,7 @@
             <div class="row">
                 {#each projects_values as project (project.id)}
                     <div class="col s12 m6 l4">
-                        <Project {...project}/>
+                        <Project {project}/>
                     </div>
                 {/each}
             </div>

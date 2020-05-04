@@ -37,11 +37,7 @@
             </div>
         </div>
 
-        {#if person.image!=null}
-            <img src="content/people/{person.image}" width="100"/>
-        {:else}
-            <img src="content/people/NoImage.png" width="100"/>
-        {/if}
+        <img src="content/people/{person.id}.png" width="100"/>
 
         {#each person.tags as tag}
             <Tag {tag}/>

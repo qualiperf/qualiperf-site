@@ -52,8 +52,13 @@
         <div class="col s4 m4 l4">
             <img src="content/icons/Icon_{pid}.png" height="100">
         </div>
-        <div class="col s8 m8 l8">
+        <div class="col s6 m6 l6">
             <b>{pid}</b> {projects[pid].title}
+
+        </div>
+        <div class="col s2 m2 l2">
+            <a class="btn-floating btn-small color-orange modal-trigger"
+               title="More information" href="#modal{pid}"><i class="material-icons">add</i></a>
         </div>
     </div>
 {/each}
