@@ -1,6 +1,5 @@
 <script>
     export let tag;
-    export let project="";
 
     import Fa from 'svelte-fa'
     import { faFlag } from '@fortawesome/free-solid-svg-icons'
@@ -24,6 +23,5 @@
 <style></style>
 
 <div class="chip {tagColor(tag)}">
-    {project}
     {tag}
 </div>

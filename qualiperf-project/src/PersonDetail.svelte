@@ -11,11 +11,12 @@
         publications: []
     }
 
-    import { projects, researchers } from './data.js'
+    import { projects, researchers, publications } from './data.js'
     import Fa from 'svelte-fa'
     import {faExternalLinkAlt} from '@fortawesome/free-solid-svg-icons'
 
     import Tag from './Tag.svelte'
+    import Publication from './Publication.svelte'
 </script>
 <style>
     .color-orange {
@@ -62,8 +63,15 @@
 
 <span class="card-title">Selected publications</span>
 <ul>
-{#each person.publications as publication}
-    <li>{publication}</li>
+{#each person.publications as pid}
+    <li>
+        {#if pid in publications}
+            <Publication publication={publications[pid]} /><br />
+        {:else}
+            <p>{pid}</p>
+        {/if}
+
+    </li>
 {/each}
 </ul>
 

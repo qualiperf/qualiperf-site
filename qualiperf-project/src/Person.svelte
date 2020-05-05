@@ -43,21 +43,13 @@
             <Tag {tag}/>
             <br/>
         {/each}<br/>
-        <p>{person.institute}
-            {#each person.websites as website}
-                <a href="{website}">
-                    <Fa icon={faExternalLinkAlt}/>
-                </a>
-            {/each}
-        </p>
+        {person.institute}<br />
 
         {#each person.projects as pid}
             <div class="chip">
-                {pid}
+                <a class="modal-trigger" href="#modal{pid}">{pid}</a>
             </div>
         {/each}
-
-
     </div>
 </div>
 

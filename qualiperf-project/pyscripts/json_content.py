@@ -5,6 +5,7 @@ from pprint import pprint
 import json
 
 import bibtexparser
+import pandas as pd
 
 content_path = Path(__file__).parent.parent / "public" / "content"
 
@@ -17,10 +18,31 @@ def load_yaml(path: Path) -> Dict:
 
 
 def load_bibtex(path: Path):
-    with open(path, "r") as bibtex_file:
-        bib_database = bibtexparser.load(bibtex_file)
+    parser = bibtexparser.bparser.BibTexParser(common_strings=True)
+    with open(path) as f:
+        bibtex_str = f.read()
 
-    return bib_database.entries
+    db = bibtexparser.loads(bibtex_str, parser=parser)
+    # create dictionary
+    entries = {}
+    for entry in db.entries:
+        authors = entry["author"]
+        # Fix authors
+        authors = authors.replace('{\\"o}', 'ö')
+        authors = authors.replace('{\\"u}', 'ü')
+        authors = authors.replace('{\\"a}', 'ä')
+        authors = authors.replace('\\"o', 'ö')
+        authors = authors.replace('\\"u', 'ü')
+        authors = authors.replace('\\"a', 'ä')
+
+        # replace textbf (\textbf{König})
+
+        entry["author"] = authors
+        entries[entry["ID"]] = entry
+
+    # replace \\textbf{ }, replace \and
+
+    return entries
 
 
 def parse_all():
@@ -44,9 +66,8 @@ def parse_all():
                     project["people"].append(rid)
 
     # load bibliography
-    # FIXME: bibliography cannot be read
-    # entries = load_bibtex(path=content_path / "publications2.bib")
-    # print(entries)
+    publications = load_bibtex(path=content_path / "publications.bib")
+    pprint(publications)
 
     pprint(researchers)
     print("-" * 80)
@@ -56,6 +77,7 @@ def parse_all():
     lines = [
         f"export const projects = {projects};",
         f"export const researchers = {researchers};"
+        f"export const publications = {publications};"
     ]
     with open(content_path.parent.parent / "src" / "data.js", "w") as f_out:
         f_out.write("\n".join(lines))
@@ -64,6 +86,8 @@ def parse_all():
     #    json.dump(projects, f_out, indent=2)
     # with open(content_path / "researchers.json", "w") as f_out:
     #    json.dump(researchers, f_out, indent=2)
+
+
 
 
 if __name__ == "__main__":
