@@ -86,8 +86,9 @@
     {#if !$logout}
         <div class="row">
 
-            <h1>Projects</h1>
+
             <div class="row">
+                <h1>Projects</h1>
                 {#each projects_values as project (project.id)}
                     <div class="col s12 m6 l4">
                         <Project {project}/>
@@ -95,10 +96,11 @@
                 {/each}
             </div>
 
-            <h1>Researchers</h1>
+
             <div class="row">
+                <h1>Researchers</h1>
                 {#each researchers_values as person (person.id)}
-                    <div class="col s12 m12 l4">
+                    <div class="col s12 m6 l4">
                         <Person {person}/>
                     </div>
                 {/each}
@@ -110,7 +112,7 @@
 <style>
     main {
         text-align: center;
-        padding: 1em;
+
         max-width: 240px;
         margin: 0 auto;
     }

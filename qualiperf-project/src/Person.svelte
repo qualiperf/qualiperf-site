@@ -24,7 +24,7 @@
 </style>
 
 
-<div class="card medium">
+<div class="card">
     <div class="card-content">
         <span class="card-title"><i>{person.title}</i> {person.name}</span>
         <a class="btn-floating btn-small color-orange modal-trigger"

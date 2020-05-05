@@ -38,13 +38,12 @@
 </div>
 
 <style>
-    img {
+    /*img {
         object-fit: cover;
         width:320px;
         height:180px;
-    }
+    }*/
     .card-h {
-        height: 700px;
     }
     .color-orange {
         color: #ff3e00;
