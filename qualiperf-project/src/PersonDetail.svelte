@@ -34,10 +34,10 @@
 <br/>
 <p>{person.institute}</p>
 <p>
+    <!-- FIXME: add orcid -->
     {#each person.websites as website}
-        <a href="{website}">
-            <Fa icon={faExternalLinkAlt}/>
-        </a>
+        <a href="{website}"><Fa icon={faExternalLinkAlt}/></a>
+        <a href="{website}">{website}</a><br />
     {/each}
 </p>
 <br />
