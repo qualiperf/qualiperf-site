@@ -60,8 +60,7 @@
 {/each}
 
 
-
-<span class="card-title">Publications</span>
+<span class="card-title">Selected publications</span>
 <ul>
 {#each person.publications as publication}
     <li>{publication}</li>

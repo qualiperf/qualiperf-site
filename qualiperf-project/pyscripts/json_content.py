@@ -27,6 +27,10 @@ def parse_all():
     data = load_yaml(path=content_path / "researchers.yml")
     researchers = {p['id']: p for p in data}
 
+    # filter researchers
+    del researchers["Rauchfuss"]
+    del researchers["Settmacher"]
+
     data = load_yaml(path=content_path / "projects.yml")
     projects = {p['id']: p for p in data}
 
@@ -56,11 +60,10 @@ def parse_all():
     with open(content_path.parent.parent / "src" / "data.js", "w") as f_out:
         f_out.write("\n".join(lines))
 
-
-    with open(content_path / "projects.json", "w") as f_out:
-        json.dump(projects, f_out, indent=2)
-    with open(content_path / "researchers.json", "w") as f_out:
-        json.dump(researchers, f_out, indent=2)
+    # with open(content_path / "projects.json", "w") as f_out:
+    #    json.dump(projects, f_out, indent=2)
+    # with open(content_path / "researchers.json", "w") as f_out:
+    #    json.dump(researchers, f_out, indent=2)
 
 
 if __name__ == "__main__":

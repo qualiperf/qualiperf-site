@@ -59,8 +59,11 @@
 
         {#each researchers_values as researcher (researcher.id)}
             {#if researcher.image!=null}
+                <a class="modal-trigger" href="#modal{researcher.id}">
+
                 <img src="content/people/{researcher.id}.png" width="50" alt="{researcher.name}"
                      title="{researcher.title} {researcher.name}"/>
+                </a>
             {/if}
         {/each}
     </div>
