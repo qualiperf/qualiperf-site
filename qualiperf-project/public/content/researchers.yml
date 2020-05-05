@@ -195,7 +195,8 @@
   name: 'Tim Ricken'
   institute: 'Faculty of Aerospace Engineering and Geodesy, Institute of Mechanics, Structural Analysis and Dynamics, University of Stuttgart'
   orcid: '0000-0001-8515-5009'
-  websites: []
+  websites: 
+  - 'https://scholar.google.de/citations?user=TcWVyg8AAAAJ&hl=de'
   image: 'Ricken.png'
   projects:
     - 'QuaLiPerf'
@@ -220,7 +221,8 @@
   institute: 'Fraunhofer-Institut für Digitale Medizin MEVIS'
   orcid: '0000-0003-0195-9603'
   websites:
-    - 'http://www.oleschwen.de/research'
+    - 'http://www.mevis-research.de/~oschwen/index.htmlh'
+    - 'https://scholar.google.de/citations?user=nO2nhJYAAAAJ'
   image: 'Schwen.png'
   projects:
     - 'QuaLiPerf'
