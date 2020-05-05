@@ -72,8 +72,12 @@ cd /var/git/qualiperf-site
 
 
 # build web content
+
+# shut down all containers (remove images and volumes)
+
+
 git pull
-docker-compose -f docker-compose-production.yml down
+docker-compose -f docker-compose-production.yml down --volumes --rmi local
 docker-compose -f docker-compose-production.yml build --no-cache
 docker-compose -f docker-compose-production.yml up --detach
 
