@@ -3,7 +3,7 @@
     import '../node_modules/materialize-css/dist/js/materialize'
     import { logout } from './stores.js';
     $logout = false;
-    console.log("logout: " + $logout)
+    //console.log("logout: " + $logout)
 
     // init material plugins
     M.AutoInit()

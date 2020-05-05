@@ -69,11 +69,12 @@ Update
 ```
 # get latest code
 cd /var/git/qualiperf-site
-git pull
+
 
 # build web content
+git pull
+docker-compose -f docker-compose-production.yml down
 docker-compose -f docker-compose-production.yml build --no-cache
-# start nginx service
 docker-compose -f docker-compose-production.yml up --detach
 
 # check that working
