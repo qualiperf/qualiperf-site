@@ -51,7 +51,7 @@
   title: 'Dr. rer. nat.'
   name: 'Karl-Heinz Herrmann'
   institute: 'Jena University Hospital, Institute of Diagnostic and Interventional Radiology, Medical Physics Group'
-  orcid: ''
+  orcid: 'https://orcid.org/0000-0003-0757-3525'
   websites: []
   projects:
     - 'Qualiperf'
