@@ -3,6 +3,7 @@ from typing import Dict
 from pathlib import Path
 from pprint import pprint
 import json
+import re
 
 import bibtexparser
 import pandas as pd
@@ -23,21 +24,59 @@ def load_bibtex(path: Path):
         bibtex_str = f.read()
 
     db = bibtexparser.loads(bibtex_str, parser=parser)
+
+    replacements = {
+        '\\"{a}': 'ä',
+        '\\"{o}': 'ö',
+        '\\"{u}': 'ü',
+        '\\"a': 'ä',
+        '\\"o': 'ö',
+        '\\"u': 'ü',
+        "\\'A": 'Á',
+        "\\'a": 'á',
+        "\\'e": 'é',
+        "\\'o": 'ó',
+        "\\'c": 'ć',
+        "\\'i": 'í',
+        "\\`e": 'è',
+        "\\ae": 'ae',
+
+    }
+    p_bold = re.compile(r"\\textbf{(.+?)}")
+    p_bold2 = re.compile(r"{<b><u>(.+?)</u></b>}")
+
     # create dictionary
     entries = {}
     for entry in db.entries:
-        authors = entry["author"]
-        # Fix authors
-        authors = authors.replace('{\\"o}', 'ö')
-        authors = authors.replace('{\\"u}', 'ü')
-        authors = authors.replace('{\\"a}', 'ä')
-        authors = authors.replace('\\"o', 'ö')
-        authors = authors.replace('\\"u', 'ü')
-        authors = authors.replace('\\"a', 'ä')
 
-        # replace textbf (\textbf{König})
+        astr = entry.get("author", None)
+        if astr:
+            # special characters
+            for key, rep in replacements.items():
+                # replace bracket version
+                astr = astr.replace(f"{{{key}}}", rep)
+                # replace normal version
+                astr = astr.replace(key, rep)
 
-        entry["author"] = authors
+            # replace bold
+            astr = p_bold.sub(r'<b><u>\1</u></b>', astr)
+            astr = p_bold2.sub(r'<b><u>\1</u></b>', astr)
+
+            # remove remaining brackets (these are for structuring of names)
+            astr = astr.replace("{", "")
+            astr = astr.replace("}", "")
+            #if "{" in authors:
+            #    print("->", authors)
+
+            # Only use second name
+            authors = []
+            for a in astr.split(" and "):
+                tokens = a.split(",")
+                author = tokens[0].strip()
+                authors.append(author)
+
+
+            entry["author"] = ", ".join(authors)
         entries[entry["ID"]] = entry
 
     # replace \\textbf{ }, replace \and
@@ -67,11 +106,11 @@ def parse_all():
 
     # load bibliography
     publications = load_bibtex(path=content_path / "publications.bib")
-    pprint(publications)
 
-    pprint(researchers)
-    print("-" * 80)
-    pprint(projects)
+
+    #pprint(publications)
+    #pprint(researchers)
+    #pprint(projects)
 
     # create json data in javascript
     lines = [

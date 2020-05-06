@@ -7,9 +7,9 @@
 </script>
 <style></style>
 
-<p>
+<p class="left-align">
     <b>{publication.title}</b><br />
-    {publication.author}<br />
+    {@html publication.author}<br />
     {publication.journal}{#if publication.volume}, {publication.volume}{/if}{#if publication.pages}, {publication.pages}{/if} ({publication.year})
     {#if publication.doi}, <a href="https://doi.org/{publication.doi}">{publication.doi}</a>{/if}
 </p>

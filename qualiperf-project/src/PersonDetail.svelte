@@ -46,17 +46,17 @@
 
 {#each person.projects as pid}
     <div class="row">
-        <div class="col s4 m4 l4">
-            <img src="content/icons/Icon_{pid}.png" height="100" alt="{pid}">
+        <div class="col s6 m6 l6">
+            <p class="left-align">
+                <b>{pid}</b> {projects[pid].title}
+            </p>
         </div>
         <div class="col s6 m6 l6">
-            <b>{pid}</b> {projects[pid].title}
-
-        </div>
-        <div class="col s2 m2 l2">
+            <img src="content/icons/Icon_{pid}.png" height="100" alt="{pid}">
             <a class="btn-floating btn-small color-orange modal-trigger"
                title="More information" href="#modal{pid}"><i class="material-icons">add</i></a>
         </div>
+
     </div>
 {/each}
 
