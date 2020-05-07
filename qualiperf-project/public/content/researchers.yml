@@ -25,7 +25,7 @@
 - id: 'Dahmen'
   title: 'Dr. med.'
   name: 'Uta Dahmen'
-  institute: 'Experimental Transplantation Surgery, Department of General, Vascular and Visceral Surgery, Jena University Hospital'
+  institute: 'Jena University Hospital, Department of General, Visceral and Vascular Surgery, Experimental Transplantation Surgery'
   orcid: '0000-0003-3483-3388'
   websites: []
   image: 'Dahmen.png'
@@ -100,7 +100,7 @@
 - id: 'Marz'
   title: 'Prof. Dr.'
   name: 'Manja Marz'
-  institute: 'RNA Bioinformatics and High-Throughput Analysis, Faculty of Mathematics and Computer Science, Friedrich Schiller University Jena'
+  institute: 'Friedrich Schiller University Jena, Faculty of Mathematics and Computer Science, RNA Bioinformatics and High-Throughput Analysis'
   orcid: ''
   websites: []
   image: 'Marz.png'
@@ -144,7 +144,7 @@
 - id: 'Radde'
   title: 'Prof. Dr. rer. nat.'
   name: 'Nicole Erika Radde'
-  institute: 'Faculty of Engineering Design, Production Engineering and Automotive Engineering, Institute for Systems Theory and Automatic Control, University of Stuttgart'
+  institute: 'University of Stuttgart, Faculty of Engineering Design, Production Engineering and Automotive Engineering, Institute for Systems Theory and Automatic Control'
   orcid: ''
   websites: []
   image: 'Radde.png'
@@ -193,7 +193,7 @@
 - id: 'Ricken'
   title: 'Prof. Dr.-Ing.'
   name: 'Tim Ricken'
-  institute: 'Faculty of Aerospace Engineering and Geodesy, Institute of Mechanics, Structural Analysis and Dynamics, University of Stuttgart'
+  institute: 'University of Stuttgart, Faculty of Aerospace Engineering and Geodesy, Institute of Mechanics, Structural Analysis and Dynamics'
   orcid: '0000-0001-8515-5009'
   websites: 
   - 'https://scholar.google.de/citations?user=TcWVyg8AAAAJ&hl=de'
