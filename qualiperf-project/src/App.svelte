@@ -24,18 +24,36 @@
         }
         var instances = M.Modal.init(elems, options);
     });
+
+    import Fa from 'svelte-fa'
+    import {faExternalLinkAlt, faHome, faUsers, faCogs} from '@fortawesome/free-solid-svg-icons'
 </script>
 
 <Router url="{url}">
+    <div class="navbar-fixed">
     <nav>
-        <Link to="/">Home</Link>
-        <Link to="projects">Projects</Link>
-        <Link to="researchers">Researchers</Link>
+        <div class="nav-wrapper">
+
+            <ul id="nav-mobile" class="left">
+                <li>
+                    <Link to="/"><Fa icon={faHome}/> Home</Link>
+                </li>
+                <li>
+                    <Link to="projects"><Fa icon={faCogs}/> Projects</Link>
+                </li>
+                <li>
+                    <Link to="researchers"><Fa icon={faUsers}/> Researchers</Link>
+                </li>
+            </ul>
+            <span class="right brand-logo color-orange">&nbsp;QuaLiPerf&nbsp;</span>
+
         <!--
         <Link to="tour">Virtual Tour</Link>
         <Link to="lab">Virtual Lab</Link>
         -->
+        </div>
     </nav>
+    </div>
     <div>
         <Route path="projects" component="{Projects}" />
         <Route path="researchers" component="{Researchers}" />
@@ -49,3 +67,10 @@
         <Route path="/"><Home /></Route>
     </div>
 </Router>
+
+<style>
+    nav {
+        background-color: white;
+    }
+
+</style>

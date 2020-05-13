@@ -12,7 +12,6 @@
             {/each}
         </div>
 
-
         <h1 class="qualiperf">Projects</h1>
         {#each projects_values as project (project.id)}
             <div class="col s12 m6 l4">
