@@ -18,7 +18,7 @@
         <a class="btn-floating halfway-fab waves-effect waves-light color-orange modal-trigger"
            title="More information" href="#modal{project.id}">
             <i class="material-icons">add</i></a>
-        <img src="content/icons/Icon_{project.id}.png" alt="{project.id}">
+        <a class="modal-trigger" href="#modal{project.id}"><img src="content/icons/Icon_{project.id}.png" alt="{project.id}"></a>
     </div>
 
     <!-- Modal Structure -->

@@ -9,10 +9,7 @@
         projects: ['Qualiperf', 'P3'],
         tags: ['Modeling', 'Data integration'],
     }
-    import { projects, researchers } from './data.js'
 
-    import Fa from 'svelte-fa'
-    import {faExternalLinkAlt} from '@fortawesome/free-solid-svg-icons'
     import PersonDetail from './PersonDetail.svelte'
     import Tag from './Tag.svelte'
 </script>
@@ -37,8 +34,7 @@
             </div>
         </div>
 
-        <img src="content/people/{person.id}.png" width="100" alt="{person.name}"/>
-
+        <a class="modal-trigger" href="#modal{person.id}"><img src="content/people/{person.id}.png" width="100" alt="{person.name}"/></a>
         {#each person.tags as tag}
             <Tag {tag}/>
             <br/>

@@ -88,6 +88,12 @@ curl localhost:8887
 ### Svelte
 https://svelte.dev/
 
+Svelte router
+https://github.com/EmilTholin/svelte-routing
+```
+npm install --save svelte-routing
+```
+
 Svelte Font awesome
 https://cweili.github.io/svelte-fa/?ref=madewithsvelte.com
 

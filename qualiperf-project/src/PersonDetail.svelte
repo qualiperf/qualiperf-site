@@ -8,12 +8,11 @@
         websites: ['https://livermetabolism.com/cv/', 'https://github.com/matthiaskoenig/'],
         projects: ['Qualiperf', 'P3'],
         tags: ['Modeling', 'Data integration'],
-        publications: []
     }
-
     import { projects, researchers, publications } from './data.js'
     import Fa from 'svelte-fa'
     import {faExternalLinkAlt} from '@fortawesome/free-solid-svg-icons'
+
 
     import Tag from './Tag.svelte'
     import Publication from './Publication.svelte'
@@ -34,7 +33,6 @@
 <br/>
 <p>{person.institute}</p>
 <p>
-    <!-- FIXME: add orcid -->
     {#each person.websites as website}
         <a href="{website}"><Fa icon={faExternalLinkAlt}/></a>
         <a href="{website}">{website}</a><br />
@@ -42,7 +40,6 @@
 </p>
 <br />
 <span class="card-title">Projects</span>
-
 
 {#each person.projects as pid}
     <div class="row">
@@ -60,7 +57,6 @@
     </div>
 {/each}
 
-
 <span class="card-title">Selected publications</span>
 <ul>
 {#each person.publications as pid}
@@ -70,7 +66,6 @@
         {:else}
             <p>{pid}</p>
         {/if}
-
     </li>
 {/each}
 </ul>

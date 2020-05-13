@@ -107,16 +107,32 @@ def parse_all():
     # load bibliography
     publications = load_bibtex(path=content_path / "publications.bib")
 
+    # check missing publications
+    missing_pids = {}
+    for rid, researcher in researchers.items():
+        missing = []
+        for publication in researcher["publications"]:
+            if publication not in publications:
+                missing.append(publication)
+        missing_pids[rid] = missing
+
+    print("-" * 80)
+    pprint(missing_pids)
+    print("-" * 80)
 
     #pprint(publications)
-    #pprint(researchers)
+    pprint(researchers)
     #pprint(projects)
 
     # create json data in javascript
     lines = [
         f"export const projects = {projects};",
-        f"export const researchers = {researchers};"
-        f"export const publications = {publications};"
+        f"export const researchers = {researchers};",
+        f"export const publications = {publications};",
+        "",
+        "function values(d) {return Object.keys(d).map(function (key) {return d[key];});}",
+        "export const researchers_values = values(researchers);",
+        "export const projects_values = values(projects);",
     ]
     with open(content_path.parent.parent / "src" / "data.js", "w") as f_out:
         f_out.write("\n".join(lines))
@@ -125,8 +141,6 @@ def parse_all():
     #    json.dump(projects, f_out, indent=2)
     # with open(content_path / "researchers.json", "w") as f_out:
     #    json.dump(researchers, f_out, indent=2)
-
-
 
 
 if __name__ == "__main__":
