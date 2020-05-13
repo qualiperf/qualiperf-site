@@ -12,7 +12,7 @@
 </script>
 
 
-<div class="card card-h">
+<div class="card card-project">
 
     <div class="card-image">
         <a class="btn-floating halfway-fab waves-effect waves-light color-orange modal-trigger"
@@ -38,12 +38,14 @@
 </div>
 
 <style>
-    /*img {
+    img {
         object-fit: cover;
         width:320px;
         height:180px;
-    }*/
-    .card-h {
+    }
+
+    .card-project {
+        min-height: 650px;
     }
     .color-orange {
         color: #ff3e00;

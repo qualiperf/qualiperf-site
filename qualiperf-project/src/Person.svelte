@@ -18,10 +18,13 @@
         color: #ff3e00;
         background-color: #ff3e00;
     }
+    .card-person {
+        min-height: 450px;
+    }
 </style>
 
 
-<div class="card">
+<div class="card card-person">
     <div class="card-content">
         <span class="card-title"><i>{person.title}</i> {person.name}</span>
         <a class="btn-floating btn-small color-orange modal-trigger"
