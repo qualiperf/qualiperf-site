@@ -40,6 +40,7 @@ def load_bibtex(path: Path):
         "\\'i": 'í',
         "\\`e": 'è',
         "\\ae": 'ae',
+        "\\%": '%',
 
     }
     p_bold = re.compile(r"\\textbf{(.+?)}")
