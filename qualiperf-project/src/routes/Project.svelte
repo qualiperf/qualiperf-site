@@ -1,6 +1,7 @@
 <script>
     export let id;
 
+    import {Link} from "svelte-routing";
     import { projects, researchers, publications } from '../data.js';
     import Fa from 'svelte-fa';
     import {faExternalLinkAlt} from '@fortawesome/free-solid-svg-icons';
@@ -15,7 +16,45 @@
     <div class="row">
         <ProjectsBar />
         <h1 class="qualiperf">{id}</h1>
-        {project}
+
+        <div class="row">
+            <div class="col s12 m6 l6">
+                <h2 class="qualiperf"><b>{project.title}</b></h2>
+                <img src="/content/icons/Icon_{project.id}.png" width="200" alt="{project.id}"/>
+            </div>
+            <div class="col s12 m6 l6">
+                {#each project.tags as tag}
+                    <Tag {tag}/>
+                {/each}
+                <br />
+                <h2 class="qualiperf">Summary</h2>
+                <p>{project.summary}</p>
+            </div>
+        </div>
+
+        <h2 class="qualiperf">Researchers</h2>
+        <div class="row">
+            {#each project.people as rid}
+                <div class="row">
+                    <div class="col s12 m4 l4">
+
+                        <Link to="researchers/{rid}">
+                            <img clas="qualiperf" src="/content/people/{rid}.png" height="100" alt="{rid}"
+                                 title="More information">
+                        </Link>
+                        <br />
+                        <i>{researchers[rid].title}</i> <b>{researchers[rid].name}</b>
+                    </div>
+                    <div class="col s12 m8 l8">
+                        {researchers[rid].institute}<br />
+                        {#each researchers[rid].tags as tag}
+                            <Tag {tag}/>
+                        {/each}
+                    </div>
+                </div>
+            {/each}
+        </div>
+
     </div>
 </main>
 

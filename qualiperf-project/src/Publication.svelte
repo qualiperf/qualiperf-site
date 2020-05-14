@@ -11,7 +11,7 @@
     <b>{publication.title}</b><br />
     {@html publication.author}<br />
     {publication.journal}{#if publication.volume}, {publication.volume}{/if}{#if publication.pages}, {publication.pages}{/if} ({publication.year})
-    {#if publication.doi}, <a href="https://doi.org/{publication.doi}">{publication.doi}</a>{/if}
+    {#if publication.doi}, <a target="_blank" href="https://doi.org/{publication.doi}">{publication.doi}</a>{/if}
 </p>
 
 

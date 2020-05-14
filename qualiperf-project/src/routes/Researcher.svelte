@@ -45,16 +45,15 @@
         <h2 class="qualiperf">Projects</h2>
         <div class="row">
             {#each researcher.projects as pid}
-
-            <div class="col s12 m6 l6">
-                <b>{pid}</b> {projects[pid].title}
-            </div>
-            <div class="col s12 m6 l6">
-                <Link to="projects/{pid}">
-                    <img clas="qualiperf" src="/content/icons/Icon_{pid}.png" height="100" alt="{pid}"
-                    title="More information">
-                </Link>
-            </div>
+                <div class="col s12 m6 l6">
+                    <b>{pid}</b> {projects[pid].title}
+                </div>
+                <div class="col s12 m6 l6">
+                    <Link to="projects/{pid}">
+                        <img clas="qualiperf" src="/content/icons/Icon_{pid}.png" height="100" alt="{pid}"
+                        title="More information">
+                    </Link>
+                </div>
             {/each}
         </div>
 

@@ -21,7 +21,7 @@
         <span class="card-title"><i>{researcher.title}</i> {researcher.name}</span>
 
         <div class="card-image">
-            <ButtonMore to="researcher/{researcher.id}"/>
+            <ButtonMore to="researchers/{researcher.id}"/>
 
             <Link to="researchers/{researcher.id}">
                 <img src="/content/people/{researcher.id}.png" width="100" alt="{researcher.name}"/>
