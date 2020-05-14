@@ -39,6 +39,18 @@
                         <a href="{website}">{website}</a><br />
                     {/each}
                 </p>
+                <h2 class="qualiperf">Selected publications</h2>
+                <ul>
+                    {#each researcher.publications as pid}
+                        <li>
+                            {#if pid in publications}
+                                <Publication publication={publications[pid]} />
+                            {:else}
+                                {pid}
+                            {/if}
+                        </li>
+                    {/each}
+                </ul>
             </div>
         </div>
 
@@ -57,22 +69,7 @@
             {/each}
         </div>
 
-        <h2 class="qualiperf">Selected publications</h2>
-        <div class="row">
-            <div class="col s12 m12 l12">
-            <ul>
-                {#each researcher.publications as pid}
-                    <li>
-                        {#if pid in publications}
-                            <Publication publication={publications[pid]} /><br />
-                        {:else}
-                            <p>{pid}</p>
-                        {/if}
-                    </li>
-                {/each}
-            </ul>
-            </div>
-        </div>
+
 
     </div>
 </main>
