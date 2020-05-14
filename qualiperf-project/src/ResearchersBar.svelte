@@ -7,7 +7,7 @@
     {#each researchers_values as researcher (researcher.id)}
         {#if researcher.image!=null}
             <Link to="researchers/{researcher.id}">
-                <img src="content/people/{researcher.id}.png" width="50" alt="{researcher.name}"
+                <img src="/content/people/{researcher.id}.png" width="50" alt="{researcher.name}"
                      title="{researcher.title} {researcher.name}"/>
             </Link>
         {/if}

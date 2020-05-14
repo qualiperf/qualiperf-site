@@ -9,25 +9,17 @@
 
     import {Link} from "svelte-routing";
 
-    import ProjectDetail from './ProjectDetail.svelte'
-    import Tag from './Tag.svelte'
+    import Tag from './Tag.svelte';
+    import ButtonMore from './ButtonMore.svelte';
 </script>
 
-
 <div class="card card-project">
-
     <div class="card-image">
-        <span class="btn-floating halfway-fab waves-effect waves-light color-orange modal-trigger">
-            <Link to="projects/{project.id}">
-                <i class="material-icons" title="More information">add</i>
-            </Link>
-        </span>
-
+        <ButtonMore to="projects/{project.id}"/>
         <Link to="projects/{project.id}">
-           <img src="content/icons/Icon_{project.id}.png" alt="{project.id}">
+           <img src="/content/icons/Icon_{project.id}.png" alt="{project.id}">
         </Link>
     </div>
-
     <div class="card-content">
         {#each project.tags as tag}
             <Tag {tag}/>
@@ -46,9 +38,5 @@
 
     .card-project {
         min-height: 680px;
-    }
-    .color-orange {
-        color: #ff3e00;
-        background-color: #ff3e00;
     }
 </style>

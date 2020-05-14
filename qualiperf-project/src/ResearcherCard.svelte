@@ -13,6 +13,7 @@
     import {Link} from "svelte-routing";
 
     import Tag from './Tag.svelte'
+    import ButtonMore from './ButtonMore.svelte'
 </script>
 
 <div class="card card-researcher">
@@ -20,14 +21,10 @@
         <span class="card-title"><i>{researcher.title}</i> {researcher.name}</span>
 
         <div class="card-image">
-            <span class="btn-floating halfway-fab waves-effect waves-light color-orange modal-trigger">
-                <Link to="researcher/{researcher.id}">
-                    <i class="material-icons" title="More information">add</i>
-                </Link>
-            </span>
+            <ButtonMore to="researcher/{researcher.id}"/>
 
             <Link to="researchers/{researcher.id}">
-                <img src="content/people/{researcher.id}.png" width="100" alt="{researcher.name}"/>
+                <img src="/content/people/{researcher.id}.png" width="100" alt="{researcher.name}"/>
             </Link>
         </div>
         <br />
@@ -39,17 +36,13 @@
 
         {#each researcher.projects as pid}
             <div class="chip">
-                <a class="modal-trigger" href="#modal{pid}">{pid}</a>
+                <Link to="projects/{pid}">{pid}</Link>
             </div>
         {/each}
     </div>
 </div>
 
 <style>
-    .color-orange {
-        color: #ff3e00;
-        background-color: #ff3e00;
-    }
     .card-researcher {
         min-height: 650px;
     }

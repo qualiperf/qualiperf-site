@@ -15,14 +15,13 @@
         </h2>
 
         <ProjectsBar />
+
         <div class="col s12">
             <Tag tag="Experiments"/>
             <Tag tag="Modeling"/>
             <Tag tag="Data integration"/>
             <Tag tag="Clinics"/>
         </div>
-
-
     </div>
 </main>
 

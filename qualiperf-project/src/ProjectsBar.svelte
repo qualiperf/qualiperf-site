@@ -6,7 +6,7 @@
 <div class="col s12">
     {#each projects_values as project (project.id)}
         <Link to="projects/{project.id}">
-            <img class="project" src="content/icons/Icon_{project.id}.png"
+            <img class="project" src="/content/icons/Icon_{project.id}.png"
                  alt="{project.id}" title="{project.id} {project.title}"/>
         </Link>
     {/each}
