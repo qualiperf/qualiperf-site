@@ -25,7 +25,7 @@
             <Tag {tag}/>
         {/each}
         <span class="card-title"><b>{project.id}</b> {project.title}</span>
-        <p>{project.summary.substring(0, 300) + "..."}</p>
+        <p class="summary">{project.summary.substring(0, 300) + "..."}</p>
     </div>
 </div>
 
@@ -38,5 +38,8 @@
 
     .card-project {
         min-height: 680px;
+    }
+    p.summary{
+        text-align: justify;
     }
 </style>

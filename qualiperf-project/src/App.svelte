@@ -67,5 +67,9 @@
     nav {
         background-color: white;
     }
+    li.a{
+        color: #ff3e00;
+        text-decoration: none;
+    }
 
 </style>

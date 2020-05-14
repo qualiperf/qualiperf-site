@@ -20,15 +20,15 @@
         <div class="row">
             <div class="col s12 m6 l6">
                 <h2 class="qualiperf"><b>{project.title}</b></h2>
-                <img src="/content/icons/Icon_{project.id}.png" width="200" alt="{project.id}"/>
+                <img src="/content/icons/Icon_{project.id}.png" alt="{project.id}"/>
             </div>
             <div class="col s12 m6 l6">
+                <h2 class="qualiperf">Summary</h2>
                 {#each project.tags as tag}
                     <Tag {tag}/>
                 {/each}
                 <br />
-                <h2 class="qualiperf">Summary</h2>
-                <p>{project.summary}</p>
+                <p class="summary">{project.summary}</p>
             </div>
         </div>
 
@@ -57,4 +57,14 @@
 
     </div>
 </main>
+
+<style>
+    img{
+        max-width:65%;
+        max-height:65%
+    }
+    p.summary{
+        text-align: justify;
+    }
+</style>
 
