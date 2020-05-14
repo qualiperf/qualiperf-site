@@ -25,17 +25,17 @@
 <Router url="{url}">
     <div class="navbar-fixed">
     <nav>
-        <div class="nav-wrapper">
+        <div class="nav-wrapper class">
 
             <ul id="nav-mobile" class="left">
                 <li>
-                    <Link to="/"><Fa icon={faHome}/> Home</Link>
+                    <Link to="/"><span class="nav-orange"><Fa icon={faHome}/> Home</span></Link>
                 </li>
                 <li>
-                    <Link to="projects"><Fa icon={faCogs}/> Projects</Link>
+                    <Link to="projects"><span class="nav-orange"><Fa icon={faCogs}/> Projects</span></Link>
                 </li>
-                <li>
-                    <Link to="researchers"><Fa icon={faUsers}/> Researchers</Link>
+                <li class="navlink">
+                    <Link to="researchers"><span class="nav-orange"><Fa icon={faUsers}/> Researchers</span></Link>
                 </li>
                 <!--
                 <li>
@@ -47,7 +47,7 @@
                 -->
             </ul>
             <Link to="/">
-                <span class="right brand-logo color-orange">&nbsp;QuaLiPerf&nbsp;</span>
+                <span class="right brand-logo color-orange"><span class="logo-orange">&nbsp;QuaLiPerf&nbsp;</span></span>
             </Link>
         </div>
     </nav>
@@ -67,8 +67,14 @@
     nav {
         background-color: white;
     }
-    li.a{
+    .nav-orange{
         color: #ff3e00;
+        background-color: white;
+        text-decoration: none;
+    }
+    .logo-orange{
+        color: white;
+        background-color: #ff3e00;
         text-decoration: none;
     }
 
