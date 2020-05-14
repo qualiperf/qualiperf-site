@@ -1,10 +1,14 @@
 <script>
+    import videojs from 'video.js';
+
     import ProjectsBar from "../ProjectsBar.svelte";
     import ResearchersBar from '../ResearchersBar.svelte';
     import Tag from '../Tag.svelte';
+    import Video from '../Video.svelte';
 </script>
 
 <main>
+    <!--<Video video="{'file': 'Summary.mp4'}"/>-->
     <div class="row">
         <h1 class="qualiperf">QualiPerf</h1>
 

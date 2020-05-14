@@ -108,6 +108,12 @@ npm install material-design-icons
 npm install rollup-plugin-css-only
 ```
 
+### Video.js
+```
+npm install video.js
+```
+https://github.com/brightcove/videojs-playlist/blob/HEAD/docs/api.md
+
 ### SCSS preprocessor
 https://medium.com/@sean_27490/svelte-sapper-with-sass-271fff662da9
 ```angular2

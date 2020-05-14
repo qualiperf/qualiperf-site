@@ -105,6 +105,10 @@ def parse_all():
                 if pid == pid_r:
                     project["people"].append(rid)
 
+    # videos
+    data = load_yaml(path=content_path / "videos.yml")
+    videos = {p['id']: p for p in data}
+
     # load bibliography
     publications = load_bibtex(path=content_path / "publications.bib")
 
@@ -124,16 +128,19 @@ def parse_all():
     #pprint(publications)
     # pprint(researchers)
     #pprint(projects)
+    pprint(videos)
 
     # create json data in javascript
     lines = [
         f"export const projects = {projects};",
         f"export const researchers = {researchers};",
         f"export const publications = {publications};",
+        f"export const videos = {videos};",
         "",
         "function values(d) {return Object.keys(d).map(function (key) {return d[key];});}",
         "export const researchers_values = values(researchers);",
         "export const projects_values = values(projects);",
+        "export const videos_values = values(videos);",
     ]
     with open(content_path.parent.parent / "src" / "data.js", "w") as f_out:
         f_out.write("\n".join(lines))

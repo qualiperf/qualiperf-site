@@ -19,7 +19,7 @@
     M.AutoInit()
 
     import Fa from 'svelte-fa'
-    import {faExternalLinkAlt, faHome, faUsers, faCogs} from '@fortawesome/free-solid-svg-icons'
+    import {faExternalLinkAlt, faHome, faUsers, faCogs, faPlayCircle} from '@fortawesome/free-solid-svg-icons'
 </script>
 
 <Router url="{url}">
@@ -34,13 +34,13 @@
                 <li>
                     <Link to="projects"><span class="nav-orange"><Fa icon={faCogs}/> Projects</span></Link>
                 </li>
-                <li class="navlink">
+                <li>
                     <Link to="researchers"><span class="nav-orange"><Fa icon={faUsers}/> Researchers</span></Link>
                 </li>
-                <!--
                 <li>
-                    <Link to="tour">Virtual Tour</Link>
+                    <Link to="tour"><span class="nav-orange"><Fa icon={faPlayCircle}/> Virtual Tour</span></Link>
                 </li>
+                <!--
                 <Li>
                     <Link to="lab">Virtual Lab</Link>
                 </li>
@@ -58,8 +58,10 @@
         <Route path="projects/:id" component="{Project}"/>
         <Route path="researchers" component="{Researchers}" />
         <Route path="researchers/:id" component="{Researcher}"/>
+        <Route path="tour" component="{Tour}" />
         <Route path="lab" component="{Lab}" />
         <Route path="/"><Home /></Route>
+
     </div>
 </Router>
 

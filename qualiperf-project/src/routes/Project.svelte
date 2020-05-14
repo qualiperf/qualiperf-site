@@ -2,14 +2,17 @@
     export let id;
 
     import {Link} from "svelte-routing";
-    import { projects, researchers, publications } from '../data.js';
+    import { projects, researchers, publications, videos} from '../data.js';
     import Fa from 'svelte-fa';
     import {faExternalLinkAlt} from '@fortawesome/free-solid-svg-icons';
 
     import Tag from '../Tag.svelte';
+    import Video from '../Video.svelte';
     import ProjectsBar from '../ProjectsBar.svelte';
 
     $: project = projects[id];
+    $: video_ids = projects[id].videos;
+
 </script>
 
 <main>
@@ -23,6 +26,14 @@
                 <img src="/content/icons/Icon_{project.id}.png" alt="{project.id}"/>
             </div>
             <div class="col s12 m6 l6">
+
+                <!--
+                {#each video_ids as vid}
+                    <b>{vid}</b>
+                    <Video id="{vid}" />
+                {/each}
+                -->
+
                 <h2 class="qualiperf">Summary</h2>
                 {#each project.tags as tag}
                     <Tag {tag}/>
