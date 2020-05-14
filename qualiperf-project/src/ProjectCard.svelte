@@ -7,6 +7,8 @@
         people:[],
     }
 
+    import {Link} from "svelte-routing";
+
     import ProjectDetail from './ProjectDetail.svelte'
     import Tag from './Tag.svelte'
 </script>
@@ -15,17 +17,15 @@
 <div class="card card-project">
 
     <div class="card-image">
-        <a class="btn-floating halfway-fab waves-effect waves-light color-orange modal-trigger"
-           title="More information" href="#modal{project.id}">
-            <i class="material-icons">add</i></a>
-        <a class="modal-trigger" href="#modal{project.id}"><img src="content/icons/Icon_{project.id}.png" alt="{project.id}"></a>
-    </div>
+        <span class="btn-floating halfway-fab waves-effect waves-light color-orange modal-trigger">
+            <Link to="projects/{project.id}">
+                <i class="material-icons" title="More information">add</i>
+            </Link>
+        </span>
 
-    <!-- Modal Structure -->
-    <div id="modal{project.id}" class="modal">
-        <div class="modal-content">
-            <ProjectDetail {project}/>
-        </div>
+        <Link to="projects/{project.id}">
+           <img src="content/icons/Icon_{project.id}.png" alt="{project.id}">
+        </Link>
     </div>
 
     <div class="card-content">
@@ -45,7 +45,7 @@
     }
 
     .card-project {
-        min-height: 650px;
+        min-height: 680px;
     }
     .color-orange {
         color: #ff3e00;

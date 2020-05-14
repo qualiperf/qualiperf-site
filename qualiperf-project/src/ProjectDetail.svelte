@@ -6,7 +6,7 @@
         tags: [],
         people: [],
     }
-
+    import {Link} from "svelte-routing";
     import { projects, researchers } from './data.js'
     import Tag from './Tag.svelte'
 </script>

@@ -1,5 +1,5 @@
 <script>
-    export let person = {
+    export let researcher = {
         id: 'Koenig',
         title: 'Dr. rer. nat.',
         name: 'Matthias König',
@@ -24,16 +24,16 @@
     }
 </style>
 
-<span class="card-title"><i>{person.title}</i><br /> <b>{person.name}</b></span>
-<img src="content/people/{person.id}.png" width="200" alt="{person.name}"/>
+<span class="card-title"><i>{researcher.title}</i><br /> <b>{researcher.name}</b></span>
+<img src="content/people/{researcher.id}.png" width="200" alt="{researcher.name}"/>
 
-{#each person.tags as tag}
+{#each researcher.tags as tag}
     <Tag {tag}/>
 {/each}
 <br/>
-<p>{person.institute}</p>
+<p>{researcher.institute}</p>
 <p>
-    {#each person.websites as website}
+    {#each researcher.websites as website}
         <a href="{website}"><Fa icon={faExternalLinkAlt}/></a>
         <a href="{website}">{website}</a><br />
     {/each}
@@ -41,7 +41,7 @@
 <br />
 <span class="card-title">Projects</span>
 
-{#each person.projects as pid}
+{#each researcher.projects as pid}
     <div class="row">
         <div class="col s6 m6 l6">
             <p class="left-align">
@@ -59,7 +59,7 @@
 
 <span class="card-title">Selected publications</span>
 <ul>
-{#each person.publications as pid}
+{#each researcher.publications as pid}
     <li>
         {#if pid in publications}
             <Publication publication={publications[pid]} /><br />

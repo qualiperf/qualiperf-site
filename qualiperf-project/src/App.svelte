@@ -4,7 +4,8 @@
     import Home from "./routes/Home.svelte";
     import Projects from "./routes/Projects.svelte";
     import Researchers from "./routes/Researchers.svelte";
-    import PersonDetail from "./PersonDetail.svelte";
+    import ResearcherDetail from "./ResearcherDetail.svelte";
+    import ResearcherDetail2 from "./ResearcherDetail2.svelte";
     import Tour from "./routes/Tour.svelte";
     import Lab from "./routes/Lab.svelte";
 
@@ -44,22 +45,24 @@
                 <li>
                     <Link to="researchers"><Fa icon={faUsers}/> Researchers</Link>
                 </li>
+                <!--
+                <li>
+                    <Link to="tour">Virtual Tour</Link>
+                </li>
+                <Li>
+                    <Link to="lab">Virtual Lab</Link>
+                </li>
+                -->
             </ul>
             <span class="right brand-logo color-orange">&nbsp;QuaLiPerf&nbsp;</span>
 
-        <!--
-        <Link to="tour">Virtual Tour</Link>
-        <Link to="lab">Virtual Lab</Link>
-        -->
         </div>
     </nav>
     </div>
     <div>
         <Route path="projects" component="{Projects}" />
         <Route path="researchers" component="{Researchers}" />
-        <!--<Route path="researchers/:id" component="{PersonDetail}">
-
-        </Route>-->
+        <Route path="researchers/:id" component="{ResearcherDetail2}"/>
 
 
         <Route path="tour" component="{Tour}" />
