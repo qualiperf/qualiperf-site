@@ -46,8 +46,9 @@
                 </li>
                 -->
             </ul>
-            <span class="right brand-logo color-orange">&nbsp;QuaLiPerf&nbsp;</span>
-
+            <Link to="/">
+                <span class="right brand-logo color-orange">&nbsp;QuaLiPerf&nbsp;</span>
+            </Link>
         </div>
     </nav>
     </div>

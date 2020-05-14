@@ -121,7 +121,7 @@ def parse_all():
     print("-" * 80)
 
     #pprint(publications)
-    pprint(researchers)
+    # pprint(researchers)
     #pprint(projects)
 
     # create json data in javascript

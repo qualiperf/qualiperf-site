@@ -64,18 +64,13 @@ Initial setup
 cd /var/git
 git clone https://github.com/qualiperf/qualiperf-site.git
 ```
-
 Update
 ```
 # get latest code
 cd /var/git/qualiperf-site
 
-
 # build web content
-
 # shut down all containers (remove images and volumes)
-
-
 git pull
 docker-compose -f docker-compose-production.yml down --volumes --rmi local
 docker-compose -f docker-compose-production.yml build --no-cache
