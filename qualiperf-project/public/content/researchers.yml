@@ -3,7 +3,8 @@
   name: 'Bruno Christ'
   institute: 'University of Leipzig Medical Center, Department of Visceral, Transplant, Thoracic and Vascular Surgery, Cell Transplantation/ Molecular Hepatology Lab'
   orcid: '0000-0001-8213-9548'
-  websites: []
+  websites: 
+  - https://www.uniklinikum-leipzig.de/einrichtungen/vttg/Seiten/zelltransplantation.aspx
   image: 'Christ.png'
   projects:
     - 'QuaLiPerf'
