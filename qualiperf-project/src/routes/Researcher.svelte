@@ -23,7 +23,7 @@
 
         <div class="row">
             <div class="col s12 m6 l6">
-                <h2 class="qualiperf"><i>{researcher.title}</i><br /> <b>{researcher.name}</b></h2>
+                <h2 class="qualiperf"><b>{researcher.name}</b></h2>
                 <img src="/content/people/{researcher.id}.png" width="200" alt="{researcher.name}"/>
 
             </div>

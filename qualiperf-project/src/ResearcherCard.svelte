@@ -18,7 +18,7 @@
 
 <div class="card card-researcher">
     <div class="card-content">
-        <span class="card-title"><i>{researcher.title}</i> {researcher.name}</span>
+        <span class="card-title">{researcher.name}</span>
 
         <div class="card-image">
             <ButtonMore to="researchers/{researcher.id}"/>

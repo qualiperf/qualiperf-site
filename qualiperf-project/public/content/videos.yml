@@ -1,9 +1,9 @@
-- id: 'QuaLiPerf'
-  project: 'QuaLiPerf'
-  file: 'QuaLiPerf.mp4'
+- id: 'QuaLiPerF'
+  project: 'QuaLiPerF'
+  file: 'QuaLiPerF.mp4'
 
 - id: 'Coordination'
-  project: 'QuaLiPerf'
+  project: 'QuaLiPerF'
   file: 'Coordination.mp4'
 
 - id: 'P1'
@@ -32,7 +32,7 @@
 
 - id: 'P7'
   project: 'P7'
-  file: 'P5.mp4'
+  file: 'P7.mp4'
 
 - id: 'P8'
   project: 'P8'
@@ -47,5 +47,5 @@
   file: 'DMP.mp4'
 
 - id: 'Summary'
-  project: 'QuaLiPerf'
+  project: 'QuaLiPerF'
   file: 'Summary.mp4'

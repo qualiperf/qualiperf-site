@@ -105,6 +105,9 @@ def parse_all():
                 if pid == pid_r:
                     project["people"].append(rid)
 
+    # FIX: reverse order in P6
+    projects['P6']["people"] = list(reversed(projects['P6']["people"]))
+
     # videos
     data = load_yaml(path=content_path / "videos.yml")
     videos = {p['id']: p for p in data}
@@ -127,8 +130,8 @@ def parse_all():
 
     #pprint(publications)
     # pprint(researchers)
-    #pprint(projects)
-    pprint(videos)
+    pprint(projects)
+    # pprint(videos)
 
     # create json data in javascript
     lines = [

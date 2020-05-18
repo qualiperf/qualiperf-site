@@ -55,7 +55,7 @@
   websites: []
   image: 'Herrmann.png'
   projects:
-    - 'QuaLiPerf'
+    - 'QuaLiPerF'
     - 'P6'
   tags:
     - Experiments
@@ -81,7 +81,7 @@
     - 'https://github.com/matthiaskoenig/'
   image: 'Koenig.png'
   projects:
-    - 'QuaLiPerf'
+    - 'QuaLiPerF'
     - 'P3'
   tags:
     - Modeling
@@ -106,7 +106,7 @@
   websites: []
   image: 'Marz.png'
   projects:
-    - 'QuaLiPerf'
+    - 'QuaLiPerF'
     - 'P4'
   tags:
     - Experiments
@@ -129,7 +129,7 @@
   orcid: ''
   websites: []
   projects:
-    - 'QuaLiPerf'
+    - 'QuaLiPerF'
     - 'P9'
   tags:
     - Clinics
@@ -150,7 +150,7 @@
   websites: []
   image: 'Radde.png'
   projects:
-    - 'QuaLiPerf'
+    - 'QuaLiPerF'
     - 'P5'
     - 'DMP'
   tags:
@@ -175,7 +175,7 @@
   websites: []
   image: 'Reichenbach.png'
   projects:
-    - 'QuaLiPerf'
+    - 'QuaLiPerF'
     - 'P6'
   tags:
     - Experiments
@@ -200,7 +200,7 @@
   - 'https://scholar.google.de/citations?user=TcWVyg8AAAAJ&hl=de'
   image: 'Ricken.png'
   projects:
-    - 'QuaLiPerf'
+    - 'QuaLiPerF'
     - 'P7'
   tags:
     - Modeling
@@ -227,7 +227,7 @@
     - 'https://scholar.google.de/citations?user=nO2nhJYAAAAJ'
   image: 'Schwen.png'
   projects:
-    - 'QuaLiPerf'
+    - 'QuaLiPerF'
     - 'P8'
   tags:
     - Modeling
@@ -250,7 +250,7 @@
   orcid: ''
   websites: []
   projects:
-    - 'QuaLiPerf'
+    - 'QuaLiPerF'
     - 'P9'
   tags:
     - Clinics
@@ -274,7 +274,7 @@
   websites: []
   image: 'Tautenhahn.png'
   projects:
-    - 'QuaLiPerf'
+    - 'QuaLiPerF'
     - 'P9'
     - 'DMP'
   tags:

@@ -47,7 +47,7 @@
                 -->
             </ul>
             <Link to="/">
-                <span class="right brand-logo color-orange"><span class="logo-orange">&nbsp;QuaLiPerf&nbsp;</span></span>
+                <span class="right brand-logo color-orange"><span class="logo-orange">&nbsp;QuaLiPerF&nbsp;</span></span>
             </Link>
         </div>
     </nav>

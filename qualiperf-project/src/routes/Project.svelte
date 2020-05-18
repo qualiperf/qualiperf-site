@@ -54,7 +54,7 @@
                                  title="More information">
                         </Link>
                         <br />
-                        <i>{researchers[rid].title}</i> <b>{researchers[rid].name}</b>
+                        <i><b>{researchers[rid].name}</b>
                     </div>
                     <div class="col s12 m8 l8">
                         {researchers[rid].institute}<br />
