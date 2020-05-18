@@ -34,10 +34,15 @@
                 <br/>
                 <p>{researcher.institute}</p>
                 <p>
+                    {#if researcher.orcid}
+                        <a target="_blank" href="https://orcid.org/{researcher.orcid}"><Fa icon={faExternalLinkAlt}/></a>
+                        <a target="_blank" href="https://orcid.org/{researcher.orcid}">ORCID: {researcher.orcid}</a><br />
+                    {/if}
                     {#each researcher.websites as website}
-                        <a href="{website}"><Fa icon={faExternalLinkAlt}/></a>
-                        <a href="{website}">{website}</a><br />
+                        <a target="_blank" href="{website}"><Fa icon={faExternalLinkAlt}/></a>
+                        <a target="_blank" href="{website}">{website}</a><br />
                     {/each}
+
                 </p>
                 <h2 class="qualiperf">Selected publications</h2>
                 <ul>
