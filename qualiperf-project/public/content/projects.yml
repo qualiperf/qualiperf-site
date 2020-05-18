@@ -10,7 +10,18 @@
     - QuaLiPerF
     - Coordination
     - Summary
-
+    
+ - id: 'Coordination'
+  title: 'Coordination of QuaLiPerF'
+  tags:
+    - Experiments
+    - Modeling
+    - Clinics
+    - Data integration
+  summary: 'In order to reach the goals of QuaLiPerF, we designed the Coordination Project consisting of different modules. We apply for a coordinator responsible for all administrative tasks in QuaLiPerF. “Measures for advanced research careers” are addressed by granting in-house start-up funds, organizing annual workshops and enabling the supervision of doctoral students along QualiPerF guidelines for qualification.  To ensure family friendly working conditions and attract female researchers, the module “Gender Equality” contains a gender task force responsible for all related topics. The modules are complemented by the module “Network Funds”, e.g, for high performance computers and qualification measures and the module “Public Relation”, that should serve the dissemination of our results via all media. '
+  videos:
+    - Coordination   
+    
 - id: 'P1'
   title: 'Metabolic profiling of the hepatic sinusoid'
   tags:
