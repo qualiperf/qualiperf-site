@@ -26,10 +26,6 @@
   project: 'P3'
   file: ''
 
-- id: 'P5'
-  project: 'P5'
-  file: 'P5.mp4'
-
 - id: 'P7'
   project: 'P7'
   file: 'P7.mp4'
@@ -37,6 +33,10 @@
 - id: 'P8'
   project: 'P8'
   file: 'P8.mp4'
+
+- id: 'P5'
+  project: 'P5'
+  file: 'P5.mp4'
 
 - id: 'P9'
   project: 'P9'

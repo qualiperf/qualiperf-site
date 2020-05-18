@@ -7,7 +7,7 @@
   - https://www.uniklinikum-leipzig.de/einrichtungen/vttg/Seiten/zelltransplantation.aspx
   image: 'Christ.png'
   projects:
-    - 'QuaLiPerf'
+    - 'QuaLiPerF'
     - 'P1'
   tags:
     - Experiments
@@ -31,7 +31,7 @@
   websites: []
   image: 'Dahmen.png'
   projects:
-    - 'QuaLiPerf'
+    - 'QuaLiPerF'
     - 'P2'
     - 'DMP'
   tags:
