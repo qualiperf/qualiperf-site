@@ -32,6 +32,7 @@
   image: 'Dahmen.png'
   projects:
     - 'QuaLiPerF'
+    - 'Coordination'
     - 'P2'
     - 'DMP'
   tags:
@@ -52,7 +53,7 @@
   title: 'Dr. rer. nat.'
   name: 'Karl-Heinz Herrmann'
   institute: 'Jena University Hospital, Institute of Diagnostic and Interventional Radiology, Medical Physics Group'
-  orcid: 'https://orcid.org/0000-0003-0757-3525'
+  orcid: '0000-0003-0757-3525'
   websites: []
   image: 'Herrmann.png'
   projects:
