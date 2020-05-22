@@ -148,8 +148,10 @@
   title: 'Prof. Dr. rer. nat.'
   name: 'Nicole Erika Radde'
   institute: 'University of Stuttgart, Faculty of Engineering Design, Production Engineering and Automotive Engineering, Institute for Systems Theory and Automatic Control'
-  orcid: ''
-  websites: []
+  orcid: 'https://orcid.org/0000-0002-5145-0058'
+  websites: 
+  - https://scholar.google.de/citations?user=KMqju5UAAAAJ&hl=de
+  - https://www.ist.uni-stuttgart.de/de/institut/team/Radde-00007/
   image: 'Radde.png'
   projects:
     - 'QuaLiPerF'
