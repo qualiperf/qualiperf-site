@@ -36,14 +36,15 @@
                     <Link to="/"><span class="nav-orange"><Fa icon={faHome}/> Home</span></Link>
                 </li>
                 <li>
+                    <Link to="tour"><span class="nav-orange"><Fa icon={faPlayCircle}/> Virtual Tour</span></Link>
+                </li>
+                <li>
                     <Link to="projects"><span class="nav-orange"><Fa icon={faCogs}/> Projects</span></Link>
                 </li>
                 <li>
                     <Link to="researchers"><span class="nav-orange"><Fa icon={faUsers}/> Researchers</span></Link>
                 </li>
-                <li>
-                    <Link to="tour"><span class="nav-orange"><Fa icon={faPlayCircle}/> Virtual Tour</span></Link>
-                </li>
+
                 <!--
                 <Li>
                     <Link to="lab">Virtual Lab</Link>

@@ -48,13 +48,9 @@
                 </div>
             </div>
             <div class="col s12 m6 l6">
-
-                <!--
                 {#each video_ids as vid}
-                    <b>{vid}</b>
                     <Video id="{vid}" />
                 {/each}
-                -->
 
                 <h2 class="qualiperf">Summary</h2>
                 {#each project.tags as tag}

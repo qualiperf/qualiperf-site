@@ -1,6 +1,6 @@
 <script>
     import {videos} from './data.js';
-    import videojs from 'video.js';
+    //import videojs from 'video.js';
     export let id;
 
     $: video = videos[id];
@@ -24,3 +24,11 @@
         >
     </p>
 </video>
+
+
+<style>
+    video {
+        width: 90%;
+        height: 90%;
+    }
+</style>
