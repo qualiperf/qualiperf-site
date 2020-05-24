@@ -41,11 +41,9 @@
             </div>
         </div>
 
-
         {#each videos_values as video (video.id)}
             <div class="col s12 m12 l2">
-                <!--<b>{video.id}</b><br/>-->
-                <br />
+                <h2 class="qualiperf">{video.id}</h2>
                 <Link to="projects/{video.project}">
                     <img class="project" src="/content/icons/Icon_{video.project}.png"
                          alt="{video.project}"
