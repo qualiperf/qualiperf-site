@@ -9,18 +9,10 @@ import '../node_modules/materialize-css/dist/js/materialize'
 
 // init material plugins
 M.AutoInit()
-document.addEventListener('DOMContentLoaded', function() {
-	var elems = document.querySelectorAll('.modal');
-	var options = {
-		opacity: 0.8
-	}
-	var instances = M.Modal.init(elems, options);
-});
 
 const app = new App({
 	target: document.body,
-	props: {
-	}
+	props: {}
 });
 
 export default app;

@@ -1,6 +1,6 @@
 <script>
     export let tag;
-
+    import { Router, Link, Route } from "svelte-routing";
     import Fa from 'svelte-fa'
     import { faFlag } from '@fortawesome/free-solid-svg-icons'
 
@@ -18,10 +18,13 @@
             return "red"
         }
     }
-
 </script>
 <style></style>
 
-<div class="chip {tagColor(tag)}">
-    {tag}
-</div>
+
+<Link to="/{tag.toLowerCase().replace(" ", "")}">
+    <div class="chip {tagColor(tag)}">
+        {tag}
+    </div>
+</Link>
+

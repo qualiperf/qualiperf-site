@@ -9,6 +9,10 @@
     import Project from "./routes/Project.svelte";
     import Tour from "./routes/Tour.svelte";
     import Lab from "./routes/Lab.svelte";
+    import Experiments from "./routes/Experiments.svelte";
+    import Modeling from "./routes/Modeling.svelte";
+    import DataIntegration from "./routes/DataIntegration.svelte";
+    import Clinics from "./routes/Clinics.svelte";
 
     export let url = "";
     //export let basepath = "/";
@@ -61,6 +65,10 @@
         <Route path="tour" component="{Tour}" />
         <Route path="lab" component="{Lab}" />
         <Route path="/"><Home /></Route>
+        <Route path="experiments"><Experiments /></Route>
+        <Route path="modeling"><Modeling /></Route>
+        <Route path="dataintegration"><DataIntegration /></Route>
+        <Route path="clinics"><Clinics /></Route>
 
     </div>
 </Router>

@@ -11,7 +11,7 @@
 
         <h1 class="qualiperf">Researchers</h1>
         {#each researchers_values as researcher (researcher.id)}
-            <div class="col s12 m6 l3">
+            <div class="col s12 m4 l2">
                 <ResearcherCard {researcher}/>
             </div>
         {/each}
