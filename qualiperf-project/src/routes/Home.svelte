@@ -15,7 +15,13 @@
     ]
 
 </script>
-
+<style>
+    .nav-orange{
+        color: #ff3e00;
+        background-color: white;
+        text-decoration: none;
+    }
+</style>
 <main>
     <!--<Video video="{'file': 'Summary.mp4'}"/>-->
     <div class="row">
@@ -27,10 +33,10 @@
     <div class="row">
         {#each cards as card}
             <div class="col s12 m4 l4">
-                <Link to="{card.to}">
+                <Link  to="{card.to}">
                     <div class="card card-project">
                         <div class="card-content">
-                            <Fa icon={card.icon} size="7x" />
+                            <Fa class="nav-orange" icon={card.icon} size="7x" />
                             <h2 class="qualiperf">{card.title}</h2>
                         </div>
                     </div>
