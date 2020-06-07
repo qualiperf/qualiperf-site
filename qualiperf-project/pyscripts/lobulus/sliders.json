@@ -1,0 +1,29 @@
+{
+  "images": {
+    "image1.png": [1, 0, 1],
+    "image2.png": [2, 0, 1],
+    "image3.png": [0, 0, 1],
+    "image4.png": [0, 1, 1],
+    "image5.png": [1, 1, 1],
+    "image6.png": [2, 1, 1],
+    "image7.png": [2, 1, 0],
+    "image8.png": [2, 1, 2]
+  },
+  "sliders": [
+    {
+      "label": "Geometry",
+      "options": ["small", "normal", "large"],
+      "index": 1
+    },
+    {
+      "label": "Variety",
+      "options": ["homogeneous", "heterogeneous"],
+      "index": 0
+    },
+    {
+      "label": "Blood Pressure",
+      "options": ["low", "normal", "high"],
+      "index": 1
+    }
+  ]
+}
