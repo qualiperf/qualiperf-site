@@ -2,3 +2,4 @@ pyyaml
 bibtexparser
 pandas
 streamlit
+sbmlsim

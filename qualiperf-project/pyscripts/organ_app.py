@@ -38,9 +38,6 @@ for k, info in enumerate(d["sliders"]):
 selected_image = images[image_key(options)]
 
 
-
-
-
 st.image(f"organ/{selected_image}", width=500, format="png")
 
 # print(type(option))
