@@ -1,0 +1,48 @@
+{
+  "images": {
+    "RepSinSimLab-0-0-0.png": [0,0,0],
+    "RepSinSimLab-0-0-1.png": [1,0,0],
+    "RepSinSimLab-0-0-2.png": [2,0,0],
+    "RepSinSimLab-0-1-0.png": [0,1,0],
+    "RepSinSimLab-0-1-1.png": [1,1,0],
+    "RepSinSimLab-0-1-2.png": [2,1,0],
+    "RepSinSimLab-0-2-0.png": [0,2,0],
+    "RepSinSimLab-0-2-1.png": [1,2,0],
+    "RepSinSimLab-0-2-2.png": [2,2,0],
+    "RepSinSimLab-1-0-0.png": [0,0,1],
+    "RepSinSimLab-1-0-1.png": [1,0,1],
+    "RepSinSimLab-1-0-2.png": [2,0,1],
+    "RepSinSimLab-1-1-0.png": [0,1,1],
+    "RepSinSimLab-1-1-1.png": [1,1,1],
+    "RepSinSimLab-1-1-2.png": [2,1,1],
+    "RepSinSimLab-1-2-0.png": [0,2,1],
+    "RepSinSimLab-1-2-1.png": [1,2,1],
+    "RepSinSimLab-1-2-2.png": [2,2,1],
+    "RepSinSimLab-2-0-0.png": [0,0,2],
+    "RepSinSimLab-2-0-1.png": [1,0,2],
+    "RepSinSimLab-2-0-2.png": [2,0,2],
+    "RepSinSimLab-2-1-0.png": [0,1,2],
+    "RepSinSimLab-2-1-1.png": [1,1,2],
+    "RepSinSimLab-2-1-2.png": [2,1,2],
+    "RepSinSimLab-2-2-0.png": [0,2,2],
+    "RepSinSimLab-2-2-1.png": [1,2,2],
+    "RepSinSimLab-2-2-2.png": [2,2,2]
+  },
+  "sliders": [
+    {
+      "label": "Dose",
+      "options": ["low dose", "medium dose", "high dose"],
+      "index": 1
+    },
+    {
+      "label": "Perfusion",
+      "options": ["low perfusion", "medium perfusion", "high perfusion"],
+      "index": 1
+    },
+    {
+      "label": "Steatosis",
+      "options": ["no steatosis", "periportal steatosis", "pericentral steatosis"],
+      "index": 0
+    }
+  ]
+}
