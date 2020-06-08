@@ -8,7 +8,6 @@ import json
 
 with open("lobulus/sliders.json", "r") as f_sliders:
     d = json.load(f_sliders)
-    print(d)
 
 
 def image_key(positions) -> str:
@@ -35,14 +34,9 @@ for k, info in enumerate(d["sliders"]):
 selected_image = images[image_key(options)]
 
 
-
-
 st.title('Virtual Liver Lobulus App')
 
 st.write("To explore the liver lobulus select `Geometry`, `Variety` and `Blood Pressure`")
-st.image(f"lobulus/{selected_image}", format="png")
+st.image(f"lobulus/legend.png", format="png")
+st.image(f"lobulus/{selected_image}", width=600, format="png")
 
-
-print(type(option))
-
-'Your selection', options
