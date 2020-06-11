@@ -15,14 +15,36 @@ Build web content
 ```
 npm run build
 ```
-## Deployment
-Server
-```bash
-ssh 141.20.66.64
-``` 
 
-### HTTPS certificates
-Initial certificates
+### Update site
+The site can be updated using the `deploy.sh` script.
+```bash
+ssh server
+cd /var/git/qualiperf
+./deploy.sh
+```
+
+## Deployment
+The deployment requires
+1. checkout latest code
+2. setup certificates (`https`)
+3. setup password file (`/etc/nginx/.htpasswd`)
+4. start containers which build the site and host it locally
+5. setup nginx proxy
+6. forward domain to IP
+
+### 1. Checkout code
+Initial setup
+```bash
+# download code
+cd /var/git
+git clone https://github.com/qualiperf/qualiperf-site.git
+```
+
+### 2. HTTPS certificates
+To have access via https the certificates must be setup.
+
+**Initial certificates**
 ```
 # https certificates
 sudo add-apt-repository ppa:certbot/certbot
@@ -32,19 +54,43 @@ sudo apt-get install -y certbot
 # initial certificates
 sudo service nginx stop
 sudo certbot certonly 
--> qualiperf.de www.qualiperf.de
--> /etc/letsencrypt/live/qualiperf.de/fullchain.pem
+> qualiperf.de www.qualiperf.de
 sudo service nginx start
 ```
-Certificate renewal
+**Certificate renewal**
 ``` 
 sudo service nginx stop
 sudo certbot renew
 sudo service nginx start
 ```
-### Nginx configuration
+
+### 3. Setup password protection
+https://www.digitalocean.com/community/tutorials/how-to-set-up-password-authentication-with-nginx-on-ubuntu-14-04
 ```
-sudo cp /var/git/qualiperf-site/nginx/qualiperf.de /etc/nginx/sites-available/
+sudo sh -c "echo -n 'qualiperf:' >> /etc/nginx/.htpasswd"
+sudo sh -c "openssl passwd -apr1 >> /etc/nginx/.htpasswd"
+```
+
+### 4. Start containers
+The website can be deployed using `docker` and `docker-compose`. The `deploy.sh`
+shell script shows how to start the containers on a given server.
+
+```bash
+ssh server
+cd /var/git/qualiperf
+./deploy.sh
+```
+One can check access to the server by
+```
+curl localhost:8887
+```
+  
+### 5. Setup nginx proxy
+This local server must then be made accessible to the 
+ outside using a load balancer / nginx server (proxing requests)
+Nginx should be installed on the server and the proxy configuration must be added
+```
+sudo cp /var/git/qualiperf-site/nginx/config/qualiperf.de /etc/nginx/sites-available/
 ```
 activation
 ```
@@ -53,44 +99,19 @@ sudo service nginx restart
 sudo service nginx status
 ```
 
-Password protection
-https://www.digitalocean.com/community/tutorials/how-to-set-up-password-authentication-with-nginx-on-ubuntu-14-04
+### 6. Forward domain to IP
+The last step is to forward the IP to the given domain. This can be setup with the domain registrar.
 
-
-### Deployment
-Initial setup
-```bash
-# download code
-cd /var/git
-git clone https://github.com/qualiperf/qualiperf-site.git
-```
-Update
-```
-# get latest code
-cd /var/git/qualiperf-site
-
-# build web content
-# shut down all containers (remove images and volumes)
-git pull
-docker-compose -f docker-compose-production.yml down --volumes --rmi local
-docker-compose -f docker-compose-production.yml build --no-cache
-docker-compose -f docker-compose-production.yml up --detach
-
-# check that working
-curl localhost:8887
-```
 ## Resources
 ### Svelte
 https://svelte.dev/
 
-Svelte router
-https://github.com/EmilTholin/svelte-routing
+**Svelte router**: https://github.com/EmilTholin/svelte-routing
 ```
 npm install --save svelte-routing
 ```
 
-Svelte Font awesome
-https://cweili.github.io/svelte-fa/?ref=madewithsvelte.com
+**Svelte Font awesome**: https://cweili.github.io/svelte-fa/?ref=madewithsvelte.com
 
 ```
 npm install rollup-plugin-postcss
@@ -108,25 +129,10 @@ npm install material-design-icons
 npm install rollup-plugin-css-only
 ```
 
-### Video.js
-```
-npm install video.js
-```
-https://github.com/brightcove/videojs-playlist/blob/HEAD/docs/api.md
-
 ### SCSS preprocessor
 https://medium.com/@sean_27490/svelte-sapper-with-sass-271fff662da9
-```angular2
+```
 npm i -D svelte-preprocess autoprefixer node-sass
 ```
-
-# Password authentification 
-https://www.digitalocean.com/community/tutorials/how-to-set-up-password-authentication-with-nginx-on-ubuntu-14-04
-
-sudo sh -c "echo -n 'qualiperf:' >> /etc/nginx/.htpasswd"
-sudo sh -c "openssl passwd -apr1 >> /etc/nginx/.htpasswd"
-
-# nginx configuration
-sudo ln -s /etc/nginx/sites-available/qualiperf.de /etc/nginx/sites-enabled/
 ----
-&copy; 2020 Qualiperf.
+&copy; 2020 Qualiperf, Matthias König.
