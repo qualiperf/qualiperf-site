@@ -1,0 +1,40 @@
+# ------------------
+# qualiperf.de
+# ------------------
+access_log /var/www/logs/qualiperf.de_access.log;
+error_log /var/www/logs/qualiperf.de_error.log;
+
+server {
+    listen 80;
+    listen [::]:80;
+
+    server_name qualiperf.de;
+    return 301 https://qualiperf.de$request_uri;
+}
+
+server {
+        listen 443 ssl http2;
+        listen [::]:443 ssl http2;
+
+        server_name qualiperf.de;
+
+        ssl_certificate     /etc/letsencrypt/live/qualiperf.de/fullchain.pem;
+        ssl_certificate_key /etc/letsencrypt/live/qualiperf.de/privkey.pem;
+        include /etc/nginx/snippets/ssl.conf;
+
+        client_max_body_size 100m;
+
+        location / {
+                # password authentification
+                auth_basic "Restricted Content";
+                auth_basic_user_file /etc/nginx/.htpasswd;
+
+                # return 200 "ssl on proxy";
+                proxy_pass http://172.107.0.1:8887;
+                proxy_set_header HOST $host;
+                proxy_set_header X-Real-IP $remote_addr;
+                proxy_set_header X-Forwarded-for $remote_addr;
+                proxy_set_header X-Forwarded-Proto https;
+                port_in_redirect off;
+        }
+}

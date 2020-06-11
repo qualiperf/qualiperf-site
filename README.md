@@ -120,5 +120,13 @@ https://medium.com/@sean_27490/svelte-sapper-with-sass-271fff662da9
 npm i -D svelte-preprocess autoprefixer node-sass
 ```
 
+# Password authentification 
+https://www.digitalocean.com/community/tutorials/how-to-set-up-password-authentication-with-nginx-on-ubuntu-14-04
+
+sudo sh -c "echo -n 'qualiperf:' >> /etc/nginx/.htpasswd"
+sudo sh -c "openssl passwd -apr1 >> /etc/nginx/.htpasswd"
+
+# nginx configuration
+sudo ln -s /etc/nginx/sites-available/qualiperf.de /etc/nginx/sites-enabled/
 ----
 &copy; 2020 Qualiperf.
