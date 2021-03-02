@@ -36,9 +36,17 @@ The deployment requires
 ### 1. Checkout code
 Initial setup
 ```bash
-# download code
+
+sudo mkdir -p /var/git
+sudo chown -R $USER:$USER /var/git
 cd /var/git
 git clone https://github.com/qualiperf/qualiperf-site.git
+cd qualiperf-site
+./deploy.sh
+```
+This will start the `nginx` and `svelte` containers
+``bash
+curl localhost:8887
 ```
 
 ### 2. HTTPS certificates
