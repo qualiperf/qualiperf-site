@@ -8,7 +8,7 @@ server {
     listen 80;
     listen [::]:80;
 
-    server_name qualiperf.de;
+    server_name qualiperf.de www.qualiperf.de;
     return 301 https://qualiperf.de$request_uri;
 }
 

@@ -98,7 +98,7 @@ This local server must then be made accessible to the
  outside using a load balancer / nginx server (proxing requests)
 Nginx should be installed on the server and the proxy configuration must be added
 ```
-sudo cp /var/git/qualiperf-site/nginx/config/qualiperf.de /etc/nginx/sites-available/
+sudo cp /var/git/qualiperf-site/nginx/qualiperf.de /etc/nginx/sites-available/
 ```
 activation
 ```
