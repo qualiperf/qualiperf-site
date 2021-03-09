@@ -85,7 +85,7 @@ shell script shows how to start the containers on a given server.
 
 ```bash
 ssh server
-cd /var/git/qualiperf
+cd /var/git/qualiperf-site
 ./deploy.sh
 ```
 One can check access to the server by

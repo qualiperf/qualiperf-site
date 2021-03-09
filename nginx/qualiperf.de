@@ -29,7 +29,7 @@ server {
     ssl_certificate     /etc/letsencrypt/live/qualiperf.de/fullchain.pem;
     ssl_certificate_key /etc/letsencrypt/live/qualiperf.de/privkey.pem;
 
-    return 301 https://pk-db.com$request_uri;
+    return 301 https://qualiperf.de$request_uri;
 }
 
 server {
