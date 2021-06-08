@@ -1,7 +1,13 @@
 # qualiperf-site
 Code and content for webpage at [https://qualiperf.de/](https://qualiperf.de/).
+This project is developed in [Svelte](https://svelte.dev/).
 
 ## Development server
+First change in the `qualiperf-project` via
+```
+cd qualiperf-project
+```
+
 Install dependencies via
 ```
 npm install

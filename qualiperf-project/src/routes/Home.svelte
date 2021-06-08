@@ -11,7 +11,7 @@
     const cards = [
         { icon: faPlayCircle, title: "Take the Virtual Tour", to: "tour"},
         { icon: faCogs, title: "Discover the Projects", to: "projects" },
-        { icon: faUsers, title: "Get to know the Researchers", to: "researchers"},
+        { icon: faUsers, title: "Meet the Researchers", to: "researchers"},
     ]
 
 </script>
@@ -24,10 +24,11 @@
 </style>
 <main>
     <!--<Video video="{'file': 'Summary.mp4'}"/>-->
+
     <div class="row">
-        <h1 class="qualiperf">QualiPerf</h1>
-        <h2 class="qualiperf">Quantifying Liver Perfusion-Function Relationship in Complex Resection –
-            <b>A Systems Medicine Approach</b>
+        <h1 class="qualiperf">QualiPerf - FOR 5151</h1>
+        <h2 class="qualiperf"><strong>Quantifying Liver Perfusion-Function Relationship in Complex Resection –
+            A Systems Medicine Approach</strong>
         </h2>
     </div>
     <div class="row">
@@ -45,6 +46,17 @@
         {/each}
     </div>
     <div class="row">
+
+        <div class="col s12 m12 l6">
+            <a href="dfg.de/" target="_blank"><img src="/content/images/dfg_logo_schriftzug_blau_foerderung_en.jpg" height="120" alt="DFG logo"/></a>
+        </div>
+        <div class="col s12 m12 l6">
+            This work was supported by the <strong>German Research Foundation (DFG)</strong> within the Research Unit Programme FOR 5151 QuaLiPerF by <strong>grant number 436883643</strong>.
+        </div>
+    </div>
+
+    <!--
+    <div class="row">
         <ResearchersBar />
     </div>
     <div class="row">
@@ -58,6 +70,7 @@
     <div class="row">
         <ProjectsBar />
     </div>
+    -->
 
 
 
