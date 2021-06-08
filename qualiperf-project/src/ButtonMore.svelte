@@ -13,7 +13,7 @@
 
 <style>
     .color-orange {
-        color: #ff3e00;
-        background-color: #ff3e00;
+        color: #004f9e;
+        background-color: #004f9e;
     }
 </style>

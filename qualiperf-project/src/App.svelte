@@ -79,13 +79,13 @@
         background-color: white;
     }
     .nav-orange{
-        color: #ff3e00;
+        color: #004f9e;
         background-color: white;
         text-decoration: none;
     }
     .logo-orange{
         color: white;
-        background-color: #ff3e00;
+        background-color: #004f9e;
         text-decoration: none;
     }
 
