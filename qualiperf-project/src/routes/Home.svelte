@@ -17,7 +17,7 @@
 </script>
 <style>
     .nav-orange{
-        color: #ff3e00;
+        color: #004f9e;
         background-color: white;
         text-decoration: none;
     }
@@ -51,7 +51,9 @@
             <a href="dfg.de/" target="_blank"><img src="/content/images/dfg_logo_schriftzug_blau_foerderung_en.jpg" height="120" alt="DFG logo"/></a>
         </div>
         <div class="col s12 m12 l6">
+            <h3 class="qualiperf">
             This work was supported by the <strong>German Research Foundation (DFG)</strong> within the Research Unit Programme FOR 5151 QuaLiPerF by <strong>grant number 436883643</strong>.
+            </h3>
         </div>
     </div>
 
