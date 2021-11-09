@@ -34,10 +34,9 @@ cd /var/git/qualiperf
 The deployment requires
 1. checkout latest code
 2. setup certificates (`https`)
-3. setup password file (`/etc/nginx/.htpasswd`)
-4. start containers which build the site and host it locally
-5. setup nginx proxy
-6. forward domain to IP
+3. start containers which build the site
+4. setup nginx proxy
+5. forward domain to IP
 
 ### 1. Checkout code
 Initial setup
@@ -73,19 +72,13 @@ sudo service nginx start
 ```
 **Certificate renewal**
 ``` 
-sudo service nginx stop
-sudo certbot renew
-sudo service nginx start
+sudo certbot certonly --webroot -w /usr/share/nginx/letsencrypt -d qualiperf.de -d www.qualiperf.de --dry-run
+# sudo service nginx stop
+# sudo certbot renew
+# sudo service nginx start
 ```
 
-### 3. Setup password protection
-https://www.digitalocean.com/community/tutorials/how-to-set-up-password-authentication-with-nginx-on-ubuntu-14-04
-```
-sudo sh -c "echo -n 'qualiperf:' >> /etc/nginx/.htpasswd"
-sudo sh -c "openssl passwd -apr1 >> /etc/nginx/.htpasswd"
-```
-
-### 4. Start containers
+### 3. Start containers
 The website can be deployed using `docker` and `docker-compose`. The `deploy.sh`
 shell script shows how to start the containers on a given server.
 
@@ -99,7 +92,7 @@ One can check access to the server by
 curl localhost:8887
 ```
   
-### 5. Setup nginx proxy
+### 4. Setup nginx proxy
 This local server must then be made accessible to the 
  outside using a load balancer / nginx server (proxing requests)
 Nginx should be installed on the server and the proxy configuration must be added
@@ -149,4 +142,4 @@ https://medium.com/@sean_27490/svelte-sapper-with-sass-271fff662da9
 npm i -D svelte-preprocess autoprefixer node-sass
 ```
 ----
-&copy; 2020 Qualiperf, Matthias König.
+&copy; 2020-2021 Qualiperf, Matthias König.
