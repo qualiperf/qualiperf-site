@@ -1,13 +1,12 @@
-# qualiperf-site
-Code and content for webpage at [https://qualiperf.de/](https://qualiperf.de/).
-This project is developed in [Svelte](https://svelte.dev/).
+# Qualiperf web page
+* Code and content for webpage at [https://qualiperf.de/](https://qualiperf.de/).
+* This project is developed in [Svelte](https://svelte.dev/).
 
 ## Development server
-First change in the `qualiperf-project` via
+To start a local development server change in the `qualiperf-project`
 ```
 cd qualiperf-project
 ```
-
 Install dependencies via
 ```
 npm install
@@ -16,18 +15,28 @@ Run development server
 ```
 npm run dev
 ```
-
 Build web content
 ```
 npm run build
 ```
 
-### Update site
+## Update site
+The site is currently run in the denbi-cloud at
+
 The site can be updated using the `deploy.sh` script.
 ```bash
 ssh server
 cd /var/git/qualiperf
 ./deploy.sh
+```
+**Certificate renewal**  
+To update the certificates use
+```bash
+ssh server
+sudo certbot certonly --webroot -w /usr/share/nginx/letsencrypt -d qualiperf.de -d www.qualiperf.de --dry-run
+# sudo service nginx stop
+# sudo certbot renew
+# sudo service nginx start
 ```
 
 ## Deployment
@@ -41,7 +50,6 @@ The deployment requires
 ### 1. Checkout code
 Initial setup
 ```bash
-
 sudo mkdir -p /var/git
 sudo chown -R $USER:$USER /var/git
 cd /var/git
@@ -50,7 +58,7 @@ cd qualiperf-site
 ./deploy.sh
 ```
 This will start the `nginx` and `svelte` containers
-``bash
+```bash
 curl localhost:8887
 ```
 
@@ -64,19 +72,13 @@ sudo add-apt-repository ppa:certbot/certbot
 sudo apt-get update
 sudo apt-get install -y certbot
 
-# initial certificates
+# create certificates
 sudo service nginx stop
 sudo certbot certonly 
 > qualiperf.de www.qualiperf.de
 sudo service nginx start
 ```
-**Certificate renewal**
-``` 
-sudo certbot certonly --webroot -w /usr/share/nginx/letsencrypt -d qualiperf.de -d www.qualiperf.de --dry-run
-# sudo service nginx stop
-# sudo certbot renew
-# sudo service nginx start
-```
+
 
 ### 3. Start containers
 The website can be deployed using `docker` and `docker-compose`. The `deploy.sh`
@@ -142,4 +144,4 @@ https://medium.com/@sean_27490/svelte-sapper-with-sass-271fff662da9
 npm i -D svelte-preprocess autoprefixer node-sass
 ```
 ----
-&copy; 2020-2021 Qualiperf, Matthias König.
+&copy; 2020-2022 Qualiperf, Matthias König.
