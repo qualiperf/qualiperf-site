@@ -1,0 +1,24 @@
+- id: 'Ricken'
+  title: 'Prof. Dr.-Ing.'
+  name: 'Tim Ricken'
+  institute: 'University of Stuttgart, Faculty of Aerospace Engineering and Geodesy, Institute of Mechanics, Structural Analysis and Dynamics'
+  orcid: '0000-0001-8515-5009'
+  websites: 
+  - 'https://scholar.google.de/citations?user=TcWVyg8AAAAJ&hl=de'
+  image: 'Ricken.png'
+  projects:
+    - 'QuaLiPerF'
+    - 'P7'
+  tags:
+    - Modeling
+  publications:
+    - Ricken2019a
+    - Pierce2018
+    - Ricken_EA_Liver.2018
+    - Wang.2018
+    - Christ2017
+    - Pierce2016
+    - Ricken2015
+    - Pierce2013
+    - Ateshian2010
+    - Ricken2010

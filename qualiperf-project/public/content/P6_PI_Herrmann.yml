@@ -1,0 +1,23 @@
+- id: 'Herrmann'
+  title: 'Dr. rer. nat.'
+  name: 'Karl-Heinz Herrmann'
+  institute: 'Jena University Hospital, Institute of Diagnostic and Interventional Radiology, Medical Physics Group'
+  orcid: '0000-0003-0757-3525'
+  websites: []
+  image: 'Herrmann.png'
+  projects:
+    - 'QuaLiPerF'
+    - 'P6'
+  tags:
+    - Experiments
+  publications:
+    - Christ2017
+    - Joerk2019
+    - Kentrup2017
+    - Tesch2017
+    - Kraemer2017
+    - Herrmann2016
+    - Grotheer2016
+    - Kraemer2015
+    - Herrmann2014a
+    - Herrmann2012
