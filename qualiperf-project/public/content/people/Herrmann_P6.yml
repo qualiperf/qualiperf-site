@@ -1,15 +1,25 @@
 - id: 'Herrmann'
+  role: ''PI'
+  group: 'Herrmann P6 Co-PI',
   title: 'Dr. rer. nat.'
   name: 'Karl-Heinz Herrmann'
   institute: 'Jena University Hospital, Institute of Diagnostic and Interventional Radiology, Medical Physics Group'
   orcid: '0000-0003-0757-3525'
-  websites: []
+  websites:
+    - 'https://www.uniklinikum-jena.de/idir/Arbeitsgruppen+im+IDIR/AG+Medizinische+Physik/Mitarbeiter/Dr_+Karl_Heinz+Herrmann-p-2370.html'
   image: 'Herrmann.png'
+  description: 'Within the research unit QuaLiPerF this project aims for  multi-scale understanding of the interplay between hepatic perfusion and function after extended hepatectomy (ePHx) in rats.
+  A comprehensive MRI toolbox at 9.4T will provide spatially resolved, multi-parametric quantitative in vivo information under various experimental conditions.
+  The collected data, together with the iterative computational modeling and data integration, will allow a better prediction of the recovery of liver function.'
   projects:
     - 'QuaLiPerF'
     - 'P6'
   tags:
     - Experiments
+    - MRI
+    - Perfusion Imaging
+    - Anatomical Liver Imaging
+    - Functional Liver Imaging
   publications:
     - Christ2017
     - Joerk2019
