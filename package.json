@@ -1,0 +1,38 @@
+{
+  "name": "qualiperf-site",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "scripts": {
+    "dev": "astro dev --host 127.0.0.1",
+    "check": "astro check && vue-tsc --noEmit",
+    "build": "astro build",
+    "preview": "astro preview --host 127.0.0.1",
+    "test": "node tests/site.test.mjs",
+    "test:browser": "chrome-devtools-axi run < tests/browser.axi.js",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
+  },
+  "dependencies": {
+    "@astrojs/vue": "^7.1.7",
+    "astro": "^7.5.1",
+    "vue": "^3.5.47"
+  },
+  "overrides": {
+    "css-what": "^8.1.0"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@retorquere/bibtex-parser": "^14.0.8",
+    "@types/node": "^24.0.0",
+    "axe-core": "^4.14.1",
+    "prettier": "^3.10.3",
+    "prettier-plugin-astro": "^1.1.2",
+    "typescript": "^5.9.0",
+    "vue-tsc": "^3.1.0",
+    "yaml": "^2.8.0"
+  }
+}

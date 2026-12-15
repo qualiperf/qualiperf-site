@@ -1,0 +1,30 @@
+---
+import type { Publication } from '../lib/content';
+interface Props {
+  publications: Publication[];
+}
+const { publications } = Astro.props;
+---
+
+<ol class="publication-list">
+  {publications.map((publication) => (
+    <li>
+      <div class="publication-year">{publication.yearLabel}</div>
+      <div>
+        <h3>
+          {publication.url ? <a href={publication.url}>{publication.title}</a> : publication.title}
+        </h3>
+        <p class="publication-authors">{publication.authors}</p>
+        <p class="publication-journal">
+          {publication.journal}
+          {publication.doi && (
+            <>
+              {' '}
+              · <a href={publication.url}>DOI: {publication.doi}</a>
+            </>
+          )}
+        </p>
+      </div>
+    </li>
+  ))}
+</ol>

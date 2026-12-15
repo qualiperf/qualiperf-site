@@ -1,0 +1,47 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Arrow from '../components/Arrow.astro';
+import { withBase } from '../lib/paths';
+const scales = [
+  {
+    title: 'Cellular metabolism',
+    id: 'P3',
+    text: 'Models of carbohydrate, lipid and test compound metabolism connect cellular function with whole-body physiology.',
+  },
+  {
+    title: 'Lobular mechanics',
+    id: 'P7',
+    text: 'Continuum models investigate interactions between function, perfusion and deformation on the lobular and cellular scales.',
+  },
+  {
+    title: 'Organ and whole body',
+    id: 'P8',
+    text: 'Four-scale models bring test compound metabolism and liver regeneration into a shared computational framework.',
+  },
+];
+---
+
+<Layout title="Models across scales">
+  <div class="container page-header">
+    <p class="eyebrow">Computational research</p>
+    <h1>Models across scales.</h1>
+    <p class="page-lead">
+      Explore how QuaLiPerF connects cellular metabolism, tissue mechanics, organ perfusion and
+      whole-body physiology.
+    </p>
+  </div>
+  <section class="container section-bottom">
+    <div class="project-grid">
+      {scales.map((scale) => (
+        <article class="project-card">
+          <span class="project-code">{scale.id}</span>
+          <h2>{scale.title}</h2>
+          <p>{scale.text}</p>
+          <a class="text-link" href={withBase(`projects/${scale.id}/`)}>
+            Explore the project <Arrow />
+          </a>
+        </article>
+      ))}
+    </div>
+  </section>
+</Layout>

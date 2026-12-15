@@ -1,0 +1,72 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import PublicationList from '../../components/PublicationList.astro';
+import Arrow from '../../components/Arrow.astro';
+import { researchers, projects, publicationById, type Publication } from '../../lib/content';
+import { withBase } from '../../lib/paths';
+export function getStaticPaths() {
+  return researchers.map((person) => ({ params: { id: person.id }, props: { person } }));
+}
+const { person } = Astro.props;
+const selected = person.publications
+  .map((id) => publicationById.get(id))
+  .filter((publication): publication is Publication => Boolean(publication))
+  .sort((a, b) => b.year - a.year);
+const personProjects = projects.filter((project) => person.projects.includes(project.id));
+---
+
+<Layout
+  title={person.name}
+  description={`${person.name}. ${person.institute}. QuaLiPerF research projects and selected publications.`}
+>
+  <div class="container page-header">
+    <a class="back-link" href={withBase('researchers/')}>
+      <span aria-hidden="true">←</span> All researchers
+    </a>
+    <p class="eyebrow">Principal investigator</p>
+    <h1>{person.name}</h1>
+    <p class="page-lead">{person.title}</p>
+  </div>
+  <section class="container profile-grid section-bottom">
+    <aside class="profile-aside">
+      <img class="profile-photo" src={person.image} width="400" height="460" alt={person.name} />
+      <h2>Affiliation</h2>
+      <p>{person.institute}</p>
+      <div class="profile-links">
+        {person.orcid && (
+          <a href={`https://orcid.org/${person.orcid}`}>
+            ORCID: {person.orcid} <Arrow />
+          </a>
+        )}
+        {person.websites.map((website, index) => (
+          <a href={website}>
+            {person.websites.length === 1 ? 'Research website' : `Research website ${index + 1}`}{' '}
+            <Arrow />
+          </a>
+        ))}
+        {person.cv && (
+          <a href={person.cv}>
+            Curriculum vitae (PDF) <Arrow />
+          </a>
+        )}
+      </div>
+      <h2>Research projects</h2>
+      <div class="profile-projects">
+        {personProjects.map((project) => (
+          <a href={withBase(`projects/${project.id}/`)}>
+            <b>{project.id}</b>
+            <span>{project.title}</span>
+          </a>
+        ))}
+      </div>
+    </aside>
+    <div class="profile-publications">
+      <p class="eyebrow">Research background</p>
+      <h2>Selected publications</h2>
+      <p class="muted">
+        A selection from the investigator’s research, including work preceding QuaLiPerF.
+      </p>
+      <PublicationList publications={selected} />
+    </div>
+  </section>
+</Layout>

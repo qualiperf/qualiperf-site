@@ -5,3 +5,10 @@ _site/
 *.bib.sav
 *.ods#
 *.xlsx#
+node_modules/
+dist/
+.astro/
+.DS_Store
+.env
+.env.*
+!.env.example

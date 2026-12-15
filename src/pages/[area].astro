@@ -1,0 +1,33 @@
+---
+import Layout from '../layouts/Layout.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import AreaIcon from '../components/AreaIcon.astro';
+import { areas, researchProjects } from '../lib/content';
+import { withBase } from '../lib/paths';
+export function getStaticPaths() {
+  return areas.map((area) => ({ params: { area: area.slug }, props: { area } }));
+}
+const { area } = Astro.props;
+const matching = researchProjects.filter((project) => project.tags.includes(area.tag));
+---
+
+<Layout title={area.title} description={area.description}>
+  <div class="container page-header">
+    <a class="back-link" href={withBase('projects/')}>
+      <span aria-hidden="true">←</span> All research projects
+    </a>
+    <div class="area-title-icon">
+      <AreaIcon kind={area.slug} />
+    </div>
+    <p class="eyebrow">A connected research area</p>
+    <h1>{area.title}</h1>
+    <p class="page-lead">{area.description}</p>
+  </div>
+  <section class="container section-bottom" aria-label={`${area.title} projects`}>
+    <div class="project-grid">
+      {matching.map((project) => (
+        <ProjectCard project={project} />
+      ))}
+    </div>
+  </section>
+</Layout>

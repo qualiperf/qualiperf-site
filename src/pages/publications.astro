@@ -1,0 +1,32 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PublicationExplorer from '../components/PublicationExplorer.vue';
+import { publications } from '../lib/content';
+import bibliographyUrl from '../content/publications.bib?url';
+---
+
+<Layout
+  title="Publications"
+  description="Browse selected publications from QuaLiPerF investigators on liver perfusion, metabolism, imaging and computational modeling."
+>
+  <div class="container page-header">
+    <p class="eyebrow">Research background</p>
+    <h1>
+      Knowledge that <br />
+      <span>connects our research.</span>
+    </h1>
+    <p class="page-lead">
+      Selected publications from the investigators’ research, including work preceding QuaLiPerF.
+      Search by title, author or DOI.
+    </p>
+    <a class="text-link" href={bibliographyUrl} download="qualiperf-publications.bib">
+      Download bibliography (BibTeX) <span aria-hidden="true">↓</span>
+    </a>
+  </div>
+  <section class="container section-bottom" aria-label="Publications">
+    <PublicationExplorer client:load publications={publications} />
+    <noscript>
+      <p class="notice">All publications are shown. Search and filters need JavaScript.</p>
+    </noscript>
+  </section>
+</Layout>

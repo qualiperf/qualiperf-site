@@ -1,0 +1,33 @@
+---
+import type { Project } from '../lib/content';
+import { areas, excerpt } from '../lib/content';
+import { withBase } from '../lib/paths';
+import Arrow from './Arrow.astro';
+interface Props {
+  project: Project;
+}
+const { project } = Astro.props;
+---
+
+<article class="project-card">
+  <div class="card-top">
+    <span class="project-code">{project.id}</span>
+    <span class="tag-label">
+      {project.tags.map((tag) => areas.find((area) => area.tag === tag)?.short || tag).join(' · ')}
+    </span>
+  </div>
+  <h3>
+    <a href={withBase(`projects/${project.id}/`)}>{project.title}</a>
+  </h3>
+  <p>{excerpt(project.summary)}</p>
+  <div class="card-bottom">
+    <span>{project.people.map((person) => person.name).join(' · ')}</span>
+    <a
+      class="icon-link"
+      href={withBase(`projects/${project.id}/`)}
+      aria-label={`Read about ${project.id}: ${project.title}`}
+    >
+      <Arrow />
+    </a>
+  </div>
+</article>

@@ -1,0 +1,171 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Arrow from '../components/Arrow.astro';
+import AreaIcon from '../components/AreaIcon.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import { areas, consortium, researchProjects, researchers } from '../lib/content';
+import { withBase } from '../lib/paths';
+---
+
+<Layout>
+  <section class="hero container">
+    <div class="hero-copy">
+      <p class="eyebrow">
+        <span class="status-dot"></span> DFG Research Unit FOR 5151
+      </p>
+      <h1>
+        Understanding <br />
+        liver function. <br />
+        <span>
+          Improving surgical
+          <br class="wide-break" /> planning.
+        </span>
+      </h1>
+      <p class="hero-description">
+        Connecting blood flow, metabolism and regeneration to better understand the liver before and
+        after surgery.
+      </p>
+      <div class="button-row">
+        <a class="button button-primary" href={withBase('projects/')}>
+          Explore our research <Arrow />
+        </a>
+        <a class="button button-text" href={withBase('researchers/')}>
+          Meet the researchers <Arrow />
+        </a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="visual-heading">
+        <span class="eyebrow">The perfusion-function relationship</span>
+        <span class="figure-index">FIG. 01</span>
+      </div>
+      <div class="liver-viewport">
+        <img
+          src={consortium.image}
+          alt="Three-dimensional liver model showing branching blood vessels through the organ"
+          width="1000"
+          height="560"
+          fetchpriority="high"
+        />
+      </div>
+      <div class="visual-caption">
+        <span>
+          <i class="legend-dot perfusion"></i> Perfusion
+        </span>
+        <span>
+          <i class="legend-dot function"></i> Function
+        </span>
+        <span>
+          <i class="legend-dot regeneration"></i> Regeneration
+        </span>
+      </div>
+      <div class="scale-strip">
+        <span>Cell</span>
+        <span>Tissue</span>
+        <span>Organ</span>
+        <span>Whole body</span>
+      </div>
+      <p class="figure-note">One organ. Connected across scales.</p>
+    </div>
+  </section>
+  <div class="container">
+    <div class="stats-strip">
+      <div>
+        <strong>09</strong>
+        <span>Research projects</span>
+      </div>
+      <div>
+        <strong>04</strong>
+        <span>Connected research areas</span>
+      </div>
+      <div>
+        <strong>{researchers.length.toString().padStart(2, '0')}</strong>
+        <span>Principal investigators</span>
+      </div>
+      <p>
+        A shared challenge. <br />
+        <b>An interdisciplinary approach.</b>
+      </p>
+    </div>
+  </div>
+  <section class="section container">
+    <div class="section-intro">
+      <div>
+        <p class="eyebrow">The research question</p>
+        <h2>
+          How does blood flow <br />
+          shape liver function?
+        </h2>
+      </div>
+      <div class="intro-copy">
+        <p>
+          Complex liver resections can leave patients at risk of liver failure. The volume of the
+          remaining liver tells only part of the story.
+        </p>
+        <p>
+          QuaLiPerF investigates how perfusion, metabolism and regeneration interact. We bring
+          experiments, mathematical models and patient data together to lay the foundation for
+          individualized surgical planning.
+        </p>
+        <a class="text-link" href={withBase('projects/QuaLiPerF/')}>
+          About the research unit <Arrow />
+        </a>
+      </div>
+    </div>
+    <div class="area-grid">
+      {areas.map((area, index) => (
+        <a class="area-card" href={withBase(`${area.slug}/`)}>
+          <div class="area-card-top">
+            <AreaIcon kind={area.slug} />
+            <span>0{index + 1}</span>
+          </div>
+          <h3>{area.title}</h3>
+          <p>{area.description}</p>
+          <span class="text-link">
+            Explore this area <Arrow />
+          </span>
+        </a>
+      ))}
+    </div>
+  </section>
+  <section class="section section-tinted">
+    <div class="container">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Connected science</p>
+          <h2>From mechanisms to medicine.</h2>
+        </div>
+        <a class="text-link" href={withBase('projects/')}>
+          View all projects <Arrow />
+        </a>
+      </div>
+      <div class="project-grid">
+        {['P2', 'P3', 'P9'].map((id) => (
+          <ProjectCard project={researchProjects.find((project) => project.id === id)!} />
+        ))}
+      </div>
+    </div>
+  </section>
+  <section class="section container">
+    <div class="collaboration-banner">
+      <div>
+        <p class="eyebrow">The people behind the research</p>
+        <h2>
+          Different disciplines. <br />A common perspective.
+        </h2>
+        <p>
+          Experimental biology, imaging, mathematics, bioinformatics and surgery, working together
+          on liver perfusion and function.
+        </p>
+        <a class="button button-primary" href={withBase('researchers/')}>
+          Meet the research team <Arrow />
+        </a>
+      </div>
+      <div class="portrait-mosaic" aria-hidden="true">
+        {researchers.slice(0, 6).map((person) => (
+          <img src={person.image} width="160" height="180" loading="lazy" alt="" />
+        ))}
+      </div>
+    </div>
+  </section>
+</Layout>

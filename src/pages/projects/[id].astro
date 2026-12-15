@@ -1,0 +1,108 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import ResearcherCard from '../../components/ResearcherCard.astro';
+import Arrow from '../../components/Arrow.astro';
+import { projects, areas, excerpt } from '../../lib/content';
+import { withBase } from '../../lib/paths';
+export function getStaticPaths() {
+  return projects.map((project) => ({ params: { id: project.id }, props: { project } }));
+}
+const { project } = Astro.props;
+const related = projects
+  .filter(
+    (other) =>
+      other.id !== project.id &&
+      /^P\d$/.test(other.id) &&
+      other.tags.some((tag) => project.tags.includes(tag)),
+  )
+  .slice(0, 3);
+const sentences = project.summary.match(/[^.!?]+[.!?]+(?:\s|$)|[^.!?]+$/g) || [project.summary];
+const paragraphs: string[] = [];
+let paragraph = '';
+for (const sentence of sentences) {
+  paragraph += sentence;
+  if (paragraph.length > 420) {
+    paragraphs.push(paragraph.trim());
+    paragraph = '';
+  }
+}
+if (paragraph) paragraphs.push(paragraph.trim());
+---
+
+<Layout title={`${project.id}: ${project.title}`} description={excerpt(project.summary, 155)}>
+  <div class="container page-header detail-header">
+    <a class="back-link" href={withBase('projects/')}>
+      <span aria-hidden="true">←</span> All research projects
+    </a>
+    <p class="eyebrow">
+      {project.id === 'QuaLiPerF'
+        ? 'Research unit FOR 5151'
+        : ['DMP', 'Coordination'].includes(project.id)
+          ? 'Supporting the research'
+          : `Research project ${project.id}`}
+    </p>
+    <h1>{project.title}</h1>
+    <div class="tag-list">
+      {project.tags.map((tag) => (
+        <a class="tag" href={withBase(`${areas.find((area) => area.tag === tag)!.slug}/`)}>
+          {tag === 'Clinics' ? 'Clinical research' : tag}
+        </a>
+      ))}
+    </div>
+  </div>
+  <section class="container detail-grid section-bottom">
+    <div class="prose">
+      <h2>Project overview</h2>
+      {paragraphs.map((text) => (
+        <p>{text}</p>
+      ))}
+    </div>
+    <aside class="project-aside">
+      <div class="illustration-card">
+        <img
+          src={project.image}
+          width="600"
+          height="400"
+          alt={`Illustration of ${project.title}`}
+        />
+      </div>
+      <div class="aside-note">
+        <p class="eyebrow">Part of a shared approach</p>
+        <p>Quantifying the liver perfusion-function relationship in complex resection.</p>
+        <a class="text-link" href={withBase('tour/')}>
+          Explore the approach <Arrow />
+        </a>
+      </div>
+    </aside>
+  </section>
+  <section class="section section-tinted">
+    <div class="container">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Project investigators</p>
+          <h2>The people behind {project.id === 'QuaLiPerF' ? 'QuaLiPerF' : 'the project'}.</h2>
+        </div>
+      </div>
+      <div class="people-grid">
+        {project.people.map((person) => (
+          <ResearcherCard person={person} />
+        ))}
+      </div>
+    </div>
+  </section>
+  {related.length > 0 && (
+    <section class="section container">
+      <p class="eyebrow">Keep exploring</p>
+      <h2>Related research</h2>
+      <div class="related-links">
+        {related.map((other) => (
+          <a href={withBase(`projects/${other.id}/`)}>
+            <span class="project-code">{other.id}</span>
+            <span>{other.title}</span>
+            <Arrow />
+          </a>
+        ))}
+      </div>
+    </section>
+  )}
+</Layout>

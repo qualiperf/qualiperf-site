@@ -1,0 +1,133 @@
+---
+import '../styles/global.css';
+import { withBase } from '../lib/paths';
+import fundingLogo from '../assets/images/dfg_logo_schriftzug_blau_foerderung_en.webp';
+interface Props {
+  title?: string;
+  description?: string;
+}
+const {
+  title,
+  description = 'QuaLiPerF connects experiments, computational modeling and clinical research to understand liver perfusion and function in complex resection. DFG Research Unit FOR 5151.',
+} = Astro.props;
+const fullTitle = title
+  ? `${title} | QuaLiPerF`
+  : 'QuaLiPerF | Liver perfusion, function and surgical planning';
+const current = Astro.url.pathname
+  .replace(import.meta.env.BASE_URL.replace(/\/$/, ''), '')
+  .split('/')[1];
+const nav = [
+  { path: '', label: 'Overview' },
+  { path: 'projects/', label: 'Research' },
+  { path: 'researchers/', label: 'Researchers' },
+  { path: 'publications/', label: 'Publications' },
+];
+const active = (path: string) =>
+  current === path.split('/')[0] ||
+  (path === 'projects/' &&
+    ['tour', 'lab', 'experiments', 'modeling', 'clinics', 'dataintegration'].includes(current));
+const canonical = new URL(Astro.url.pathname, Astro.site);
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#123c46" />
+    <link rel="icon" type="image/svg+xml" href={withBase('favicon.svg')} />
+    <link rel="canonical" href={canonical} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <title>{fullTitle}</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">
+      Skip to content
+    </a>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href={withBase()} aria-label="QuaLiPerF home">
+          <svg width="34" height="38" viewBox="0 0 34 38" fill="none" aria-hidden="true">
+            <path
+              d="m17 2 15 8.5v17L17 36 2 27.5v-17L17 2Z"
+              stroke="currentColor"
+              stroke-width="2"
+            />
+            <path
+              d="m17 11 7 4v8l-7 4-7-4v-8l7-4Zm0-9v9m15-.5-8 4.5M2 27.5l8-4.5m7 4v9"
+              stroke="currentColor"
+              stroke-width="1.5"
+            />
+          </svg>
+          <span>
+            QuaLiPerF<small>DFG RESEARCH UNIT · FOR 5151</small>
+          </span>
+        </a>
+        <nav class="desktop-nav" aria-label="Main navigation">
+          {nav.map(({ path, label }) => (
+            <a href={withBase(path)} aria-current={active(path) ? 'page' : undefined}>
+              {label}
+            </a>
+          ))}
+        </nav>
+        <details class="mobile-nav">
+          <summary>
+            Menu <span aria-hidden="true">☰</span>
+          </summary>
+          <nav aria-label="Mobile navigation">
+            {nav.map(({ path, label }) => (
+              <a href={withBase(path)} aria-current={active(path) ? 'page' : undefined}>
+                {label}
+              </a>
+            ))}
+          </nav>
+        </details>
+      </div>
+    </header>
+    <main id="main">
+      <slot />
+    </main>
+    <footer class="site-footer">
+      <div class="container footer-main">
+        <div>
+          <a class="footer-brand" href={withBase()}>
+            QuaLiPerF
+          </a>
+          <p>
+            Connecting perfusion and function.
+            <br />
+            Advancing systems medicine of the liver.
+          </p>
+        </div>
+        <div class="funding">
+          <a href="https://www.dfg.de/en/" aria-label="German Research Foundation">
+            <img
+              src={fundingLogo.src}
+              width="285"
+              height="87"
+              loading="lazy"
+              alt="Funded by the Deutsche Forschungsgemeinschaft (DFG)"
+            />
+          </a>
+          <p>
+            Supported by the German Research Foundation.
+            <br />
+            Research Unit FOR 5151 · Grant 436883643
+          </p>
+        </div>
+      </div>
+      <div class="container footer-bottom">
+        <span>QuaLiPerF · Research across scales</span>
+        <nav aria-label="Footer navigation">
+          <a href={withBase('tour/')}>Research approach</a>
+          <a href="https://github.com/qualiperf/qualiperf-site">Source code</a>
+          <a href="https://gepris.dfg.de/gepris/projekt/436883643?language=en">DFG project</a>
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,25 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { withBase } from '../lib/paths';
+---
+
+<Layout title="Page not found">
+  <div class="container page-header error-page">
+    <p class="eyebrow">404 · Page not found</p>
+    <h1>
+      Let’s get back <br />
+      <span>to the research.</span>
+    </h1>
+    <p class="page-lead">
+      This page could not be found. Explore the research projects or return to the overview.
+    </p>
+    <div class="button-row">
+      <a class="button button-primary" href={withBase()}>
+        Back to overview
+      </a>
+      <a class="button button-secondary" href={withBase('projects/')}>
+        Explore research
+      </a>
+    </div>
+  </div>
+</Layout>

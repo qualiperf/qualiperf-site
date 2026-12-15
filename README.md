@@ -1,147 +1,75 @@
-# Qualiperf web page
-* Code and content for webpage at [https://qualiperf.de/](https://qualiperf.de/).
-* This project is developed in [Svelte](https://svelte.dev/).
+# QuaLiPerF
 
-## Development server
-To start a local development server change in the `qualiperf-project`
-```
-cd qualiperf-project
-```
-Install dependencies via
-```
-npm install
-```
-Run development server
-```
+The website for DFG Research Unit FOR 5151, _Quantifying Liver Perfusion-Function Relationship in Complex Resection - A Systems Medicine Approach_.
+
+Astro generates complete static HTML for every page. Vue adds project and publication filters. The site needs no application server, database, Docker container or external font service. Videos are not included in the published site.
+
+## Development
+
+Use Node.js 24 LTS and npm. Run commands from the repository root:
+
+```sh
+npm ci
 npm run dev
 ```
-Build web content
-```
+
+Open `http://localhost:4321/qualiperf-site/`.
+
+```sh
+npm run format:check
+npm run check
 npm run build
+npm test
+npm run preview
 ```
 
-## Update site
-The site is currently run in the denbi-cloud at
+The build writes only publishable files to `dist/`. Tests validate static routes, metadata, local links, image references, the deployment base, the sitemap and the absence of videos. They also enforce a 5 MiB limit on the complete site and a 1 MiB limit per file.
 
-The site can be updated using the `deploy.sh` script.
-```bash
-ssh server
-cd /var/git/qualiperf
-./deploy.sh
-```
-**Certificate renewal**  
-To update the certificates use
-```bash
-ssh server
-sudo certbot certonly --webroot -w /usr/share/nginx/letsencrypt -d qualiperf.de -d www.qualiperf.de --dry-run
-# sudo service nginx stop
-# sudo certbot renew
-# sudo service nginx start
+For browser checks, install `chrome-devtools-axi`, start the preview server, then run `npm run test:browser`. The checks cover images, layout overflow, WCAG accessibility, search, filters and mobile navigation. Run once at desktop size and once at mobile size:
+
+```sh
+chrome-devtools-axi resize 1440 1080
+npm run test:browser
+chrome-devtools-axi resize 390 844
+npm run test:browser
 ```
 
-## Deployment
-The deployment requires
-1. checkout latest code
-2. setup certificates (`https`)
-3. start containers which build the site
-4. setup nginx proxy
-5. forward domain to IP
+Set `PREVIEW_URL` to test another preview address. Run `npm run format` to format maintained source files.
 
-### 1. Checkout code
-Initial setup
-```bash
-sudo mkdir -p /var/git
-sudo chown -R $USER:$USER /var/git
-cd /var/git
-git clone https://github.com/qualiperf/qualiperf-site.git
-cd qualiperf-site
-./deploy.sh
-```
-This will start the `nginx` and `svelte` containers
-```bash
-curl localhost:8887
+## GitHub Pages
+
+The workflow at `.github/workflows/pages.yml` checks pull requests and deploys pushes to the repository's default branch, `develop`. It also supports manual runs.
+
+1. In the repository's **Settings > Pages**, choose **GitHub Actions** as the build source.
+2. Push the migration to `develop`, or run **Build and deploy site** from the Actions tab.
+3. GitHub builds, checks and publishes only `dist/`.
+
+The workflow reads the actual origin and base path from GitHub Pages. It supports both the project URL and a custom domain. No server rewrite rules are needed: every project and researcher URL has its own `index.html`. The build also supplies `404.html`, `robots.txt` and `sitemap.xml`.
+
+Local builds default to `https://qualiperf.github.io/qualiperf-site/`. To build for the existing domain:
+
+```sh
+SITE_URL=https://qualiperf.de BASE_PATH=/ npm run build
+npm test
 ```
 
-### 2. HTTPS certificates
-To have access via https the certificates must be setup.
+Configure `qualiperf.de` and its DNS in GitHub Pages before switching the domain from the old host. The site build does not change DNS or repository settings. If the default branch changes, update the workflow's branch filters.
 
-**Initial certificates**
-```
-# https certificates
-sudo add-apt-repository ppa:certbot/certbot
-sudo apt-get update
-sudo apt-get install -y certbot
+See the [Astro GitHub Pages guide](https://docs.astro.build/en/guides/deploy/github/) and [GitHub custom domain instructions](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site).
 
-# create certificates
-sudo service nginx stop
-sudo certbot certonly 
-> qualiperf.de www.qualiperf.de
-sudo service nginx start
-```
+## Content
 
+- `src/content/projects.yml`: research and service projects, summaries and research areas.
+- `src/content/researchers.yml`: principal investigators, affiliations, ORCID records, project assignments and selected publication keys.
+- `src/content/publications.bib`: the existing research bibliography, parsed at build time. The publication page identifies it as background literature, including work preceding QuaLiPerF.
+- `src/assets/`: optimized WebP portraits, project illustrations and the funding logo. Add web-sized images here.
+- `public/content/cvs/`: existing downloadable CV PDFs.
+- `src/pages/`: static pages, including the original project, researcher, tour and research area URLs.
 
-### 3. Start containers
-The website can be deployed using `docker` and `docker-compose`. The `deploy.sh`
-shell script shows how to start the containers on a given server.
+Project and publication lists remain readable without JavaScript. Only filtering needs Vue. Researcher and project detail pages send no Vue runtime.
 
-```bash
-ssh server
-cd /var/git/qualiperf-site
-./deploy.sh
-```
-One can check access to the server by
-```
-curl localhost:8887
-```
-  
-### 4. Setup nginx proxy
-This local server must then be made accessible to the 
- outside using a load balancer / nginx server (proxing requests)
-Nginx should be installed on the server and the proxy configuration must be added
-```
-sudo cp /var/git/qualiperf-site/nginx/qualiperf.de /etc/nginx/sites-available/
-```
-activation
-```
-sudo ln -s /etc/nginx/sites-available/qualiperf.de /etc/nginx/sites-enabled/
-sudo service nginx restart
-sudo service nginx status
-```
+The `css-what` override keeps Astro's build-time SVG dependency on the patched selector parser until its upstream version ranges include that release.
 
-### 6. Forward domain to IP
-The last step is to forward the IP to the given domain. This can be setup with the domain registrar.
+## Historical files
 
-## Resources
-### Svelte
-https://svelte.dev/
-
-**Svelte router**: https://github.com/EmilTholin/svelte-routing
-```
-npm install --save svelte-routing
-```
-
-**Svelte Font awesome**: https://cweili.github.io/svelte-fa/?ref=madewithsvelte.com
-
-```
-npm install rollup-plugin-postcss
-npm install --save-dev svelte-material-ui
-npm install svelte-fa
-npm install @fortawesome/free-solid-svg-icons
-```
-
-### Materialize
-https://stackoverflow.com/questions/59313371/how-could-i-integrate-materialize-css-and-javascript-components-into-svelte
-https://materializecss.com/getting-started.html
-```
-npm install materialize-css@next
-npm install material-design-icons
-npm install rollup-plugin-css-only
-```
-
-### SCSS preprocessor
-https://medium.com/@sean_27490/svelte-sapper-with-sass-271fff662da9
-```
-npm i -D svelte-preprocess autoprefixer node-sass
-```
-----
-&copy; 2020-2022 Qualiperf, Matthias König.
+`legacy/` preserves the old Svelte source, original videos and photographs, research tools, and server deployment configuration. These files are outside Astro's input directories and are never uploaded by the Pages workflow. The archive is reference material, not a second supported application.

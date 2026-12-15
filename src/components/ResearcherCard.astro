@@ -1,0 +1,31 @@
+---
+import type { Researcher } from '../lib/content';
+import { withBase } from '../lib/paths';
+import Arrow from './Arrow.astro';
+interface Props {
+  person: Researcher;
+}
+const { person } = Astro.props;
+---
+
+<article class="person-card">
+  <a
+    class="person-image"
+    href={withBase(`researchers/${person.id}/`)}
+    tabindex="-1"
+    aria-hidden="true"
+  >
+    <img src={person.image} width="320" height="360" loading="lazy" alt="" />
+  </a>
+  <div class="person-info">
+    <span class="tag-label">{person.tags.join(' · ')}</span>
+    <h3>
+      <a href={withBase(`researchers/${person.id}/`)}>{person.name}</a>
+    </h3>
+    <p>{person.institute.split(',')[0]}</p>
+    <div class="person-projects">
+      {person.projects.filter((id) => /^P\d$/.test(id)).join(' · ')}
+      <Arrow />
+    </div>
+  </div>
+</article>

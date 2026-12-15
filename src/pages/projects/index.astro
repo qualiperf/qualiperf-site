@@ -1,0 +1,58 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import ProjectExplorer from '../../components/ProjectExplorer.vue';
+import ProjectCard from '../../components/ProjectCard.astro';
+import { areas, projects, researchProjects, excerpt } from '../../lib/content';
+import { withBase } from '../../lib/paths';
+const cards = researchProjects.map((project) => ({
+  id: project.id,
+  title: project.title,
+  tags: project.tags,
+  summary: excerpt(project.summary),
+  people: project.people.map((person) => person.name).join(' · '),
+  url: withBase(`projects/${project.id}/`),
+}));
+---
+
+<Layout
+  title="Research projects"
+  description="Explore nine QuaLiPerF research projects connecting experiments, computational modeling, data integration and clinical liver research."
+>
+  <div class="container page-header">
+    <p class="eyebrow">Our research</p>
+    <h1>
+      Nine projects. <br />
+      <span>One connected liver.</span>
+    </h1>
+    <p class="page-lead">
+      From metabolic processes in a single cell to function across the whole organ. Discover the
+      projects behind our systems medicine approach.
+    </p>
+  </div>
+  <section class="container section-bottom" aria-label="Research projects">
+    <ProjectExplorer client:load projects={cards} areas={[...areas]} />
+    <noscript>
+      <p class="notice">All projects are shown. Search and filters need JavaScript.</p>
+    </noscript>
+  </section>
+  <section class="section section-tinted">
+    <div class="container">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Working together</p>
+          <h2>Supporting the science.</h2>
+        </div>
+        <p class="section-aside">
+          Coordination and shared data management connect the research across disciplines.
+        </p>
+      </div>
+      <div class="project-grid support-grid">
+        {projects
+          .filter((project) => ['Coordination', 'DMP'].includes(project.id))
+          .map((project) => (
+            <ProjectCard project={project} />
+          ))}
+      </div>
+    </div>
+  </section>
+</Layout>

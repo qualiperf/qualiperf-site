@@ -1,0 +1,120 @@
+const assert = (await import('node:assert/strict')).default;
+const fs = await import('node:fs/promises');
+const source = await fs.readFile(`${process.cwd()}/node_modules/axe-core/axe.min.js`, 'utf8');
+const origin = process.env.PREVIEW_URL || 'http://127.0.0.1:4321/qualiperf-site/';
+const results = [];
+
+async function checkPage(route) {
+  const { status } = await page.open(new URL(route, origin).href);
+  assert.equal(status, 200, route);
+  await page.wait('h1');
+  const state = await page.eval(async () => {
+    const broken = (
+      await Promise.all(
+        [...document.images].map(async (image) => {
+          image.loading = 'eager';
+          try {
+            await image.decode();
+            return null;
+          } catch {
+            return image.src;
+          }
+        }),
+      )
+    ).filter(Boolean);
+    return {
+      overflow: document.documentElement.scrollWidth > innerWidth,
+      broken,
+      heading: document.querySelector('h1')?.innerText,
+      videos: document.querySelectorAll('video').length,
+    };
+  });
+  assert.ok(state.heading, `${route}: missing heading`);
+  assert.equal(state.overflow, false, `${route}: horizontal overflow`);
+  assert.deepEqual(state.broken, [], `${route}: broken images`);
+  assert.equal(state.videos, 0, `${route}: hosted video`);
+  await page.eval(`() => { ${source}\nreturn typeof window.axe; }`);
+  const violations = await page.eval(async () => {
+    const result = await window.axe.run(document, {
+      runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21aa'] },
+    });
+    return result.violations.map((violation) => ({
+      id: violation.id,
+      nodes: violation.nodes.map((node) => node.html),
+    }));
+  });
+  assert.deepEqual(violations, [], `${route}: accessibility violations`);
+  results.push(route || 'home');
+}
+
+for (const route of [
+  '',
+  'projects/',
+  'projects/P3/',
+  'projects/QuaLiPerF/',
+  'researchers/',
+  'researchers/Christ/',
+  'researchers/Koenig/',
+  'publications/',
+  'tour/',
+  'lab/',
+  'clinics/',
+]) {
+  await checkPage(route);
+}
+
+await page.open(new URL('projects/', origin).href);
+await page.wait('astro-island:not([ssr])');
+await page.click('.filter-buttons button:nth-child(3)');
+assert.equal(
+  await page.eval(() => document.querySelector('[role=status]').textContent),
+  '3 projects',
+);
+await page.fill('input[type=search]', 'P3');
+assert.equal(
+  await page.eval(() => document.querySelector('[role=status]').textContent),
+  '1 project',
+);
+await page.fill('input[type=search]', 'no-matching-project');
+assert.ok(await page.eval(() => Boolean(document.querySelector('.empty-state'))));
+await page.click('.empty-state button');
+assert.equal(
+  await page.eval(() => document.querySelector('[role=status]').textContent),
+  '9 projects',
+);
+
+await page.open(new URL('publications/', origin).href);
+await page.wait('astro-island:not([ssr])');
+const initial = await page.eval(() => document.querySelectorAll('.publication-list > li').length);
+assert.ok(initial >= 119);
+await page.fill('input[type=search]', 'Schwen');
+const matches = await page.eval(() => document.querySelectorAll('.publication-list > li').length);
+assert.ok(matches > 0 && matches < initial);
+await page.fill('input[type=search]', 'no-matching-publication');
+assert.ok(await page.eval(() => Boolean(document.querySelector('.empty-state'))));
+await page.click('.empty-state button');
+assert.equal(
+  await page.eval(() => document.querySelectorAll('.publication-list > li').length),
+  initial,
+);
+const firstYear = await page.eval(() => document.querySelector('select').options[1].value);
+await page.fill('select', firstYear);
+const yearFilter = await page.eval(() => ({
+  selected: document.querySelector('select').value,
+  years: [...document.querySelectorAll('.publication-year')].map((node) => node.textContent.trim()),
+}));
+assert.ok(yearFilter.selected);
+assert.ok(yearFilter.years.length > 0);
+assert.ok(yearFilter.years.every((year) => year === yearFilter.selected));
+
+await page.open(origin);
+const mobile = await page.eval(() => innerWidth <= 600);
+if (mobile) {
+  await page.click('.mobile-nav summary');
+  assert.ok(await page.eval(() => document.querySelector('.mobile-nav').open));
+  await page.click('.mobile-nav nav a:nth-child(2)');
+  assert.ok(await page.eval(() => location.pathname.endsWith('/projects/')));
+}
+console.log(
+  JSON.stringify({ pages: results.length, accessibility: 'passed', filters: 'passed', mobile }),
+);
