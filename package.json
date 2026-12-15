@@ -1,6 +1,6 @@
 {
   "name": "qualiperf-site",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "type": "module",
   "engines": {
@@ -11,8 +11,9 @@
     "check": "astro check && vue-tsc --noEmit",
     "build": "astro build",
     "preview": "astro preview --host 127.0.0.1",
-    "test": "node tests/site.test.mjs",
+    "test": "node tests/site.test.mjs && node tests/security.test.mjs",
     "test:browser": "chrome-devtools-axi run < tests/browser.axi.js",
+    "test:security:browser": "chrome-devtools-axi run < tests/security.axi.js",
     "format": "prettier --write .",
     "format:check": "prettier --check ."
   },

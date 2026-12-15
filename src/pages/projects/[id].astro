@@ -4,6 +4,7 @@ import ResearcherCard from '../../components/ResearcherCard.astro';
 import Arrow from '../../components/Arrow.astro';
 import { projects, areas, excerpt } from '../../lib/content';
 import { withBase } from '../../lib/paths';
+import { splitParagraphs } from '../../lib/content-utils';
 export function getStaticPaths() {
   return projects.map((project) => ({ params: { id: project.id }, props: { project } }));
 }
@@ -16,17 +17,7 @@ const related = projects
       other.tags.some((tag) => project.tags.includes(tag)),
   )
   .slice(0, 3);
-const sentences = project.summary.match(/[^.!?]+[.!?]+(?:\s|$)|[^.!?]+$/g) || [project.summary];
-const paragraphs: string[] = [];
-let paragraph = '';
-for (const sentence of sentences) {
-  paragraph += sentence;
-  if (paragraph.length > 420) {
-    paragraphs.push(paragraph.trim());
-    paragraph = '';
-  }
-}
-if (paragraph) paragraphs.push(paragraph.trim());
+const paragraphs = splitParagraphs(project.summary);
 ---
 
 <Layout title={`${project.id}: ${project.title}`} description={excerpt(project.summary, 155)}>

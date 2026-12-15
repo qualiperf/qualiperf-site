@@ -6,6 +6,7 @@ import projectSource from '../content/projects.yml?raw';
 import researcherSource from '../content/researchers.yml?raw';
 import bibliography from '../content/publications.bib?raw';
 import { withBase } from './paths';
+import { requireHttpsUrl } from './content-utils';
 
 export const areas = [
   {
@@ -88,6 +89,9 @@ const illustrations = import.meta.glob<string>('../assets/icons/*.webp', {
 export const researchers: Researcher[] = (parseYaml(researcherSource) as Researcher[]).map(
   (person) => ({
     ...person,
+    websites: person.websites.map((website) =>
+      requireHttpsUrl(website, `Website for ${person.id}`),
+    ),
     image: portraits[`../assets/people/${person.image}`],
     cv: existsSync(`public/content/cvs/CV_${person.id}.pdf`)
       ? withBase(`content/cvs/CV_${person.id}.pdf`)
@@ -145,11 +149,11 @@ export const publications: Publication[] = [...entries.values()]
       yearLabel: plain(fields.year || 'Undated').replace(/^\((.*)\)$/, '$1'),
       doi,
       url: doi
-        ? `https://doi.org/${doi}`
+        ? requireHttpsUrl(`https://doi.org/${doi}`, `DOI for ${key}`)
         : pmid
-          ? `https://pubmed.ncbi.nlm.nih.gov/${pmid}/`
-          : /^https?:\/\//.test(fields.url || '')
-            ? fields.url
+          ? requireHttpsUrl(`https://pubmed.ncbi.nlm.nih.gov/${pmid}/`, `PubMed link for ${key}`)
+          : fields.url
+            ? requireHttpsUrl(fields.url, `Publication link for ${key}`)
             : '',
     };
   })

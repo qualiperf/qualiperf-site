@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { readdir, readFile, stat } from 'node:fs/promises';
 import path from 'node:path';
 import { test } from 'node:test';
+import { parse } from 'yaml';
 
 const root = path.resolve(process.env.SITE_DIST || 'dist');
 async function filesIn(directory) {
@@ -9,9 +10,11 @@ async function filesIn(directory) {
   return (
     await Promise.all(
       entries.map((entry) =>
-        entry.isDirectory()
-          ? filesIn(path.join(directory, entry.name))
-          : path.join(directory, entry.name),
+        entry.isSymbolicLink()
+          ? assert.fail(`Symbolic link in published output: ${entry.name}`)
+          : entry.isDirectory()
+            ? filesIn(path.join(directory, entry.name))
+            : path.join(directory, entry.name),
       ),
     )
   ).flat();
@@ -102,7 +105,30 @@ test('every local link, image and script resolves under the deployment base', as
 });
 
 test('videos and legacy runtime stay outside the published artifact', async () => {
-  assert.ok(files.every((file) => !/\.(?:mp4|mov|webm|py|svelte|ya?ml)$/i.test(file)));
+  const allowed = new Set([
+    '.html',
+    '.css',
+    '.js',
+    '.webp',
+    '.svg',
+    '.ico',
+    '.pdf',
+    '.bib',
+    '.txt',
+    '.xml',
+  ]);
+  for (const file of files) {
+    const relative = path.relative(root, file);
+    assert.ok(
+      relative === '.nojekyll' || allowed.has(path.extname(file)),
+      `Unexpected published file: ${relative}`,
+    );
+    assert.ok(
+      !relative.split(path.sep).some((part) => part.startsWith('.') || part === 'legacy') ||
+        relative === '.nojekyll',
+      `Private or archived path in published output: ${relative}`,
+    );
+  }
   for (const file of htmlFiles) {
     const html = await readFile(file, 'utf8');
     assert.doesNotMatch(
@@ -117,6 +143,27 @@ test('videos and legacy runtime stay outside the published artifact', async () =
     total += size;
   }
   assert.ok(total < 5 * 1024 * 1024, `Static site exceeds 5 MiB: ${total}`);
+});
+
+test('project paragraphs preserve every word and scientific value from the source', async () => {
+  const projects = parse(await readFile('src/content/projects.yml', 'utf8'));
+  const entities = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", '#39': "'" };
+  const decode = (text) =>
+    text.replace(/&(amp|lt|gt|quot|apos|#39);/g, (_, entity) => entities[entity]);
+  for (const project of projects) {
+    const html = await readFile(path.join(root, 'projects', project.id, 'index.html'), 'utf8');
+    const prose = html.match(/<div class="prose">([\s\S]*?)<\/div>/)[1];
+    const rendered = [...prose.matchAll(/<p>([\s\S]*?)<\/p>/g)]
+      .map((match) => decode(match[1]))
+      .join(' ')
+      .replace(/\s+/g, ' ')
+      .trim();
+    assert.equal(
+      rendered,
+      project.summary.replace(/\s+/g, ' ').trim(),
+      `Project ${project.id} text was changed during rendering`,
+    );
+  }
 });
 
 test('catalogs work as static documents before Vue loads', async () => {

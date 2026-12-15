@@ -7,5 +7,24 @@ export default defineConfig({
   output: 'static',
   trailingSlash: 'always',
   integrations: [vue()],
+  security: {
+    csp: {
+      directives: [
+        "default-src 'self'",
+        "base-uri 'none'",
+        "object-src 'none'",
+        "frame-src 'none'",
+        "form-action 'none'",
+        "connect-src 'self'",
+        "img-src 'self'",
+        "font-src 'self'",
+        "media-src 'none'",
+        "worker-src 'none'",
+        'upgrade-insecure-requests',
+      ],
+      scriptDirective: { resources: [{ resource: "'none'", kind: 'attribute' }] },
+      styleDirective: { resources: [{ resource: "'none'", kind: 'attribute' }] },
+    },
+  },
   devToolbar: { enabled: false },
 });

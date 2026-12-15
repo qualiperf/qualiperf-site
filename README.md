@@ -20,6 +20,7 @@ npm run format:check
 npm run check
 npm run build
 npm test
+npm audit --audit-level=moderate
 npm run preview
 ```
 
@@ -35,6 +36,10 @@ npm run test:browser
 ```
 
 Set `PREVIEW_URL` to test another preview address. Run `npm run format` to format maintained source files.
+
+Run `npm run test:security:browser` against the built preview to verify CSP enforcement, referrer suppression, exact project text and safe search handling. Astro does not enforce the production CSP in development mode.
+
+The [security review](docs/security-review.md) records the findings, fixes and hosting limitations. Content links must use absolute HTTPS URLs. Unsafe content URLs fail the build. Dependency advisories block CI at moderate severity or above, and dependency updates cover npm packages and pinned Actions.
 
 ## GitHub Pages
 
