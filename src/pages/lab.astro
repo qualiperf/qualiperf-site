@@ -32,14 +32,17 @@ const scales = [
   <section class="container section-bottom">
     <div class="project-grid">
       {scales.map((scale) => (
-        <article class="project-card">
-          <span class="project-code">{scale.id}</span>
+        <a
+          class="project-card"
+          href={withBase(`projects/${scale.id}/`)}
+          aria-label={`${scale.id}: ${scale.title}`}
+        >
+          <div class="card-top">
+            <span class="project-code">{scale.id}</span>
+          </div>
           <h2>{scale.title}</h2>
           <p>{scale.text}</p>
-          <a class="text-link" href={withBase(`projects/${scale.id}/`)}>
-            Explore the project
-          </a>
-        </article>
+        </a>
       ))}
     </div>
   </section>
