@@ -36,14 +36,32 @@ async function checkPage(route) {
   assert.equal(state.overflow, false, `${route}: horizontal overflow`);
   assert.deepEqual(state.broken, [], `${route}: broken images`);
   assert.equal(state.videos, 0, `${route}: hosted video`);
+  assert.ok(
+    await page.eval(() =>
+      [...document.querySelectorAll('.project-card, .person-card')].every(
+        (card) => card.matches('a[href]') && !card.querySelector('a, button'),
+      ),
+    ),
+    `${route}: each card has a single link around its contents`,
+  );
   if (!route) {
     const overview = await page.eval(() => ({
+      headings: [...document.querySelectorAll('.dashboard > section')].map((section) =>
+        section.getAttribute('aria-labelledby'),
+      ),
+      areas: document.querySelectorAll('.dashboard-intro .area-card').length,
       projects: [...document.querySelectorAll('.project-card .project-code')].map((node) =>
         node.textContent.trim(),
       ),
       width: document.querySelector('.dashboard').getBoundingClientRect().width,
       viewport: innerWidth,
     }));
+    assert.deepEqual(overview.headings, [
+      'research-question-title',
+      'research-projects-title',
+      'research-team-title',
+    ]);
+    assert.equal(overview.areas, 4);
     assert.deepEqual(
       overview.projects,
       Array.from({ length: 9 }, (_, i) => `P${i + 1}`),
@@ -120,16 +138,6 @@ await page.wait('h1');
 assert.ok(await page.eval(() => location.pathname.endsWith('/projects/P1/')));
 
 await page.open(origin);
-assert.ok(
-  await page.eval(() =>
-    Boolean(
-      document
-        .querySelector('#research-team-title')
-        .compareDocumentPosition(document.querySelector('#research-projects-title')) &
-      Node.DOCUMENT_POSITION_FOLLOWING,
-    ),
-  ),
-);
 await page.click('.person-card .person-info p');
 await page.wait('h1');
 assert.equal(await page.eval(() => document.querySelector('h1').textContent.trim()), 'Uta Dahmen');

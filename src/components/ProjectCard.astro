@@ -15,7 +15,7 @@ const { project, illustrated = false } = Astro.props;
   href={withBase(`projects/${project.id}/`)}
   aria-label={`${project.id}: ${project.title}`}
 >
-  <div class="card-top">
+  <div class="project-card-heading">
     {illustrated && (
       <div class="project-visual">
         {project.tags.includes('Clinics') ? (
@@ -31,12 +31,18 @@ const { project, illustrated = false } = Astro.props;
         )}
       </div>
     )}
-    <span class="project-code">{project.id}</span>
-    <span class="tag-label">
-      {project.tags.map((tag) => areas.find((area) => area.tag === tag)?.short || tag).join(' · ')}
-    </span>
+    <div>
+      <div class="card-top">
+        <span class="project-code">{project.id}</span>
+        <span class="tag-label">
+          {project.tags
+            .map((tag) => areas.find((area) => area.tag === tag)?.short || tag)
+            .join(' · ')}
+        </span>
+      </div>
+      <h3>{project.title}</h3>
+    </div>
   </div>
-  <h3>{project.title}</h3>
   <p>{excerpt(project.summary)}</p>
   <div class="card-bottom">{project.people.map((person) => person.name).join(' · ')}</div>
 </a>
