@@ -9,74 +9,49 @@ import { withBase } from '../lib/paths';
 ---
 
 <Layout>
-  <section class="hero container">
-    <div class="hero-copy">
-      <p class="eyebrow">
-        <span class="status-dot"></span> DFG Research Unit FOR 5151
-      </p>
-      <h1>
-        Understanding <br />
-        liver function. <br />
-        <span>
-          Improving surgical
-          <br class="wide-break" /> planning.
-        </span>
-      </h1>
-      <p class="hero-description">
-        Connecting blood flow, metabolism and regeneration to better understand the liver before and
-        after surgery.
-      </p>
-      <div class="button-row">
-        <a class="button button-primary" href={withBase('projects/')}>
-          Explore our research <Arrow />
-        </a>
-        <a class="button button-text" href={withBase('researchers/')}>
-          Meet the researchers <Arrow />
-        </a>
-      </div>
-    </div>
-    <div class="hero-visual">
-      <div class="visual-heading">
-        <span class="eyebrow">The perfusion-function relationship</span>
-        <span class="figure-index">FIG. 01</span>
-      </div>
-      <div class="liver-viewport">
-        <img
-          src={consortium.image}
-          alt="Three-dimensional liver model showing branching blood vessels through the organ"
-          width="1000"
-          height="560"
-          fetchpriority="high"
-        />
-      </div>
-      <div class="visual-caption">
-        <span>
-          <i class="legend-dot perfusion"></i> Perfusion
-        </span>
-        <span>
-          <i class="legend-dot function"></i> Function
-        </span>
-        <span>
-          <i class="legend-dot regeneration"></i> Regeneration
-        </span>
-      </div>
-      <div class="scale-strip">
-        <span>Cell</span>
-        <span>Tissue</span>
-        <span>Organ</span>
-        <span>Whole body</span>
-      </div>
-      <p class="figure-note">One organ. Connected across scales.</p>
-    </div>
-  </section>
-  <div class="container">
-    <div class="stats-strip">
+  <div class="container dashboard">
+    <section class="dashboard-overview" aria-labelledby="overview-title">
       <div>
-        <strong>09</strong>
+        <p class="eyebrow">
+          <span class="status-dot"></span> DFG Research Unit FOR 5151
+        </p>
+        <h1 id="overview-title">
+          Understanding liver function. <span>Improving surgical planning.</span>
+        </h1>
+        <p class="overview-description">
+          Connecting blood flow, metabolism and regeneration through experiments, computational
+          models and clinical research.
+        </p>
+        <div class="button-row">
+          <a class="button button-primary" href={withBase('projects/QuaLiPerF/')}>
+            About QuaLiPerF <Arrow />
+          </a>
+          <a class="button button-text" href={withBase('publications/')}>
+            Publications <Arrow />
+          </a>
+        </div>
+      </div>
+      <div class="overview-figure">
+        <div class="liver-viewport">
+          <img
+            src={consortium.image}
+            alt="Three-dimensional liver model showing branching blood vessels through the organ"
+            width="1000"
+            height="560"
+            fetchpriority="high"
+          />
+        </div>
+        <p>Perfusion · Function · Regeneration</p>
+      </div>
+    </section>
+
+    <div class="stats-strip" aria-label="Research unit at a glance">
+      <div>
+        <strong>{researchProjects.length.toString().padStart(2, '0')}</strong>
         <span>Research projects</span>
       </div>
       <div>
-        <strong>04</strong>
+        <strong>{areas.length.toString().padStart(2, '0')}</strong>
         <span>Connected research areas</span>
       </div>
       <div>
@@ -84,90 +59,65 @@ import { withBase } from '../lib/paths';
         <span>Principal investigators</span>
       </div>
       <p>
-        A shared challenge. <br />
-        <b>An interdisciplinary approach.</b>
+        A shared challenge. <b>An interdisciplinary approach.</b>
       </p>
     </div>
-  </div>
-  <section class="section container">
-    <div class="section-intro">
-      <div>
-        <p class="eyebrow">The research question</p>
-        <h2>
-          How does blood flow <br />
-          shape liver function?
-        </h2>
-      </div>
-      <div class="intro-copy">
+
+    <section class="dashboard-context" aria-labelledby="research-question-title">
+      <div class="research-summary">
+        <h2 id="research-question-title">How does blood flow shape liver function?</h2>
         <p>
-          Complex liver resections can leave patients at risk of liver failure. The volume of the
-          remaining liver tells only part of the story.
+          Liver volume tells only part of the story. We investigate how perfusion, metabolism and
+          regeneration interact to inform individualized surgical planning.
         </p>
-        <p>
-          QuaLiPerF investigates how perfusion, metabolism and regeneration interact. We bring
-          experiments, mathematical models and patient data together to lay the foundation for
-          individualized surgical planning.
-        </p>
-        <a class="text-link" href={withBase('projects/QuaLiPerF/')}>
-          About the research unit <Arrow />
+        <a class="text-link" href={withBase('tour/')}>
+          Our approach <Arrow />
         </a>
       </div>
-    </div>
-    <div class="area-grid">
-      {areas.map((area, index) => (
-        <a class="area-card" href={withBase(`${area.slug}/`)}>
-          <div class="area-card-top">
-            <AreaIcon kind={area.slug} />
-            <span>0{index + 1}</span>
-          </div>
-          <h3>{area.title}</h3>
-          <p>{area.description}</p>
-          <span class="text-link">
-            Explore this area <Arrow />
-          </span>
-        </a>
-      ))}
-    </div>
-  </section>
-  <section class="section section-tinted">
-    <div class="container">
-      <div class="section-heading">
-        <div>
-          <p class="eyebrow">Connected science</p>
-          <h2>From mechanisms to medicine.</h2>
-        </div>
-        <a class="text-link" href={withBase('projects/')}>
-          View all projects <Arrow />
-        </a>
-      </div>
-      <div class="project-grid">
-        {['P2', 'P3', 'P9'].map((id) => (
-          <ProjectCard
-            project={researchProjects.find((project) => project.id === id)!}
-            illustrated
-          />
+      <div class="area-grid">
+        {areas.map((area) => (
+          <a class="area-card" href={withBase(`${area.slug}/`)}>
+            <div class="area-card-top">
+              <AreaIcon kind={area.slug} />
+              <Arrow />
+            </div>
+            <h3>{area.title}</h3>
+            <p>{area.description}</p>
+          </a>
         ))}
       </div>
-    </div>
-  </section>
-  <section class="section container" aria-labelledby="research-team-title">
-    <div class="section-heading">
-      <div>
-        <p class="eyebrow">The people behind the research</p>
-        <h2 id="research-team-title">Different disciplines. A common perspective.</h2>
+    </section>
+
+    <section class="dashboard-panel" aria-labelledby="research-projects-title">
+      <div class="section-heading">
+        <h2 id="research-projects-title">
+          Research projects <span class="count-badge">{researchProjects.length}</span>
+        </h2>
+        <a class="text-link" href={withBase('projects/')}>
+          Search and filter projects <Arrow />
+        </a>
       </div>
-      <a class="text-link" href={withBase('researchers/')}>
-        Meet the research team <Arrow />
-      </a>
-    </div>
-    <p class="team-description">
-      Experimental biology, imaging, mathematics, bioinformatics and surgery, working together on
-      liver perfusion and function. Meet all {researchers.length} principal investigators.
-    </p>
-    <div class="people-grid landing-people-grid">
-      {researchers.map((person) => (
-        <ResearcherCard person={person} />
-      ))}
-    </div>
-  </section>
+      <div class="project-grid dashboard-project-grid">
+        {researchProjects.map((project) => (
+          <ProjectCard project={project} illustrated />
+        ))}
+      </div>
+    </section>
+
+    <section class="dashboard-panel" aria-labelledby="research-team-title">
+      <div class="section-heading">
+        <h2 id="research-team-title">
+          Principal investigators <span class="count-badge">{researchers.length}</span>
+        </h2>
+        <a class="text-link" href={withBase('researchers/')}>
+          All researcher profiles <Arrow />
+        </a>
+      </div>
+      <div class="people-grid landing-people-grid">
+        {researchers.map((person) => (
+          <ResearcherCard person={person} />
+        ))}
+      </div>
+    </section>
+  </div>
 </Layout>

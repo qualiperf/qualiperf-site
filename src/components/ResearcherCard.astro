@@ -18,14 +18,16 @@ const { person } = Astro.props;
     <img src={person.image} width="320" height="360" loading="lazy" alt="" />
   </a>
   <div class="person-info">
-    <span class="tag-label">{person.tags.join(' · ')}</span>
     <h3>
       <a href={withBase(`researchers/${person.id}/`)}>{person.name}</a>
     </h3>
     <p>{person.institute.split(',')[0]}</p>
-    <div class="person-projects">
-      {person.projects.filter((id) => /^P\d$/.test(id)).join(' · ')}
-      <Arrow />
+    <div class="person-meta">
+      <span class="tag-label">{person.tags.join(' · ')}</span>
+      <span class="person-projects">
+        {person.projects.filter((id) => /^P\d$/.test(id)).join(' · ')}
+        <Arrow />
+      </span>
     </div>
   </div>
 </article>
