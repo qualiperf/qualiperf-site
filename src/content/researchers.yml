@@ -1,28 +1,3 @@
-- id: Christ
-  title: Prof. Dr. rer. nat.
-  name: Bruno Christ
-  institute: University of Leipzig Medical Center, Department of Visceral, Transplant, Thoracic and
-    Vascular Surgery, Cell Transplantation/ Molecular Hepatology Lab
-  orcid: 0000-0001-8213-9548
-  websites:
-    - https://www.uniklinikum-leipzig.de/einrichtungen/vttg/Seiten/zelltransplantation.aspx
-  image: ChristB.webp
-  projects:
-    - QuaLiPerF
-    - P1
-  tags:
-    - Experiments
-  publications:
-    - Winkler.2019
-    - Christ2017
-    - Tautenhahn2017
-    - Tautenhahn2016
-    - Winkler2016
-    - Hempel2015
-    - Stock2014
-    - Pelz2012
-    - Stock2010
-    - Aurich2008
 - id: Dahmen
   title: Dr. med.
   name: Uta Dahmen
@@ -49,6 +24,31 @@
     - Huang2014
     - Huang2011
     - Madrahimov2006
+- id: Christ
+  title: Prof. Dr. rer. nat.
+  name: Bruno Christ
+  institute: University of Leipzig Medical Center, Department of Visceral, Transplant, Thoracic and
+    Vascular Surgery, Cell Transplantation/ Molecular Hepatology Lab
+  orcid: 0000-0001-8213-9548
+  websites:
+    - https://www.uniklinikum-leipzig.de/einrichtungen/vttg/Seiten/zelltransplantation.aspx
+  image: ChristB.webp
+  projects:
+    - QuaLiPerF
+    - P1
+  tags:
+    - Experiments
+  publications:
+    - Winkler.2019
+    - Christ2017
+    - Tautenhahn2017
+    - Tautenhahn2016
+    - Winkler2016
+    - Hempel2015
+    - Stock2014
+    - Pelz2012
+    - Stock2010
+    - Aurich2008
 - id: Herrmann
   title: Dr. rer. nat.
   name: Karl-Heinz Herrmann

@@ -1,6 +1,9 @@
 const assert = (await import('node:assert/strict')).default;
 const fs = await import('node:fs/promises');
 const source = await fs.readFile(`${process.cwd()}/node_modules/axe-core/axe.min.js`, 'utf8');
+const { createRequire } = await import('node:module');
+const { parse } = createRequire(`${process.cwd()}/package.json`)('yaml');
+const researchers = parse(await fs.readFile('src/content/researchers.yml', 'utf8'));
 const origin = process.env.PREVIEW_URL || 'http://127.0.0.1:4321/qualiperf-site/';
 const results = [];
 
@@ -33,6 +36,25 @@ async function checkPage(route) {
   assert.equal(state.overflow, false, `${route}: horizontal overflow`);
   assert.deepEqual(state.broken, [], `${route}: broken images`);
   assert.equal(state.videos, 0, `${route}: hosted video`);
+  if (!route || route === 'researchers/') {
+    const team = await page.eval(() =>
+      [...document.querySelectorAll('.person-card')].map((card) => ({
+        name: card.querySelector('h3 a').textContent.trim(),
+        profile: card.querySelector('h3 a').getAttribute('href'),
+        portrait: Boolean(card.querySelector('img')?.checkVisibility()),
+      })),
+    );
+    assert.equal(team[0]?.name, 'Uta Dahmen', `${route}: Uta Dahmen is listed first`);
+    assert.equal(team.length, researchers.length, `${route}: every researcher is listed`);
+    for (const person of researchers) {
+      const card = team.find((member) => member.name === person.name);
+      assert.ok(card?.portrait, `${route}: visible portrait for ${person.name}`);
+      assert.ok(
+        card.profile.endsWith(`/researchers/${person.id}/`),
+        `${route}: profile link for ${person.name}`,
+      );
+    }
+  }
   await page.eval(`() => { ${source}\nreturn typeof window.axe; }`);
   const violations = await page.eval(async () => {
     const result = await window.axe.run(document, {

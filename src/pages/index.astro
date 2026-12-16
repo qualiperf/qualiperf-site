@@ -3,6 +3,7 @@ import Layout from '../layouts/Layout.astro';
 import Arrow from '../components/Arrow.astro';
 import AreaIcon from '../components/AreaIcon.astro';
 import ProjectCard from '../components/ProjectCard.astro';
+import ResearcherCard from '../components/ResearcherCard.astro';
 import { areas, consortium, researchProjects, researchers } from '../lib/content';
 import { withBase } from '../lib/paths';
 ---
@@ -141,31 +142,32 @@ import { withBase } from '../lib/paths';
       </div>
       <div class="project-grid">
         {['P2', 'P3', 'P9'].map((id) => (
-          <ProjectCard project={researchProjects.find((project) => project.id === id)!} />
+          <ProjectCard
+            project={researchProjects.find((project) => project.id === id)!}
+            illustrated
+          />
         ))}
       </div>
     </div>
   </section>
-  <section class="section container">
-    <div class="collaboration-banner">
+  <section class="section container" aria-labelledby="research-team-title">
+    <div class="section-heading">
       <div>
         <p class="eyebrow">The people behind the research</p>
-        <h2>
-          Different disciplines. <br />A common perspective.
-        </h2>
-        <p>
-          Experimental biology, imaging, mathematics, bioinformatics and surgery, working together
-          on liver perfusion and function.
-        </p>
-        <a class="button button-primary" href={withBase('researchers/')}>
-          Meet the research team <Arrow />
-        </a>
+        <h2 id="research-team-title">Different disciplines. A common perspective.</h2>
       </div>
-      <div class="portrait-mosaic" aria-hidden="true">
-        {researchers.slice(0, 6).map((person) => (
-          <img src={person.image} width="160" height="180" loading="lazy" alt="" />
-        ))}
-      </div>
+      <a class="text-link" href={withBase('researchers/')}>
+        Meet the research team <Arrow />
+      </a>
+    </div>
+    <p class="team-description">
+      Experimental biology, imaging, mathematics, bioinformatics and surgery, working together on
+      liver perfusion and function. Meet all {researchers.length} principal investigators.
+    </p>
+    <div class="people-grid landing-people-grid">
+      {researchers.map((person) => (
+        <ResearcherCard person={person} />
+      ))}
     </div>
   </section>
 </Layout>

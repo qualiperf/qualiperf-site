@@ -542,6 +542,27 @@
   .project-card:focus-within {
     border-color: var(--green);
   }
+  .project-visual {
+    display: grid;
+    place-items: center;
+    height: 190px;
+    margin-bottom: 24px;
+    padding: 16px;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    background: var(--paper);
+    color: var(--green);
+  }
+  .project-visual img {
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    object-fit: contain;
+  }
+  .project-visual svg {
+    width: 88px;
+    height: 88px;
+  }
   .card-top {
     display: flex;
     align-items: center;
@@ -609,34 +630,10 @@
   .support-grid {
     grid-template-columns: repeat(2, 1fr);
   }
-  .collaboration-banner {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 80px;
-    align-items: center;
-  }
-  .collaboration-banner h2 {
-    margin-bottom: 22px;
-  }
-  .collaboration-banner p:not(.eyebrow) {
+  .team-description {
     font-size: 0.94rem;
-    max-width: 450px;
-    margin-bottom: 27px;
-  }
-  .portrait-mosaic {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 12px;
-  }
-  .portrait-mosaic img {
-    width: 100%;
-    height: auto;
-    aspect-ratio: 1;
-    object-fit: cover;
-    object-position: center 22%;
-    border-radius: 50%;
-    background: white;
-    filter: saturate(0.72);
+    max-width: 720px;
+    margin-bottom: 36px;
   }
   .site-footer {
     background: #f0f3ed;
@@ -797,7 +794,12 @@
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 26px 22px;
   }
+  .landing-people-grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
   .person-card {
+    display: flex;
+    flex-direction: column;
     background: white;
     border: 1px solid var(--line);
     border-radius: 6px;
@@ -816,6 +818,9 @@
     filter: saturate(0.8);
   }
   .person-info {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
     padding: 21px;
   }
   .person-info h3 {
@@ -823,6 +828,7 @@
     font-size: 1.1rem;
   }
   .person-info p {
+    flex: 1;
     margin-top: 9px;
     font-size: 0.75rem;
     min-height: 2.8em;
@@ -1107,9 +1113,6 @@
     .project-card {
       padding: 22px;
     }
-    .collaboration-banner {
-      gap: 50px;
-    }
     .stats-strip > p {
       padding-left: 22px;
     }
@@ -1211,15 +1214,6 @@
     }
     .section-heading > .text-link {
       margin-top: 12px;
-    }
-    .collaboration-banner {
-      gap: 35px;
-    }
-    .portrait-mosaic {
-      grid-template-columns: repeat(2, 1fr);
-    }
-    .portrait-mosaic img:nth-child(n + 5) {
-      display: none;
     }
     .footer-main {
       gap: 35px;
@@ -1444,18 +1438,7 @@
     .card-top {
       margin-bottom: 24px;
     }
-    .collaboration-banner {
-      grid-template-columns: 1fr;
-      gap: 32px;
-    }
-    .portrait-mosaic {
-      grid-template-columns: repeat(3, 1fr);
-      gap: 9px;
-    }
-    .portrait-mosaic img:nth-child(n + 5) {
-      display: block;
-    }
-    .collaboration-banner p:not(.eyebrow) {
+    .team-description {
       font-size: 0.9rem;
     }
     .footer-main,
