@@ -36,12 +36,27 @@ async function checkPage(route) {
   assert.equal(state.overflow, false, `${route}: horizontal overflow`);
   assert.deepEqual(state.broken, [], `${route}: broken images`);
   assert.equal(state.videos, 0, `${route}: hosted video`);
+  if (!route) {
+    const overview = await page.eval(() => ({
+      projects: [...document.querySelectorAll('.project-card .project-code')].map((node) =>
+        node.textContent.trim(),
+      ),
+      width: document.querySelector('.dashboard').getBoundingClientRect().width,
+      viewport: innerWidth,
+    }));
+    assert.deepEqual(
+      overview.projects,
+      Array.from({ length: 9 }, (_, i) => `P${i + 1}`),
+    );
+    assert.ok(overview.width >= overview.viewport - 64, 'overview uses the available width');
+  }
   if (!route || route === 'researchers/') {
     const team = await page.eval(() =>
       [...document.querySelectorAll('.person-card')].map((card) => ({
         name: card.querySelector('h3 a').textContent.trim(),
         profile: card.querySelector('h3 a').getAttribute('href'),
         portrait: Boolean(card.querySelector('img')?.checkVisibility()),
+        portraitWidth: card.querySelector('img')?.getBoundingClientRect().width,
       })),
     );
     assert.equal(team[0]?.name, 'Uta Dahmen', `${route}: Uta Dahmen is listed first`);
@@ -49,6 +64,7 @@ async function checkPage(route) {
     for (const person of researchers) {
       const card = team.find((member) => member.name === person.name);
       assert.ok(card?.portrait, `${route}: visible portrait for ${person.name}`);
+      assert.ok(card.portraitWidth <= 80, `${route}: compact portrait for ${person.name}`);
       assert.ok(
         card.profile.endsWith(`/researchers/${person.id}/`),
         `${route}: profile link for ${person.name}`,
