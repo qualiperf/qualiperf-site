@@ -31,7 +31,7 @@ const protection = await page.eval(async () => {
 assert.ok(protection.blocked, 'Browser did not enforce script CSP');
 assert.equal(protection.executed, false, 'Injected inline script executed');
 assert.equal(protection.referrer, 'no-referrer');
-await page.click('.dashboard-overview .button-primary');
+await page.click('.overview-links a:first-child');
 assert.equal(await page.eval(() => document.referrer), '', 'Navigation leaked the referring page');
 
 const projects = parse(await fs.readFile(`${process.cwd()}/src/content/projects.yml`, 'utf8'));
