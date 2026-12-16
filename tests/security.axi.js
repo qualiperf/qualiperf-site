@@ -31,7 +31,7 @@ const protection = await page.eval(async () => {
 assert.ok(protection.blocked, 'Browser did not enforce script CSP');
 assert.equal(protection.executed, false, 'Injected inline script executed');
 assert.equal(protection.referrer, 'no-referrer');
-await page.click('.hero-copy .button-primary');
+await page.click('.dashboard-overview .button-primary');
 assert.equal(await page.eval(() => document.referrer), '', 'Navigation leaked the referring page');
 
 const projects = parse(await fs.readFile(`${process.cwd()}/src/content/projects.yml`, 'utf8'));
@@ -51,17 +51,13 @@ for (const project of projects) {
   );
 }
 
-for (const route of ['projects/', 'publications/']) {
-  await page.open(new URL(route, origin).href);
-  await page.wait('astro-island:not([ssr])');
-  await page.fill('input[type=search]', '<img src=x onerror=alert(1)>');
-  const state = await page.eval(() => ({
-    injected: document.querySelectorAll('img[src=x]').length,
-    empty: !!document.querySelector('.empty-state'),
-  }));
-  assert.equal(state.injected, 0);
-  assert.equal(state.empty, true);
-}
+const query = '<strong id="search-probe">unmatched</strong>';
+await page.open(new URL(`search/?q=${encodeURIComponent(query)}`, origin).href);
+assert.equal(await page.eval(() => document.querySelector('#search-probe')), null);
+assert.ok(
+  (await page.eval(() => document.querySelector('#search-summary').textContent)).includes(query),
+);
+
 await page.open(new URL('researchers/Schwen/', origin).href);
 const links = await page.eval(() =>
   [...document.querySelectorAll('.profile-links a')]

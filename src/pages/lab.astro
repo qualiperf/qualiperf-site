@@ -1,6 +1,5 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import Arrow from '../components/Arrow.astro';
 import { withBase } from '../lib/paths';
 const scales = [
   {
@@ -38,7 +37,7 @@ const scales = [
           <h2>{scale.title}</h2>
           <p>{scale.text}</p>
           <a class="text-link" href={withBase(`projects/${scale.id}/`)}>
-            Explore the project <Arrow />
+            Explore the project
           </a>
         </article>
       ))}
