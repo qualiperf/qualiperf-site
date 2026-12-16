@@ -3,10 +3,12 @@ import type { Project } from '../lib/content';
 import { areas, excerpt } from '../lib/content';
 import { withBase } from '../lib/paths';
 import Arrow from './Arrow.astro';
+import AreaIcon from './AreaIcon.astro';
 interface Props {
   project: Project;
+  illustrated?: boolean;
 }
-const { project } = Astro.props;
+const { project, illustrated = false } = Astro.props;
 ---
 
 <article class="project-card">
@@ -16,6 +18,21 @@ const { project } = Astro.props;
       {project.tags.map((tag) => areas.find((area) => area.tag === tag)?.short || tag).join(' · ')}
     </span>
   </div>
+  {illustrated && (
+    <div class="project-visual">
+      {project.tags.includes('Clinics') ? (
+        <AreaIcon kind="clinics" />
+      ) : (
+        <img
+          src={project.image}
+          alt={`Research illustration for ${project.id}: ${project.title}`}
+          width="600"
+          height="400"
+          loading="lazy"
+        />
+      )}
+    </div>
+  )}
   <h3>
     <a href={withBase(`projects/${project.id}/`)}>{project.title}</a>
   </h3>
