@@ -1,0 +1,28 @@
+---
+import ResearchOutputList from './ResearchOutputList.astro';
+import { groupOutputs, type ResearchOutput } from '../lib/outputs';
+
+interface Props {
+  outputs: ResearchOutput[];
+  catalog?: boolean;
+  currentProject?: string;
+  currentResearcher?: string;
+}
+const { outputs, catalog = false, currentProject, currentResearcher } = Astro.props;
+const groups = groupOutputs(outputs).filter(({ entries }) => entries.length);
+const Heading = catalog ? 'h2' : 'h3';
+---
+
+{groups.map((group) => (
+  <section class="output-group" aria-labelledby={`outputs-${group.id}`}>
+    <Heading id={`outputs-${group.id}`}>
+      {group.title} <span class="output-count">{group.entries.length}</span>
+    </Heading>
+    <ResearchOutputList
+      outputs={group.entries}
+      catalog={catalog}
+      currentProject={currentProject}
+      currentResearcher={currentResearcher}
+    />
+  </section>
+))}

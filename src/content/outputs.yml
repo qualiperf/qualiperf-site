@@ -1,0 +1,1089 @@
+# Public records from the QuaLiPerF workbook and linked publication or repository records.
+# Project IDs reflect reported links. Researcher IDs identify named contributors or authors.
+- id: 10-3389-fphys-2021-733393
+  kind: Publication
+  title: 'Application of magnetic resonance imaging in liver biomechanics: a systematic review'
+  year: 2021
+  projects:
+    - P9
+  researchers:
+    - Reichenbach
+    - Ricken
+    - Tautenhahn
+  contributors: Seyedpour S, Nabati M, Lambers L, Nafisi S, Tautenhahn HM, Sack I, Reichenbach J, Ricken
+    T.
+  venue: Frontiers in Physiology
+  url: https://doi.org/10.3389/fphys.2021.733393
+- id: 10-1007-s00419-021-01907-3
+  kind: Publication
+  title: Model order reduction for deformable porous materials in thin domains via asymptotic analysis
+  year: 2022
+  projects:
+    - P6
+    - P7
+    - P9
+    - Coordination
+  researchers:
+    - Ricken
+  contributors: Armiti-Juber, Ricken T
+  venue: Archive of Applied Mechanics
+  url: https://doi.org/10.1007/s00419-021-01907-3
+- id: 10-3389-fphys-2021-733868
+  kind: Publication
+  title: Hepatectomy-Induced Alterations in Hepatic Perfusion and Function - Toward Multi-Scale Computational
+    Modeling for a Better Prediction of Post-hepatectomy Liver Function
+  year: 2021
+  projects:
+    - P1
+    - P2
+    - P3
+    - P4
+    - P5
+    - P6
+    - P7
+    - P8
+    - P9
+    - Coordination
+  researchers:
+    - Dahmen
+    - Christ
+    - Herrmann
+    - Koenig
+    - Marz
+    - Radde
+    - Reichenbach
+    - Ricken
+    - Tautenhahn
+  contributors: Bruno Christ, Maximilian Collatz, Uta Dahmen, Karl-Heinz Herrmann, Sebastian Höpfl, Matthias
+    König, Lena Lambers, Manja Marz, Daria Meyer, Nicole Radde, Jürgen R. Reichenbach, Tim Ricken and
+    Hans-Michael Tautenhahn
+  venue: Frontiers in Physiology
+  url: https://doi.org/10.3389/fphys.2021.733868
+- id: 10-1038-s41536-021-00194-4
+  kind: Publication
+  title: Mesenchymal stromal cells mitigate liver damage after extended resection in the pig by modulating
+    thrombospondin-1/TGF-β
+  year: 2021
+  projects:
+    - P1
+    - P9
+  researchers:
+    - Christ
+    - Tautenhahn
+  contributors: Nickel S*, Vlaic S*, Christ M*, Schubert K, Henschler R, Tautenhahn F, Burger C, Kühne
+    H, Erler S, Roth A, Wild C, Brach J, Hammad S, Gittel C, Baunack M, Lange U, Broschewitz J, Stock
+    P, Metelmann I, Bartels M, Pietsch U-C, Krämer S, Eichfeld U, von Bergen M, Dooley S*, Tautenhahn
+    H-M*, Christ B*
+  venue: npj Regenerative Medicine
+  url: https://doi.org/10.1038/s41536-021-00194-4
+- id: 10-1002-pamm-202100190
+  kind: Publication
+  title: Semi-automated Data-driven FE Mesh Generation and Inverse Parameter Identification for a Multiscale
+    and Multiphase Model of Function-Perfusion Processes in the Liver
+  year: 2021
+  projects:
+    - P7
+    - Coordination
+  researchers:
+    - Ricken
+  contributors: Lambers Lena, Mielke Andre, Ricken Tim
+  venue: Proceedings in Applied Mathematics and Mechanics
+  url: https://doi.org/10.1002/pamm.202100190
+- id: 10-1038-s41392-021-00850-7
+  kind: Publication
+  title: Greasy hair against obesity
+  year: 2021
+  projects:
+    - P1
+  researchers:
+    - Christ
+  contributors: Nickel S, Christ B
+  venue: Signal Transduction and Targeted Therapy
+  url: https://doi.org/10.1038/s41392-021-00850-7
+- id: 10-1016-j-ijsolstr-2021-111412
+  kind: Publication
+  title: Theoretical formulation and computational aspects of a two-scale homogenization scheme combining
+    the TPM and FE2 method for poro-elastic fuid-saturated porous media
+  year: 2022
+  projects:
+    - P7
+  researchers:
+    - Ricken
+  contributors: Ricken Tim, Schröder Jörg, Bluhm Joachim, Maike Simon, Bartel Florian
+  venue: International Journal of Solids and Structures
+  url: https://doi.org/10.1016/j.ijsolstr.2021.111412
+- id: 10-3390-metabo12040293
+  kind: Publication
+  title: Ramipril Reduces Acylcarnitines and Distinctly Increases Angiotensin-Converting Enzyme 2 Expression
+    in Lungs of Rats
+  year: 2022
+  projects:
+    - P1
+  contributors: Kosacka J*, Berger C, Ceglarek U, Hoffmann A, Blüher M, Klöting N
+  venue: Metabolites
+  url: https://doi.org/10.3390/metabo12040293
+- id: 10-1515-jib-2021-0026
+  kind: Publication
+  title: 'Specifications of standards in systems and synthetic biology: status and developments in 2021'
+  year: 2021
+  projects:
+    - P3
+  researchers:
+    - Koenig
+  contributors: Falk Schreiber, Padraig Gleeson, Martin Golebiewski, Thomas E. Gorochowski, Michael Hucka,
+    Sarah M. Keating, Matthias König, Chris J. Myers, David P. Nickerson, Björn Sommer, Dagmar Waltemath
+  venue: Journal of Integrative Bioinformatics
+  url: https://doi.org/10.1515/jib-2021-0026
+- id: 10-3389-fphys-2022-859522
+  kind: Publication
+  title: 'Editorial: Computational Modeling for Liver Surgery and Interventions'
+  year: 2022
+  projects:
+    - P1
+    - P2
+    - P5
+    - P7
+  researchers:
+    - Dahmen
+    - Christ
+    - Radde
+    - Ricken
+  contributors: Bruno Christ, Uta Dahmen, Nicole Radde, Tim Ricken
+  venue: Frontiers in Physiology
+  url: https://doi.org/10.3389/fphys.2022.859522
+- id: gacm-multi-x
+  kind: Publication
+  title: QuaLiPerF - Multi-X Liver Modelling
+  year: 2020
+  projects:
+    - P1
+    - P2
+    - P3
+    - P4
+    - P5
+    - P6
+    - P7
+    - P8
+    - P9
+    - Coordination
+  researchers:
+    - Dahmen
+    - Christ
+    - Herrmann
+    - Koenig
+    - Marz
+    - Radde
+    - Reichenbach
+    - Ricken
+    - Schwen
+    - Tautenhahn
+  contributors: Tim Ricken, Lena Lambers, Bruno Christ, Uta Dahmen, Karl-Heinz Herrmann, Matthias König,
+    Manja Marz, Nicole Radde, Jürgen R. Reichenbach, Lars Ole Schwen, and Hans-Michael Tautenhahn
+  venue: GACM Report No. 13
+  url: https://livermetabolism.com/publications/
+- id: 10-3390-ijms23094564
+  kind: Publication
+  title: Streptozotocin-Induced Diabetes Causes Changes in Serotonin-Positive Neurons in the Small Intestine
+    in Pig Model
+  year: 2022
+  projects:
+    - P1
+  contributors: Bulc, M.; Palus, K.; Całka, J.; Kosacka, J.; Nowicki, M.
+  venue: International Journal of Molecular Sciences
+  url: https://doi.org/10.3390/ijms23094564
+- id: 10-1093-nar-gkac331
+  kind: Publication
+  title: 'BioSimulators: a central registry of simulation engines and services for recommending specific
+    tools'
+  year: 2022
+  projects:
+    - P3
+  researchers:
+    - Koenig
+  contributors: Shaikh B, Smith LP, Vasilescu D, Marupilla G, Wilson M, Agmon E, Agnew H, Andrews SS,
+    Anwar A, Beber ME, Bergmann FT, Brooks D, Brusch L, Calzone L, Choi K, Cooper J, Detloff J, Drawert
+    B, Dumontier M, Ermentrout GB, Faeder JR, Freiburger AP, Fröhlich F, Funahashi A, Garny A, Gennari
+    JH, Gleeson P, Goelzer A, Haiman Z, Hasenauer J, Hellerstein JL, Hermjakob H, Hoops S, Ison JC, Jahn
+    D, Jakubowski HV, Jordan R, Kalaš M, König M, Liebermeister W, Sheriff RSM, Mandal S, McDougal R,
+    Medley JK, Mendes P, Müller R, Myers CJ, Naldi A, Nguyen TVN, Nickerson DP, Olivier BG, Patoliya D,
+    Paulevé L, Petzold LR, Priya A, Rampadarath AK, Rohwer JM, Saglam AS, Singh D, Sinha A, Snoep J, Sorby
+    H, Spangler R, Starruß J, Thomas PJ, van Niekerk D, Weindl D, Zhang F, Zhukova A, Goldberg AP, Schaff
+    JC, Blinov ML, Sauro HM, Moraru II, Karr JR.
+  venue: Nucleic Acids Research
+  url: https://doi.org/10.1093/nar/gkac331
+- id: 10-3390-cells11111829
+  kind: Publication
+  title: Human Mesenchymal Stromal Cells Resolve Lipid Load in High Fat Diet‐Induced Non‐Alcoholic Steatohepatitis
+    in Mice by Mitochondria Donation
+  year: 2022
+  projects:
+    - P1
+  researchers:
+    - Christ
+  contributors: Sandra Nickel, Madlen Christ, Sandra Schmidt, Joanna Kosacka, Hagen Kühne, Martin Roderfeld,
+    Thomas Longerich, Lysann Tietze, Ina Bosse, Mei‐Ju Hsu, Peggy Stock, Elke Roeb, Bruno Christ
+  venue: Cells
+  url: https://doi.org/10.3390/cells11111829
+- id: 10-1021-acssynbio-2c00118
+  kind: Publication
+  title: Model-based design of a synthetic oscillator based on an epigenetic methylation memory system
+  year: 2022
+  projects:
+    - P5
+  researchers:
+    - Radde
+  contributors: Viviane Klingel, Dimitri Graf, Sara Weirich, Albert Jeltsch, Nicole E. Radde
+  venue: ACS Synthetic Biology
+  url: https://doi.org/10.1021/acssynbio.2c00118
+- id: 10-1016-j-ifacol-2023-01-020
+  kind: Publication
+  title: An inverse transformation algorithm to infer parameter distributions from population snapshot
+    data
+  year: 2023
+  projects:
+    - P5
+  researchers:
+    - Radde
+  contributors: Vincent Wagner, Sebastian Höpfl, Viviane Klingel, Maria C. Pop, Nicole E. Radde
+  venue: IFAC-PapersOnLine
+  url: https://doi.org/10.1016/j.ifacol.2023.01.020
+- id: 10-1007-s00104-022-01665-0
+  kind: Publication
+  title: Multimodale Therapie bei Lebermetastasen kolorektaler Karzinome in kurativer Intention
+  year: 2022
+  projects:
+    - P9
+  researchers:
+    - Tautenhahn
+  contributors: PD Dr. med. Hans-Michael Tautenhahn, Sandra Nickel, Eva Maria Kindler, Utz Settmacher
+  venue: Die Chirurgie
+  url: https://doi.org/10.1007/s00104-022-01665-0
+- id: 10-1093-bioinformatics-btac501
+  kind: Publication
+  title: 'Quasi-Entropy Closure: A Fast and Reliable Approach to Close the Moment Equations of the Chemical
+    Master Equation'
+  year: 2022
+  projects:
+    - P5
+  researchers:
+    - Radde
+  contributors: Wagner V, Castellaz B, Oesting M, Radde N
+  venue: Bioinformatics
+  url: https://doi.org/10.1093/bioinformatics/btac501
+  alternate: https://doi.org/10.1101/2021.12.01.470753
+- id: 10-1016-j-exco-2022-100087
+  kind: Publication
+  title: 'On robust discretization methods for poroelastic problems: Numerical examples and counter-examples'
+  year: 2022
+  projects:
+    - P7
+  researchers:
+    - Ricken
+  contributors: Fleurianne Bertrand ,Maximilian Brodbeck, Tim Ricken
+  venue: Examples and Counterexamples
+  url: https://doi.org/10.1016/j.exco.2022.100087
+- id: 10-1093-bioinformatics-btac770
+  kind: Publication
+  title: 'libRoadRunner 2.0: A High-Performance SBML Simulation and Analysis Library'
+  year: 2023
+  projects:
+    - P3
+  researchers:
+    - Koenig
+  contributors: Ciaran Welsh, Jin Xu, Lucian Smith, Matthias König, Kiri Choi, Herbert M. Sauro
+  venue: Bioinformatics
+  url: https://doi.org/10.1093/bioinformatics/btac770
+- id: 10-1038-s41598-022-26483-6
+  kind: Publication
+  title: Periportal steatosis in mice affects distinct parameters of pericentral drug metabolism
+  year: 2022
+  projects:
+    - P1
+    - P2
+    - P3
+    - P5
+    - P8
+  researchers:
+    - Dahmen
+    - Christ
+    - Koenig
+    - Radde
+    - Schwen
+  contributors: Albadry M., Höpfl, S., Ehteshamzad, N., König, M., Böttcher, M., Neumann, J., Lupp, A.,
+    Dirsch, O., Radde, N., Christ, B., Christ, M., Schwen, L. O., Laue, H., Klopfleisch, R., Dahmen, U.
+  venue: Scientific Reports
+  url: https://doi.org/10.1038/s41598-022-26483-6
+- id: 10-3390-w15010159
+  kind: Publication
+  title: Uncertainty with Varying Subsurface Permeabilities Reduced Using Coupled Random Field and Extended
+    Theory of Porous Media Contaminant Transport Models
+  year: 2022
+  projects:
+    - P7
+  researchers:
+    - Ricken
+  contributors: S. M. Seyedpour, C. Henning, P. Kirmizakis, S. Herbrandt, K. Ickstadt, R. Doherty and
+    T. Ricken
+  venue: Water
+  url: https://doi.org/10.3390/w15010159
+- id: 10-3390-w15020343
+  kind: Publication
+  title: 'Simulation of Contaminant Transport through the Vadose Zone: A Continuum Mechanical Approach
+    within the Framework of the Extended Theory of Porous Media (eTPM)'
+  year: 2023
+  projects:
+    - P7
+  researchers:
+    - Ricken
+  contributors: S. M. Seyedpour, A. Thom and T. Ricken
+  venue: Water
+  url: https://doi.org/10.3390/w15020343
+- id: 10-1038-s41598-023-29340-2
+  kind: Publication
+  title: Bayesian estimation reveals that reproducible models in Systems Biology get more citations
+  year: 2023
+  projects:
+    - P5
+  researchers:
+    - Radde
+  contributors: Höpfl Sebastian, Pleiss Jürgen, Radde Nicole
+  venue: Scientific Reports
+  url: https://doi.org/10.1038/s41598-023-29340-2
+- id: 10-12659-aot-938132
+  kind: Publication
+  title: 'Critical Evaluation of Discarded Donor Livers in the Eurotransplant Region: Potential Implications
+    for Machine Perfusion'
+  year: 2023
+  projects:
+    - P9
+  researchers:
+    - Tautenhahn
+  contributors: Falk Rauchfuß, Hans-Michael Tautenhahn, Felix Dondorf, Aladdin Ali-Deeb, Utz Settmacher
+    on behalf of the ELIAC
+  venue: Annals of Transplantation
+  url: https://doi.org/10.12659/AOT.938132
+- id: 10-1515-jib-2023-0004
+  kind: Publication
+  title: 'Specifications of Standards in Systems and Synthetic Biology: Status and Developments in 2022
+    and the COMBINE meeting 2022'
+  year: 2023
+  projects:
+    - P3
+  researchers:
+    - Koenig
+  contributors: M. König, P. Gleeson, M. Golebiewski, T. Gorochowski, M. Hucka, S. Keating, C. Myers,
+    D. Nickerson, F. Schreiber
+  venue: Journal of Integrative Bioinformatics
+  url: https://doi.org/10.1515/jib-2023-0004
+- id: 10-1515-jib-2021-0020
+  kind: Publication
+  title: OMEX Metadata Specification Version 1.2
+  year: 2021
+  projects:
+    - P3
+  researchers:
+    - Koenig
+  contributors: John Gennari, Matthias König, Goskel Misirli, Maxwell Neal, David Nickerson, Dagmar Waltemath
+  venue: Journal of Integrative Bioinformatics
+  url: https://doi.org/10.1515/jib-2021-0020
+- id: 10-1515-jib-2021-0021
+  kind: Publication
+  title: 'The Simulation Experiment Description Markup Language (SED-ML): Language Specification for Level
+    1 Version 4'
+  year: 2021
+  projects:
+    - P3
+  researchers:
+    - Koenig
+  contributors: Lucian P. Smith, Frank T. Bergmann, Alan Garny, Thomas Helikar, Jonathan Karr, David Nickerson,
+    Herbert Sauro, Dagmar Waltemath, and Matthias König
+  venue: Journal of Integrative Bioinformatics
+  url: https://doi.org/10.1515/jib-2021-0021
+- id: 10-20944-preprints202108-0303-v1
+  kind: Preprint
+  title: Ten Simple Rules for Sharing Experimental and Clinical Data with the Modeling Community
+  year: 2021
+  projects:
+    - P3
+  researchers:
+    - Koenig
+  contributors: Matthias König*, Jan Grzegorzewski, Martin Golebiewski, Henning Hermjakob, Mike Hucka,
+    Brett Olivier, Sarah M. Keating, David Nickerson, Falk Schreiber, Rahuman Sheriff, Dagmar Waltemath
+  venue: Preprints.org
+  url: https://doi.org/10.20944/preprints202108.0303.v1
+- id: 10-3389-fphys-2021-757293
+  kind: Publication
+  title: Physiologically based modeling of the effect of physiological and anthropometric variability
+    on indocyanine green based liver function tests
+  year: 2021
+  projects:
+    - P3
+  researchers:
+    - Koenig
+  contributors: Adrian Köller, Jan Grzegorzewski and Matthias König
+  venue: Frontiers in Physiology
+  url: https://doi.org/10.3389/fphys.2021.757293
+  alternate: https://doi.org/10.1101/2021.08.11.455999
+- id: 10-3390-pr9101830
+  kind: Publication
+  title: 'SBMLWebApp: Web-based Simulation, Steady-State Analysis, and Parameter Estimation of Systems
+    Biology Models'
+  year: 2021
+  projects:
+    - P3
+  researchers:
+    - Koenig
+  contributors: Takahiro G. Yamada, Kaito Ii, Matthias König, Martina Feierabend, Andreas Dräger, Akira
+    Funahashi
+  venue: Processes
+  url: https://doi.org/10.3390/pr9101830
+  alternate: https://doi.org/10.20944/preprints202108.0259.v1
+- id: 10-3389-fphar-2021-752826
+  kind: Publication
+  title: 'Pharmacokinetics of caffeine: A systematic analysis of reported data for application in metabolic
+    phenotyping and liver function testing'
+  year: 2022
+  projects:
+    - P3
+  researchers:
+    - Koenig
+  contributors: Jan Grzegorzewski, Florian Bartsch, Adrian Köller, Matthias König
+  venue: Frontiers in Pharmacology
+  url: https://doi.org/10.3389/fphar.2021.752826
+  alternate: https://doi.org/10.1101/2021.07.12.452094
+- id: 10-1093-bioinformatics-btab669
+  kind: Publication
+  title: The Systems Biology Simulation Core Library
+  year: 2022
+  projects:
+    - P3
+  researchers:
+    - Koenig
+  contributors: Panchiwala, H.; Shah, S.; Planatscher, H.; Zakharchuk, M.; König, M.; Dräger, A.
+  venue: Bioinformatics
+  url: https://doi.org/10.1093/bioinformatics/btab669
+  alternate: https://doi.org/10.20944/preprints202012.0296.v1
+- id: 10-3389-fphys-2021-730418
+  kind: Publication
+  title: Prediction of survival after hepatectomy using a physiologically based pharmacokinetic model
+    of indocyanine green liver function tests
+  year: 2021
+  projects:
+    - P3
+  researchers:
+    - Koenig
+    - Tautenhahn
+  contributors: Adrian Köller, Jan Grzegorzewski, Michael Tautenhahn, Matthias König
+  venue: Frontiers in Physiology
+  url: https://doi.org/10.3389/fphys.2021.730418
+  alternate: https://doi.org/10.1101/2021.06.15.448411
+- id: 10-48550-arxiv-2106-00844
+  kind: Preprint
+  title: 'SED-ML Validator: tool for debugging simulation experiments'
+  year: 2021
+  projects:
+    - P3
+  researchers:
+    - Koenig
+  contributors: Bilal Shaikh, Andrew Philip Freiburger, Matthias König, Frank T. Bergmann, David P. Nickerson,
+    Herbert M. Sauro, Michael L. Blinov, Lucian P. Smith, Ion I. Moraru, Jonathan R. Karr
+  venue: arXiv
+  url: https://doi.org/10.48550/arXiv.2106.00844
+- id: 10-1101-245076
+  kind: Preprint
+  title: Dynamic Flux Balance Analysis Models in SBML
+  year: 2018
+  projects:
+    - P3
+  researchers:
+    - Koenig
+  contributors: Matthias König* , Leandro H. Watanabe, Jan Grzegorzewski, Chris J. Myers
+  venue: bioRxiv
+  url: https://doi.org/10.1101/245076
+- id: 10-20944-preprints202206-0137-v1
+  kind: Preprint
+  title: FAIR Sharing of Reproducible Models of Epidemic and Pandemic Forecast
+  year: 2022
+  projects:
+    - P3
+  researchers:
+    - Koenig
+  contributors: Ramachandran K.*, König M.*, Scharm M., Nguyen T.V.N, Hermjakob H., Waltemath D., Malik
+    Sheriff R.S.
+  venue: Preprints.org
+  url: https://doi.org/10.20944/preprints202206.0137.v1
+- id: 10-3389-fphar-2022-1029073
+  kind: Publication
+  title: Physiologically based pharmacokinetic (PBPK) modeling of the role of CYP2D6 polymorphism for
+    metabolic phenotyping with dextromethorphan
+  year: 2022
+  projects:
+    - P3
+  researchers:
+    - Koenig
+  contributors: Grzegorzewski J., Brandhorst J., König M.
+  venue: Frontiers in Pharmacology
+  url: https://doi.org/10.3389/fphar.2022.1029073
+  alternate: https://doi.org/10.1101/2022.08.23.504981
+- id: 10-1101-2023-02-01-23285358
+  kind: Preprint
+  title: Simvastatin therapy in different subtypes of hypercholesterolemia - a physiologically based modelling
+    approach
+  year: 2023
+  projects:
+    - P3
+    - P9
+  researchers:
+    - Koenig
+    - Tautenhahn
+  contributors: Bartsch F. , Grzegorzewski J., Pujol H., Tautenhahn HM., König M.
+  venue: medRxiv
+  url: https://doi.org/10.1101/2023.02.01.23285358
+- id: 10-1101-2023-03-10-532028
+  kind: Preprint
+  title: A Consensus Model of Glucose-Stimulated Insulin Secretion in the Pancreatic beta-Cell
+  year: 2023
+  projects:
+    - P3
+  researchers:
+    - Koenig
+  contributors: Maheshvare MD., Raha S., König M.*, and Pal D.*
+  venue: bioRxiv
+  url: https://doi.org/10.1101/2023.03.10.532028
+- id: 10-1101-2023-03-21-512712
+  kind: Preprint
+  title: 'standard-GEM: standardization of open-source genome-scale metabolic models'
+  year: 2023
+  projects:
+    - P3
+  researchers:
+    - Koenig
+  contributors: Mihail Anton, Eivind Almaas, Rui Benfeitas, Sara Benito-Vaquerizo, Lars M. Blank, Andreas
+    Dräger, John M. Hancock, Cheewin Kittikunapong, Matthias König, Feiran Li, Ulf W. Liebal, Hongzhong
+    Lu, Hongwu Ma, Radhakrishnan Mahadevan, Adil Mardinoglu, Jens Nielsen, Juan Nogales, Marco Pagni,
+    Jason A. Papin, Kiran Raosaheb Patil, Nathan D. Price, Jonathan L. Robinson, Benjamín J. Sánchez,
+    Maria Suarez-Diez, Snorre Sulheim, L. Thomas Svensson, Bas Teusink, Wanwipa Vongsangnak, Hao Wang,
+    Ahmad A. Zeidan, Eduard J. Kerkhoven
+  venue: bioRxiv
+  url: https://doi.org/10.1101/2023.03.21.512712
+- id: 10-1101-2023-04-12-536571
+  kind: Preprint
+  title: A physiologically based pharmacokinetic model for CYP2E1 phenotyping via chlorzoxazone
+  year: 2023
+  projects:
+    - P3
+    - P9
+  researchers:
+    - Koenig
+    - Tautenhahn
+  contributors: J. Küttner, J. Grzegorzewski, HM. Tautenhahn, M. König
+  venue: bioRxiv
+  url: https://doi.org/10.1101/2023.04.12.536571
+- id: conference-02
+  kind: Abstract
+  title: Impact of impaired perfusion on drug metabolism in different species
+  year: 2021
+  projects:
+    - P2
+  researchers:
+    - Dahmen
+    - Tautenhahn
+  contributors: M. Albadry , A. Lupp , O. Dirsch , H. - M. Tautenhahn , R. Klopfleisch , V. Liška, U.
+    Dahmen
+  venue: 24. Chirurgische Forschungstage, CFT2021
+- id: conference-03
+  kind: Abstract
+  title: Bayesian statistics for uncertainty quantification of a physiologically based model of indocyanine
+    green liver function tests
+  year: 2021
+  projects:
+    - P5
+  researchers:
+    - Koenig
+    - Radde
+  contributors: Höpfl Sebastian, König Matthias , Radde Nicole
+  venue: 24te Chirurgische Forschungstage, CFT2021
+- id: conference-04
+  kind: Poster
+  title: Differential gene expression analysis to determine liver perfusion and liver function
+  year: 2021
+  projects:
+    - P4
+  researchers:
+    - Marz
+  contributors: Daria Meyer, Manja Marz
+  venue: 24. Chirurgische Forschungstage, CFT2021
+- id: conference-05
+  kind: Poster
+  title: An In-silico Model of Coupled Function-Perfusion Processes in the Human Liver with Application
+    to Steatosis and Tumor Growth
+  year: 2021
+  projects:
+    - P7
+  researchers:
+    - Ricken
+  contributors: Lambers L, Ricken T
+  venue: 24te Chirurgische Forschungstage, CFT2021
+- id: conference-06
+  kind: Abstract
+  title: Comparison of pCASL, DSC and FAIR for Cerebral Perfusion in Rats @9.4T
+  year: 2021
+  projects:
+    - P6
+  researchers:
+    - Herrmann
+    - Reichenbach
+  contributors: Hung LY1, Herrmann KH, Renat Sibgatulin1, Hirschler L2,3, Warnking Jan3, Barbier EL3,
+    Witte EL4, Holthoff K4, Reichenbach JR1, and Joerk A4.
+  venue: ISMRM
+- id: conference-13
+  kind: Abstract
+  title: A Multiscale and Multiphase, Data- and Knowledge-Driven Simulation of Function-Perfusion Processes
+    in the Human Liver
+  year: 2022
+  projects:
+    - P7
+    - Coordination
+  researchers:
+    - Ricken
+  contributors: Lena Lambers, Steffen Gerhäusser, Luis Mandl, André Mielke, Tim Ricken
+  venue: The 8th European Congress on Computational Methods in Applied Sciences and Engineering ECCOMAS
+    Congress 2022
+- id: conference-14
+  kind: Abstract
+  title: Data- and Knowledge-Driven Multiphase and Multiscale Simulation of Growth and Remodeling Processes
+    in the Human Liver
+  year: 2022
+  projects:
+    - P7
+    - Coordination
+  researchers:
+    - Ricken
+  contributors: Lena Lambers, Steffen Gerhäusser, Luis Mandl, André Mielke, Tim Ricken
+  venue: 15th World Congress on Computational Mechanics (WCCM-XV) 8th Asian Pacific Congress on Computational
+    Mechanics (APCOM-VIII)
+- id: conference-18
+  kind: Poster
+  title: F.A.I.R. Workflows for Bayesian Inference in Systems Medicine
+  year: 2022
+  projects:
+    - P5
+  researchers:
+    - Radde
+  contributors: Höpfl Sebastian, Radde Nicole E.
+  venue: 8th international conference on Systems Biology of Mammalian Cells SBMC 2022
+- id: conference-20
+  kind: Poster
+  title: Data and Model Driven Multiscale Simulation of Tumor Growth in the Human Liver
+  year: 2021
+  projects:
+    - P7
+    - Coordination
+  researchers:
+    - Ricken
+  contributors: Lena Lambers, Tim Ricken, Arndt Wagner, André Mielke, Marlon Suditsch
+  venue: SimTech Status Seminar
+- id: conference-22
+  kind: Poster
+  title: Data- and Model-Driven Multiscale Simulation of Tumor Growth in the Human Liver
+  year: 2022
+  projects:
+    - P7
+    - Coordination
+  researchers:
+    - Ricken
+  contributors: Lena Lambers, Tim Ricken, Steffen Gerhäusser, Luis Mandl
+  venue: SimTech Status Seminar 2022, Bad Boll
+- id: conference-23
+  kind: Poster
+  title: Data- and model-driven multiscale liver modelling function-perfusion interqaction during liver
+    resction
+  year: 2022
+  projects:
+    - P7
+    - Coordination
+  researchers:
+    - Ricken
+  contributors: Gerhäusser S., Ricken T., Lambers L., Mandl L.
+  venue: Simtech Status Seminar 2022
+- id: conference-24
+  kind: Poster
+  title: Data- and Model-Driven Multiscale Liver Modelling - Staging Ischemia Reperfusion Injury During
+    Liver Transplantation
+  year: 2022
+  projects:
+    - P7
+    - Coordination
+  researchers:
+    - Ricken
+  contributors: Luis Mandl, Tim Ricken, Lena Lambers, Steffen Gerhäusser
+  venue: SimTech Status-Seminar Bad Boll 2022
+- id: conference-26
+  kind: Abstract
+  title: Prehabilitation in geriatric surgery
+  year: 2022
+  projects:
+    - P9
+  researchers:
+    - Tautenhahn
+  contributors: Hans-Michael Tautenhahn
+  venue: Jahrestagung der mitteldeutschen Viszeralmedizin
+- id: conference-30
+  kind: Poster
+  title: Data- and Model-Driven Multiscale Liver Modelling
+  year: 2022
+  projects:
+    - P7
+    - Coordination
+  researchers:
+    - Ricken
+  contributors: Lena Lambers, Tim Ricken
+  venue: Pints&Posters, 15.07.2022, University of Stuttgart
+- id: conference-31
+  kind: Presentation
+  title: A Multiscale and Multiphase, Data- and Knowledge-Driven Simulation of Function-Perfusion Processes
+    in the Human Liver
+  year: 2022
+  projects:
+    - P7
+    - Coordination
+  researchers:
+    - Ricken
+  contributors: Lena Lambers, Tim Ricken, Steffen Gerhäusser, Luis Mandl, André Mielke
+  venue: BioMechBW Symposium, 19.07.2022, Tübingen
+- id: conference-37
+  kind: Presentation
+  title: Numerical Data- and Knowledge-Driven Simulation of Function-Perfusion Processes in Liver Cell,
+    Tissue and Organ
+  year: 2022
+  projects:
+    - P7
+  researchers:
+    - Ricken
+  contributors: Lena Lambers, Steffen Gerhäusser, Luis Mandl, André Mielke, Tim Ricken
+  venue: GACM Congress, Essen
+- id: conference-38
+  kind: Presentation
+  title: Physiologically based pharmacokinetic (PBPK) models for metabolic phenotyping and evaluation
+    of liver function
+  year: 2022
+  projects:
+    - P3
+  researchers:
+    - Koenig
+  contributors: König M, Grzegorzewski J
+  venue: ICSB2022, The 21st International Conference on Systems Biology
+- id: conference-39
+  kind: Poster
+  title: F.A.I.R. Workflows for Bayesian Inference in Systems Medicine
+  year: 2022
+  projects:
+    - P5
+  researchers:
+    - Radde
+  contributors: Höpfl Sebastian, Radde Nicole
+  venue: SimTech Status Seminar 2022, Bad Boll
+- id: conference-40
+  kind: Poster
+  title: F.A.I.R. Workflows for Bayesian Inference in Systems Medicine
+  year: 2022
+  projects:
+    - P5
+  researchers:
+    - Radde
+  contributors: Sebastian Höpfl, Nicole E. Radde
+  venue: Current Trends in Systems and Control Theory, June 7 2022 Stuttgart
+- id: conference-42
+  kind: Poster
+  title: Differences in gene expression are stronger influenced by patient's sex than by biological conditions
+    like fat content or disease
+  year: 2022
+  projects:
+    - P4
+  researchers:
+    - Marz
+  contributors: Meyer D, Barth E, Marz M
+  venue: German Conference on Bioinformatics 2022
+- id: conference-44
+  kind: Poster
+  title: Digital Liver Twin
+  year: 2022
+  projects:
+    - P7
+  researchers:
+    - Ricken
+  contributors: Ricken Tim, Gerhäusser Steffen, Lambers Lena, Mandl Luis
+  venue: Inventing the Future - University of Stuttgart meets Bosch
+- id: conference-46
+  kind: Presentation
+  title: Modeling of function-perfusion interaction in the human liver based on a multiscale porous media
+    model
+  year: 2022
+  projects:
+    - P7
+  researchers:
+    - Koenig
+    - Ricken
+  contributors: Steffen Gerhäusser, Tim Ricken, Lena Lambers, Luis Mandl, Matthias König
+  venue: GAMM Annual Meeting 2022
+- id: conference-50
+  kind: Presentation
+  title: F.A.I.R. Bayesian workflows and F.A.I.R. model citation analysis
+  year: 2022
+  projects:
+    - P5
+  researchers:
+    - Radde
+  contributors: Nicole Radde
+  venue: Combine Meeting, Satellite Event to the ICSB Conference, October 6-7, 2022, Berlin
+- id: conference-51
+  kind: Presentation
+  title: Bayesian modelling of enzymatic processes and model-based design of experiments
+  year: 2022
+  projects:
+    - P5
+  researchers:
+    - Radde
+  contributors: Nicole Radde
+  venue: 3rd EnzymeML Workshop, October 18-19, 2022, Rüdesheim
+- id: conference-52
+  kind: Poster
+  title: Asymmetric echo variable flip angle RARE for n-echo Dixon based PDFF @ 9.4T
+  year: 2023
+  projects:
+    - P2
+    - P6
+  researchers:
+    - Dahmen
+    - Herrmann
+    - Reichenbach
+  contributors: Zhao WT, Herrmann KH, Sibgatulin R, Arlt J, Wei WW, Dahmen U, and Reichenbach JR.
+  venue: International Society for Magnetic Resonance in Medicine 2023
+- id: conference-54
+  kind: Presentation
+  title: Bayesian estimation shows the merits of reproducible and reusable modeling in systems biology
+  year: 2023
+  projects:
+    - P5
+  researchers:
+    - Radde
+  contributors: Höpfl Sebastian, Radde Nicole
+  venue: BioSB 2023 Egmond aan Zee
+- id: conference-55
+  kind: Presentation
+  title: Journals in Systems Biology could improve their impact factor by enforcing reproducibility
+  year: 2023
+  projects:
+    - P5
+  researchers:
+    - Radde
+  contributors: Höpfl Sebastian, Radde Nicole
+  venue: Workshop on Computational Models in Biology and Medicine 2023
+- id: conference-56
+  kind: Presentation
+  title: Outlier Detection in Steatosis Data using Bayesian Uncertainty Quantification via FAIR Modelling
+    Tools
+  year: 2023
+  projects:
+    - P5
+  researchers:
+    - Dahmen
+    - Radde
+  contributors: Höpfl Sebastian, Albadry Mohamed, Dahmen Uta, Böttcher Michael and Radde Nicole
+  venue: International Conference on Systems Biology of Human Disease
+- id: conference-57
+  kind: Presentation
+  title: Reproducible models in Systems Biology are higher cited
+  year: 2023
+  projects:
+    - P5
+  researchers:
+    - Radde
+  contributors: Höpfl Sebastian, Radde Nicole
+  venue: 31st Conference on Intelligent Systems for Molecular Biology (ISMB)
+- id: conference-58
+  kind: Presentation
+  title: FAIR Bayesian Optimal Experimental Design in Systems Biology
+  year: 2023
+  projects:
+    - P5
+  researchers:
+    - Radde
+  contributors: Höpfl Sebastian, Pleiss Jürgen, Range Jan, Radde Nicole
+  venue: International Conference on Data-Integrated Simulation Science (SimTech2023)
+- id: conference-61
+  kind: Presentation
+  title: Hybrid Data- and Knowledge-Driven Multiscale and Multiphase Simulation of the Human Liver
+  year: 2023
+  projects:
+    - P7
+    - Coordination
+  researchers:
+    - Ricken
+  contributors: Lena Lambers, Tim Ricken, Steffen Gerhäusser, Luis Mandl, André Mielke
+  venue: SIAM CSE, Amsterdam, 26.02.2023 - 03.03.2023
+- id: conference-62
+  kind: Presentation
+  title: Multiscale and Multiphase Modeling of Function-Perfusion Processes in the Liver on Organ, Lobule
+    and Cell Scale
+  year: 2023
+  projects:
+    - P7
+    - Coordination
+  researchers:
+    - Ricken
+  contributors: Lena Lambers, Tim Ricken, Steffen Gerhäusser, Luis Mandl
+  venue: GAMM Fachausschuss Computational Biomechanics, 13.-14.02.2023 in Saarbrücken
+- id: conference-63
+  kind: Poster
+  title: Digital Liver Twin
+  year: 2023
+  projects:
+    - P7
+    - Coordination
+  researchers:
+    - Ricken
+  contributors: Lena Lambers, Tim Ricken, Steffen Gerhäusser, Luis Mandl
+  venue: Treffen der Joachim-Herz-Stiftung, Hamburg
+- id: 10-1093-bioinformatics-btae312
+  kind: Publication
+  title: 'Bayesian modelling of time series data (BayModTS): a FAIR workflow to process sparse and highly
+    variable data'
+  year: 2024
+  projects:
+    - P2
+    - P3
+    - P5
+    - P6
+    - P9
+  researchers:
+    - Dahmen
+    - Herrmann
+    - Koenig
+    - Radde
+    - Reichenbach
+    - Tautenhahn
+  contributors: Sebastian Höpfl, Mohamed Albadry, Uta Dahmen, Karl-Heinz Herrmann, Eva Marie Kindler,
+    Matthias König, Jürgen Rainer Reichenbach, Hans-Michael Tautenhahn, Weiwei Wei, Wan-Ting Zhao, Nicole
+    Erika Radde
+  venue: Bioinformatics
+  url: https://doi.org/10.1093/bioinformatics/btae312
+- id: baymodts-darus
+  kind: Dataset
+  title: BayModTS example data, code and results
+  year: 2024
+  projects:
+    - P2
+    - P3
+    - P5
+    - P6
+    - P9
+  researchers:
+    - Dahmen
+    - Herrmann
+    - Koenig
+    - Radde
+    - Reichenbach
+    - Tautenhahn
+  venue: DaRUS, University of Stuttgart
+  url: https://doi.org/10.18419/darus-3876
+- id: periportal-steatosis-data
+  kind: Dataset
+  title: Periportal steatosis and drug metabolism data
+  year: 2022
+  projects:
+    - P1
+    - P2
+    - P3
+    - P5
+    - P8
+  researchers:
+    - Christ
+    - Dahmen
+    - Koenig
+    - Radde
+    - Schwen
+  venue: FAIRDOMHub
+  url: https://doi.org/10.15490/fairdomhub.1.study.1070.1
+- id: reproducible-models-citation-data
+  kind: Dataset
+  title: Citation data and Bayesian analysis code for model reproducibility
+  year: 2023
+  projects:
+    - P5
+  researchers:
+    - Radde
+  venue: FAIRDOMHub
+  url: https://doi.org/10.15490/FAIRDOMHUB.1.STUDY.1103.2
+- id: icg-model
+  kind: Model
+  title: Indocyanine green pharmacokinetics model
+  year: 2021
+  projects:
+    - P3
+  researchers:
+    - Koenig
+    - Tautenhahn
+  venue: GitHub
+  url: https://github.com/matthiaskoenig/icg-model
+- id: dextromethorphan-model
+  kind: Model
+  title: Dextromethorphan pharmacokinetics model
+  year: 2022
+  projects:
+    - P3
+  researchers:
+    - Koenig
+  venue: Zenodo
+  url: https://doi.org/10.5281/zenodo.7025683
+- id: simvastatin-model
+  kind: Model
+  title: Simvastatin pharmacokinetics and pharmacodynamics model
+  year: 2026
+  projects:
+    - P3
+    - P9
+  researchers:
+    - Koenig
+  venue: Zenodo
+  url: https://zenodo.org/records/23622329
+- id: sbmlwebapp
+  kind: Software
+  title: SBMLWebApp
+  year: 2021
+  projects:
+    - P3
+  researchers:
+    - Koenig
+  venue: GitHub
+  url: https://github.com/TakahiroYamada/SBMLWebApp
+- id: libroadrunner
+  kind: Software
+  title: libRoadRunner simulation library
+  year: 2023
+  projects:
+    - P3
+  researchers:
+    - Koenig
+  venue: GitHub
+  url: https://github.com/sys-bio/roadrunner
+- id: standard-gem
+  kind: Software
+  title: standard-GEM templates for open metabolic models
+  year: 2023
+  projects:
+    - P3
+  researchers:
+    - Koenig
+  venue: GitHub
+  url: https://github.com/MetabolicAtlas/standard-GEM
+- id: pancreas-model
+  kind: Model
+  title: Pancreatic beta-cell model of glucose-stimulated insulin secretion
+  year: 2023
+  projects:
+    - P3
+  researchers:
+    - Koenig
+  venue: GitHub
+  url: https://github.com/matthiaskoenig/pancreas-model

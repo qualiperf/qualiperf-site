@@ -60,6 +60,7 @@ async function checkPage(route) {
       'research-question-title',
       'research-projects-title',
       'research-team-title',
+      'research-outputs-title',
     ]);
     assert.equal(overview.areas, 4);
     assert.deepEqual(

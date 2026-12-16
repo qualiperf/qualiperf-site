@@ -1,12 +1,15 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import PublicationList from '../../components/PublicationList.astro';
+import ResearchOutputGroups from '../../components/ResearchOutputGroups.astro';
 import { researchers, projects, publicationById, type Publication } from '../../lib/content';
+import { researchOutputs } from '../../lib/outputs';
 import { withBase } from '../../lib/paths';
 export function getStaticPaths() {
   return researchers.map((person) => ({ params: { id: person.id }, props: { person } }));
 }
 const { person } = Astro.props;
+const outputs = researchOutputs.filter((output) => output.researchers?.includes(person.id));
 const selected = person.publications
   .map((id) => publicationById.get(id))
   .filter((publication): publication is Publication => Boolean(publication))
@@ -25,6 +28,11 @@ const personProjects = projects.filter((project) => person.projects.includes(pro
     <p class="eyebrow">Principal investigator</p>
     <h1>{person.name}</h1>
     <p class="page-lead">{person.title}</p>
+    {outputs.length > 0 && (
+      <a class="text-link" href="#researcher-outputs">
+        Publications and outputs
+      </a>
+    )}
   </div>
   <section class="container profile-grid section-bottom">
     <aside class="profile-aside">
@@ -51,8 +59,13 @@ const personProjects = projects.filter((project) => person.projects.includes(pro
       </div>
     </aside>
     <div class="profile-publications">
-      <p class="eyebrow">Research background</p>
-      <h2>Selected publications</h2>
+      {outputs.length > 0 && (
+        <section class="section-bottom" aria-labelledby="researcher-outputs">
+          <h2 id="researcher-outputs">Publications and outputs</h2>
+          <ResearchOutputGroups outputs={outputs} currentResearcher={person.id} />
+        </section>
+      )}
+      <h2>Background literature</h2>
       <p class="muted">
         A selection from the investigator’s research, including work preceding QuaLiPerF.
       </p>
