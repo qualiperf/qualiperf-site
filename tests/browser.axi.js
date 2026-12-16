@@ -53,8 +53,8 @@ async function checkPage(route) {
   if (!route || route === 'researchers/') {
     const team = await page.eval(() =>
       [...document.querySelectorAll('.person-card')].map((card) => ({
-        name: card.querySelector('h3 a').textContent.trim(),
-        profile: card.querySelector('h3 a').getAttribute('href'),
+        name: card.querySelector('h3').textContent.trim(),
+        profile: card.getAttribute('href'),
         portrait: Boolean(card.querySelector('img')?.checkVisibility()),
         portraitWidth: card.querySelector('img')?.getBoundingClientRect().width,
       })),
@@ -94,6 +94,7 @@ for (const route of [
   'researchers/Christ/',
   'researchers/Koenig/',
   'publications/',
+  'search/',
   'tour/',
   'lab/',
   'clinics/',
@@ -108,33 +109,49 @@ assert.equal(
   await page.eval(() => document.querySelector('[role=status]').textContent),
   '3 projects',
 );
-await page.fill('input[type=search]', 'P3');
-assert.equal(
-  await page.eval(() => document.querySelector('[role=status]').textContent),
-  '1 project',
-);
-await page.fill('input[type=search]', 'no-matching-project');
-assert.ok(await page.eval(() => Boolean(document.querySelector('.empty-state'))));
-await page.click('.empty-state button');
+await page.click('.filter-buttons button:first-child');
 assert.equal(
   await page.eval(() => document.querySelector('[role=status]').textContent),
   '9 projects',
 );
 
+await page.click('.project-card .card-bottom');
+await page.wait('h1');
+assert.ok(await page.eval(() => location.pathname.endsWith('/projects/P1/')));
+
+await page.open(origin);
+assert.ok(
+  await page.eval(() =>
+    Boolean(
+      document
+        .querySelector('#research-team-title')
+        .compareDocumentPosition(document.querySelector('#research-projects-title')) &
+      Node.DOCUMENT_POSITION_FOLLOWING,
+    ),
+  ),
+);
+await page.click('.person-card .person-info p');
+await page.wait('h1');
+assert.equal(await page.eval(() => document.querySelector('h1').textContent.trim()), 'Uta Dahmen');
+
 await page.open(new URL('publications/', origin).href);
 await page.wait('astro-island:not([ssr])');
 const initial = await page.eval(() => document.querySelectorAll('.publication-list > li').length);
 assert.ok(initial >= 119);
-await page.fill('input[type=search]', 'Schwen');
-const matches = await page.eval(() => document.querySelectorAll('.publication-list > li').length);
-assert.ok(matches > 0 && matches < initial);
-await page.fill('input[type=search]', 'no-matching-publication');
-assert.ok(await page.eval(() => Boolean(document.querySelector('.empty-state'))));
-await page.click('.empty-state button');
-assert.equal(
-  await page.eval(() => document.querySelectorAll('.publication-list > li').length),
-  initial,
+assert.equal(await page.eval(() => document.querySelectorAll('input[type=search]').length), 1);
+await page.fill('#site-search', 'Matthias Konig');
+await page.click('.navbar-search button');
+await page.wait('[data-search-group]:not([hidden])');
+assert.ok(
+  await page.eval(() =>
+    Boolean(
+      document.querySelector('[data-search-entry]:not([hidden]) a[href$="/researchers/Koenig/"]'),
+    ),
+  ),
 );
+
+await page.open(new URL('publications/', origin).href);
+await page.wait('astro-island:not([ssr])');
 const firstYear = await page.eval(() => document.querySelector('select').options[1].value);
 await page.fill('select', firstYear);
 const yearFilter = await page.eval(() => ({

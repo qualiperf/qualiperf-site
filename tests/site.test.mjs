@@ -55,7 +55,7 @@ const routes = [
 
 test('every preserved route has complete static HTML and unique metadata', async () => {
   const titles = new Set();
-  for (const route of routes) {
+  for (const route of [...routes, 'search']) {
     const html = await readFile(path.join(root, route, 'index.html'), 'utf8');
     assert.match(html, /<html lang="en"/);
     assert.equal((html.match(/<h1(?:\s|>)/g) || []).length, 1, `${route}: one main heading`);

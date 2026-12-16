@@ -1,7 +1,6 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import PublicationList from '../../components/PublicationList.astro';
-import Arrow from '../../components/Arrow.astro';
 import { researchers, projects, publicationById, type Publication } from '../../lib/content';
 import { withBase } from '../../lib/paths';
 export function getStaticPaths() {
@@ -21,7 +20,7 @@ const personProjects = projects.filter((project) => person.projects.includes(pro
 >
   <div class="container page-header">
     <a class="back-link" href={withBase('researchers/')}>
-      <span aria-hidden="true">←</span> All researchers
+      All researchers
     </a>
     <p class="eyebrow">Principal investigator</p>
     <h1>{person.name}</h1>
@@ -33,22 +32,13 @@ const personProjects = projects.filter((project) => person.projects.includes(pro
       <h2>Affiliation</h2>
       <p>{person.institute}</p>
       <div class="profile-links">
-        {person.orcid && (
-          <a href={`https://orcid.org/${person.orcid}`}>
-            ORCID: {person.orcid} <Arrow />
-          </a>
-        )}
+        {person.orcid && <a href={`https://orcid.org/${person.orcid}`}>ORCID: {person.orcid}</a>}
         {person.websites.map((website, index) => (
           <a href={website}>
-            {person.websites.length === 1 ? 'Research website' : `Research website ${index + 1}`}{' '}
-            <Arrow />
+            {person.websites.length === 1 ? 'Research website' : `Research website ${index + 1}`}
           </a>
         ))}
-        {person.cv && (
-          <a href={person.cv}>
-            Curriculum vitae (PDF) <Arrow />
-          </a>
-        )}
+        {person.cv && <a href={person.cv}>Curriculum vitae (PDF)</a>}
       </div>
       <h2>Research projects</h2>
       <div class="profile-projects">

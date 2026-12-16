@@ -14,7 +14,7 @@ export default defineConfig({
         "base-uri 'none'",
         "object-src 'none'",
         "frame-src 'none'",
-        "form-action 'none'",
+        "form-action 'self'",
         "connect-src 'self'",
         "img-src 'self'",
         "font-src 'self'",

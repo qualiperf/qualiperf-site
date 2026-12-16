@@ -1,0 +1,108 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { areas, projects, publications, researchers } from '../lib/content';
+import { withBase } from '../lib/paths';
+
+const groups = [
+  {
+    label: 'Researchers',
+    results: researchers.map((person) => ({
+      title: person.name,
+      detail: person.institute,
+      keywords: `${person.id} ${person.tags.join(' ')}`,
+      href: withBase(`researchers/${person.id}/`),
+    })),
+  },
+  {
+    label: 'Projects and research areas',
+    results: [
+      ...projects.map((project) => ({
+        title: `${project.id} · ${project.title}`,
+        detail: project.people.map((person) => person.name).join(' · '),
+        keywords: `${project.tags.join(' ')} ${project.summary}`,
+        href: withBase(`projects/${project.id}/`),
+      })),
+      ...areas.map((area) => ({
+        title: area.title,
+        detail: area.description,
+        keywords: area.tag,
+        href: withBase(`${area.slug}/`),
+      })),
+    ],
+  },
+  {
+    label: 'Publications',
+    results: publications.map((publication) => ({
+      title: publication.title,
+      detail: `${publication.authors} · ${publication.yearLabel}`,
+      keywords: `${publication.journal} ${publication.doi}`,
+      href: publication.url || withBase('publications/'),
+    })),
+  },
+];
+---
+
+<Layout
+  title="Search"
+  description="Find researchers, projects and publications from QuaLiPerF."
+  noindex
+>
+  <div class="container page-header">
+    <h1>Search QuaLiPerF</h1>
+    <p id="search-summary" class="page-lead" role="status">
+      Search by researcher, project or publication.
+    </p>
+    <noscript>
+      <p class="notice">
+        Search needs JavaScript. Browse the <a href={withBase('researchers/')}>researchers</a>,
+        <a href={withBase('projects/')}>projects</a> or
+        <a href={withBase('publications/')}>publications</a>.
+      </p>
+    </noscript>
+  </div>
+  <div class="container search-results section-bottom">
+    {groups.map((group) => (
+      <section hidden data-search-group>
+        <h2>{group.label}</h2>
+        <ul>
+          {group.results.map((result) => (
+            <li hidden data-search-entry={result.keywords}>
+              <a href={result.href}>{result.title}</a>
+              <p>{result.detail}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))}
+  </div>
+</Layout>
+
+<script>
+  const query = (new URLSearchParams(location.search).get('q') ?? '').trim();
+  const search = document.querySelector<HTMLInputElement>('#site-search');
+  if (search) search.value = query;
+
+  const normalize = (text: string) => text.normalize('NFKD').replace(/\p{M}/gu, '').toLowerCase();
+
+  if (query) {
+    const terms = normalize(query).split(/\s+/);
+    let total = 0;
+    for (const group of document.querySelectorAll<HTMLElement>('[data-search-group]')) {
+      let matches = 0;
+      for (const entry of group.querySelectorAll<HTMLElement>('[data-search-entry]')) {
+        const content = normalize(`${entry.textContent} ${entry.dataset.searchEntry}`);
+        const match = terms.every((term) => content.includes(term));
+        entry.hidden = !match;
+        if (match) matches++;
+      }
+      group.hidden = matches === 0;
+      total += matches;
+    }
+    const summary = document.querySelector('#search-summary');
+    if (summary) {
+      summary.textContent = total
+        ? `${total} ${total === 1 ? 'result' : 'results'} for “${query}”`
+        : `No results for “${query}”. Try a different name, project code or keyword.`;
+    }
+  }
+</script>

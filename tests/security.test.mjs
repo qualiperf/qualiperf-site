@@ -74,7 +74,7 @@ test('every page enforces CSP before resources, hashes inline scripts and suppre
       "base-uri 'none'",
       "object-src 'none'",
       "frame-src 'none'",
-      "form-action 'none'",
+      "form-action 'self'",
       "script-src-attr 'none'",
       "style-src-attr 'none'",
     ])

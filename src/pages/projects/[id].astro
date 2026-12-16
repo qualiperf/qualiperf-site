@@ -1,7 +1,6 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import ResearcherCard from '../../components/ResearcherCard.astro';
-import Arrow from '../../components/Arrow.astro';
 import { projects, areas, excerpt } from '../../lib/content';
 import { withBase } from '../../lib/paths';
 import { splitParagraphs } from '../../lib/content-utils';
@@ -23,7 +22,7 @@ const paragraphs = splitParagraphs(project.summary);
 <Layout title={`${project.id}: ${project.title}`} description={excerpt(project.summary, 155)}>
   <div class="container page-header detail-header">
     <a class="back-link" href={withBase('projects/')}>
-      <span aria-hidden="true">←</span> All research projects
+      All research projects
     </a>
     <p class="eyebrow">
       {project.id === 'QuaLiPerF'
@@ -61,7 +60,7 @@ const paragraphs = splitParagraphs(project.summary);
         <p class="eyebrow">Part of a shared approach</p>
         <p>Quantifying the liver perfusion-function relationship in complex resection.</p>
         <a class="text-link" href={withBase('tour/')}>
-          Explore the approach <Arrow />
+          Explore the approach
         </a>
       </div>
     </aside>
@@ -90,7 +89,6 @@ const paragraphs = splitParagraphs(project.summary);
           <a href={withBase(`projects/${other.id}/`)}>
             <span class="project-code">{other.id}</span>
             <span>{other.title}</span>
-            <Arrow />
           </a>
         ))}
       </div>
