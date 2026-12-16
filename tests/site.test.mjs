@@ -178,6 +178,38 @@ test('catalogs work as static documents before Vue loads', async () => {
   assert.match(await readFile(path.join(root, '404.html'), 'utf8'), /Page not found/);
 });
 
+test('research outputs appear in the catalog and on their linked project and researcher pages', async () => {
+  const outputs = parse(await readFile('src/content/outputs.yml', 'utf8'));
+  const catalog = await readFile(path.join(root, 'publications/index.html'), 'utf8');
+  const pages = new Map(
+    await Promise.all(
+      routes
+        .filter((route) => /^(projects|researchers)\//.test(route))
+        .map(async (route) => [
+          route,
+          await readFile(path.join(root, route, 'index.html'), 'utf8'),
+        ]),
+    ),
+  );
+  assert.equal((catalog.match(/data-output-id=/g) || []).length, outputs.length);
+  assert.match(home, /id="research-outputs-title"/);
+  for (const output of outputs) {
+    assert.ok(catalog.includes(`id="output-${output.id}"`), output.id);
+    for (const project of output.projects) {
+      assert.ok(
+        pages.get(`projects/${project}`)?.includes(`data-output-id="${output.id}"`),
+        `${output.id} is missing from project ${project}`,
+      );
+    }
+    for (const person of output.researchers ?? []) {
+      assert.ok(
+        pages.get(`researchers/${person}`)?.includes(`data-output-id="${output.id}"`),
+        `${output.id} is missing from researcher ${person}`,
+      );
+    }
+  }
+});
+
 test('search indexing uses the same canonical base as page links', async () => {
   const sitemap = await readFile(path.join(root, 'sitemap.xml'), 'utf8');
   const robots = await readFile(path.join(root, 'robots.txt'), 'utf8');

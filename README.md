@@ -67,6 +67,7 @@ See the [Astro GitHub Pages guide](https://docs.astro.build/en/guides/deploy/git
 - `src/content/projects.yml`: research and service projects, summaries and research areas.
 - `src/content/researchers.yml`: principal investigators, affiliations, ORCID records, project assignments and selected publication keys.
 - `src/content/publications.bib`: the existing research bibliography, parsed at build time. The publication page identifies it as background literature, including work preceding QuaLiPerF.
+- `src/content/outputs.yml`: public publications, preprints, conference contributions and research resources. The catalog was initialized from the historical reporting workbook and public repository records. Use project and researcher IDs from the corresponding YAML files to place a record on those pages. Add a public HTTPS link when one is available. The website builds from this file and does not publish the workbook.
 - `src/assets/`: optimized WebP portraits, project illustrations and the funding logo. Add web-sized images here.
 - `public/content/cvs/`: existing downloadable CV PDFs.
 - `src/pages/`: static pages, including the original project, researcher, tour and research area URLs.

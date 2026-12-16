@@ -1,6 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import { areas, projects, publications, researchers } from '../lib/content';
+import { researchOutputs } from '../lib/outputs';
 import { withBase } from '../lib/paths';
 
 const groups = [
@@ -31,7 +32,18 @@ const groups = [
     ],
   },
   {
-    label: 'Publications',
+    label: 'Publications and research outputs',
+    results: researchOutputs.map((output) => ({
+      title: output.title,
+      detail: [output.kind, output.year, output.venue, output.contributors]
+        .filter(Boolean)
+        .join(' · '),
+      keywords: `${output.projects.join(' ')} ${output.url ?? ''}`,
+      href: withBase(`publications/#output-${output.id}`),
+    })),
+  },
+  {
+    label: 'Background literature',
     results: publications.map((publication) => ({
       title: publication.title,
       detail: `${publication.authors} · ${publication.yearLabel}`,

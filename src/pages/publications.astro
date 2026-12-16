@@ -1,28 +1,45 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import PublicationExplorer from '../components/PublicationExplorer.vue';
+import ResearchOutputGroups from '../components/ResearchOutputGroups.astro';
 import { publications } from '../lib/content';
+import { outputSections, researchOutputs } from '../lib/outputs';
 import bibliographyUrl from '../content/publications.bib?url';
 ---
 
 <Layout
-  title="Publications"
-  description="Browse selected publications from QuaLiPerF investigators on liver perfusion, metabolism, imaging and computational modeling."
+  title="Publications and outputs"
+  description="Browse QuaLiPerF publications, preprints, research data, models, software and conference contributions."
 >
   <div class="container page-header">
-    <p class="eyebrow">Research background</p>
-    <h1>
-      Knowledge that <br />
-      <span>connects our research.</span>
-    </h1>
+    <h1>Publications and outputs</h1>
     <p class="page-lead">
-      Selected publications from the investigators’ research, including work preceding QuaLiPerF.
+      Browse work reported by QuaLiPerF projects, with links to the teams and public records.
     </p>
-    <a class="text-link" href={bibliographyUrl} download="qualiperf-publications.bib">
-      Download bibliography (BibTeX)
-    </a>
+    <nav class="output-jump" aria-label="Publication and output sections">
+      {outputSections.map(({ id, title }) => (
+        <a class="text-link" href={`#outputs-${id}`}>
+          {title}
+        </a>
+      ))}
+      <a class="text-link" href="#background-literature">
+        Background literature
+      </a>
+    </nav>
   </div>
-  <section class="container section-bottom" aria-label="Publications">
+  <div class="container section-bottom">
+    <ResearchOutputGroups outputs={researchOutputs} catalog />
+  </div>
+  <section class="container section-bottom" aria-labelledby="background-literature">
+    <div class="section-heading">
+      <h2 id="background-literature">Background literature</h2>
+      <a class="text-link" href={bibliographyUrl} download="qualiperf-publications.bib">
+        Download bibliography (BibTeX)
+      </a>
+    </div>
+    <p class="output-intro">
+      Selected investigator publications, including work preceding QuaLiPerF.
+    </p>
     <PublicationExplorer client:load publications={publications} />
     <noscript>
       <p class="notice">All publications are shown. The year filter needs JavaScript.</p>

@@ -1,0 +1,67 @@
+---
+import { outputResearchers, type ResearchOutput } from '../lib/outputs';
+import { withBase } from '../lib/paths';
+
+interface Props {
+  outputs: ResearchOutput[];
+  catalog?: boolean;
+  compact?: boolean;
+  currentProject?: string;
+  currentResearcher?: string;
+}
+const {
+  outputs,
+  catalog = false,
+  compact = false,
+  currentProject,
+  currentResearcher,
+} = Astro.props;
+---
+
+<ul class:list={['output-list', { 'output-list-compact': compact }]}>
+  {outputs.map((output) => {
+    const linkedProjects = output.projects.filter((id) => id !== currentProject);
+    const linkedPeople = (output.researchers ?? []).filter((id) => id !== currentResearcher);
+    return (
+      <li id={catalog ? `output-${output.id}` : undefined} data-output-id={output.id}>
+        <p class="output-meta">
+          <span>{output.kind}</span> · {output.year}
+          {output.venue && ` · ${output.venue}`}
+        </p>
+        <p class="output-title">
+          {output.url ? <a href={output.url}>{output.title}</a> : output.title}
+        </p>
+        {!compact && output.contributors && (
+          <p class="output-contributors">{output.contributors}</p>
+        )}
+        {(linkedProjects.length > 0 ||
+          (!compact && (linkedPeople.length > 0 || output.alternate))) && (
+          <div class="output-links">
+            {linkedProjects.length > 0 && (
+              <span>
+                {linkedProjects.length === 1 ? 'Project ' : 'Projects '}
+                {linkedProjects.map((id, i) => (
+                  <>
+                    {i > 0 && ', '}
+                    <a href={withBase(`projects/${id}/`)}>{id}</a>
+                  </>
+                ))}
+              </span>
+            )}
+            {!compact && linkedPeople.length > 0 && (
+              <span>
+                {linkedPeople.map((id, i) => (
+                  <>
+                    {i > 0 && ', '}
+                    <a href={withBase(`researchers/${id}/`)}>{outputResearchers.get(id)!.name}</a>
+                  </>
+                ))}
+              </span>
+            )}
+            {!compact && output.alternate && <a href={output.alternate}>Preprint version</a>}
+          </div>
+        )}
+      </li>
+    );
+  })}
+</ul>
