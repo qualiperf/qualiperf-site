@@ -27,7 +27,7 @@
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
-    "@retorquere/bibtex-parser": "^14.0.8",
+    "@retorquere/bibtex-parser": "^16.0.1",
     "@types/node": "^24.0.0",
     "axe-core": "^4.14.1",
     "prettier": "^3.10.3",
